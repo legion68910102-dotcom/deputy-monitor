@@ -788,24 +788,24 @@
     },
     "ekaterina.tyutyunnikova": {
       "state": "pending",
-      "offset": 75,
-      "last_attempt": "2026-11-26T13:34:49.522942+00:00",
-      "pages_read": 1,
-      "anchor": "24071303_2273"
+      "offset": 150,
+      "last_attempt": "2026-11-29T13:13:38.692545+00:00",
+      "pages_read": 2,
+      "anchor": "24071303_2186"
     },
     "natalia_shabasheva": {
       "state": "pending",
-      "offset": 75,
-      "last_attempt": "2026-11-26T13:34:52.905575+00:00",
-      "pages_read": 1,
-      "anchor": "638021931_804"
+      "offset": 150,
+      "last_attempt": "2026-11-29T13:13:41.625767+00:00",
+      "pages_read": 2,
+      "anchor": "638021931_693"
     },
     "shmakova_os": {
       "state": "pending",
-      "offset": 75,
-      "last_attempt": "2026-11-26T13:34:56.086687+00:00",
-      "pages_read": 1,
-      "anchor": "342305442_689"
+      "offset": 150,
+      "last_attempt": "2026-11-29T13:13:45.850745+00:00",
+      "pages_read": 2,
+      "anchor": "342305442_616"
     },
     "abramovaei_chs": {
       "state": "complete",
@@ -817,7 +817,7 @@
     "antongorbachev": {
       "state": "pending",
       "offset": 75,
-      "last_attempt": "2026-11-26T13:35:02.764657+00:00",
+      "last_attempt": "2026-11-29T13:13:48.667803+00:00",
       "pages_read": 1,
       "anchor": "12302196_63329"
     },
@@ -1005,17 +1005,17 @@
     }
   },
   "last_run": {
-    "requests": 50,
-    "new_posts": 1634,
-    "updated_posts": 33,
-    "archive_posts": 19133,
+    "requests": 4,
+    "new_posts": 210,
+    "updated_posts": 5,
+    "archive_posts": 19395,
     "history_complete": 31,
     "history_pending": 112,
     "history_blocked": 15,
-    "stopped_reason": null,
+    "stopped_reason": "network_URLError",
     "roster_size": 158
   },
-  "enabled": true,
+  "enabled": false,
   "previous_roster_last_run": {
     "requests": 50,
     "new_posts": 1,

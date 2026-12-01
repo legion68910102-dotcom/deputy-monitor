@@ -1,10 +1,10 @@
 {
-  "generated_on": "2026-11-21",
-  "total_profiles": 159,
+  "generated_on": "2026-12-01",
+  "total_profiles": 158,
   "district_count": 16,
-  "with_birth_date": 159,
+  "with_birth_date": 158,
   "missing_birth_date": 0,
-  "note": "All 159 dates have source links; independent verification of all dates and current mandates is NOT complete.",
+  "note": "Source links are not independent verification; roster membership also requires checking.",
   "districts": {
     "Бирюлёво Восточное": {
       "profiles": 10,
@@ -17,8 +17,8 @@
       "missing_birth_date": 0
     },
     "Братеево": {
-      "profiles": 10,
-      "with_birth_date": 10,
+      "profiles": 9,
+      "with_birth_date": 9,
       "missing_birth_date": 0
     },
     "Даниловский": {

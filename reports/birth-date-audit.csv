@@ -1,7 +1,7 @@
 ﻿district,name,birth_date,age,birth_source,birth_status,roster_source
 Бирюлёво Восточное,Алейникова Юлия Владимировна,1983-08-11,43,https://asafov.ru/person/alejnikova-yuliya-vladimirovna,source_linked_review_pending,https://asafov.ru/person/alejnikova-yuliya-vladimirovna
 Бирюлёво Восточное,Антонова Лариса Петровна,1962-01-29,64,https://asafov.ru/person/antonova-larisa-petrovna,source_linked_review_pending,https://asafov.ru/person/antonova-larisa-petrovna
-Бирюлёво Восточное,Голубева Елена Васильевна,1971-11-29,54,https://asafov.ru/person/golubeva-elena-vasilevna,source_linked_review_pending,https://asafov.ru/person/golubeva-elena-vasilevna
+Бирюлёво Восточное,Голубева Елена Васильевна,1971-11-29,55,https://asafov.ru/person/golubeva-elena-vasilevna,source_linked_review_pending,https://asafov.ru/person/golubeva-elena-vasilevna
 Бирюлёво Восточное,Ильясов Харис Нябиуллович,1965-07-24,61,https://asafov.ru/person/ilyasov-haris-nyabiullovich,source_linked_review_pending,https://asafov.ru/person/ilyasov-haris-nyabiullovich
 Бирюлёво Восточное,Кутайсова Наталья Викторовна,1981-09-27,45,https://asafov.ru/person/kutajsova-natalya-viktorovna,source_linked_review_pending,https://asafov.ru/person/kutajsova-natalya-viktorovna
 Бирюлёво Восточное,Молчанов Павел Викторович,1979-10-01,47,https://asafov.ru/person/molchanov-pavel-viktorovich,source_linked_review_pending,https://asafov.ru/person/molchanov-pavel-viktorovich
@@ -24,7 +24,6 @@
 Братеево,Волков Дмитрий Александрович,1977-11-19,49,https://asafov.ru/person/volkov-dmitrij-aleksandrovich,source_linked_review_pending,https://asafov.ru/person/volkov-dmitrij-aleksandrovich
 Братеево,Вольская Анна Львовна,1971-08-18,55,https://asafov.ru/person/volskaya-anna-lvovna,source_linked_review_pending,https://asafov.ru/person/volskaya-anna-lvovna
 Братеево,Гонцова Ирина Борисовна,1971-04-29,55,https://asafov.ru/person/gonczova-irina-borisovna,source_linked_review_pending,https://asafov.ru/person/gonczova-irina-borisovna
-Братеево,Ильяшенко Александр Викторович,1968-06-10,58,https://asafov.ru/person/ilyashenko-aleksandr-viktorovich,source_linked_review_pending,https://asafov.ru/person/ilyashenko-aleksandr-viktorovich
 Братеево,Коростиленко Елена Алексеевна,1964-06-25,62,https://asafov.ru/person/korostilenko-elena-alekseevna,source_linked_review_pending,https://asafov.ru/person/korostilenko-elena-alekseevna
 Братеево,Серегин Александр Викторович,1963-06-13,63,https://asafov.ru/person/ceregin-aleksandr-viktorovich,source_linked_review_pending,https://asafov.ru/person/ceregin-aleksandr-viktorovich
 Братеево,Уколова Елена Васильевна,1964-05-10,62,https://asafov.ru/person/ukolova-elena-vasilevna,source_linked_review_pending,https://asafov.ru/person/ukolova-elena-vasilevna
@@ -51,7 +50,7 @@
 Донской,Скорлупкина Лариса Николаевна,1962-02-07,64,https://asafov.ru/person/skorlupkina-larisa-nikolaevna,source_linked_review_pending,https://asafov.ru/person/skorlupkina-larisa-nikolaevna
 Донской,Фурсова Елена Даниловна,1962-04-24,64,https://asafov.ru/person/fursova-elena-danilovna,source_linked_review_pending,https://asafov.ru/person/fursova-elena-danilovna
 Донской,Шерстюк Элина Сергеевна,1984-04-04,42,https://asafov.ru/person/sherstyuk-elina-sergeevna,source_linked_review_pending,https://asafov.ru/person/sherstyuk-elina-sergeevna
-Зябликово,Анисимова Светлана Геннадьевна,,,,missing,https://moscow.er.ru/media/documents/September2022/0W6RT2sxbyWuXFCYlRJ6.pdf
+Зябликово,Анисимова Светлана Геннадьевна,1968-06-30,58,https://elections.istra-da.ru/election/87483/,cross_checked,https://moscow.er.ru/media/documents/September2022/0W6RT2sxbyWuXFCYlRJ6.pdf
 Зябликово,Воропаева Алла Викторовна,1976-01-25,50,https://asafov.ru/person/voropaeva-alla-viktorovna,source_linked_review_pending,https://asafov.ru/person/voropaeva-alla-viktorovna
 Зябликово,Каляев Александр Вячеславович,1984-02-29,42,https://asafov.ru/person/kalyaev-aleksandr-vyacheslavovich,source_linked_review_pending,https://asafov.ru/person/kalyaev-aleksandr-vyacheslavovich
 Зябликово,Пушкин Павел Павлович,1987-04-14,39,https://asafov.ru/person/pushkin-pavel-pavlovich,source_linked_review_pending,https://asafov.ru/person/pushkin-pavel-pavlovich
@@ -94,7 +93,7 @@
 Нагорный,Виноградова Елена Михайловна,1974-03-19,52,https://asafov.ru/person/vinogradova-elena-mihajlovna,source_linked_review_pending,https://asafov.ru/person/vinogradova-elena-mihajlovna
 Нагорный,Горн Виктор Викторович,1981-07-04,45,https://asafov.ru/person/gorn-viktor-viktorovich,source_linked_review_pending,https://asafov.ru/person/gorn-viktor-viktorovich
 Нагорный,Кульнев Дмитрий Владимирович,1986-09-14,40,https://asafov.ru/person/kulnev-dmitrij-vladimirovich,source_linked_review_pending,https://asafov.ru/person/kulnev-dmitrij-vladimirovich
-Нагорный,Новикова Юлия Ивановна,1959-11-29,66,https://asafov.ru/person/novikova-yuliya-ivanovna,source_linked_review_pending,https://asafov.ru/person/novikova-yuliya-ivanovna
+Нагорный,Новикова Юлия Ивановна,1959-11-29,67,https://asafov.ru/person/novikova-yuliya-ivanovna,source_linked_review_pending,https://asafov.ru/person/novikova-yuliya-ivanovna
 Нагорный,Рыгин Алексей Борисович,1992-12-14,33,https://asafov.ru/person/rygin-aleksej-borisovich,source_linked_review_pending,https://asafov.ru/person/rygin-aleksej-borisovich
 Нагорный,Тарасенко Ольга Вячеславовна,1980-08-20,46,https://asafov.ru/person/tarasenko-olga-vyacheslavovna,source_linked_review_pending,https://asafov.ru/person/tarasenko-olga-vyacheslavovna
 Нагорный,Филиппова Татьяна Викторовна,1961-06-20,65,https://asafov.ru/person/filippova-tatyana-viktorovna,source_linked_review_pending,https://asafov.ru/person/filippova-tatyana-viktorovna
@@ -131,14 +130,14 @@
 Чертаново Северное,Абрамова Елена Ивановна,1956-09-22,70,https://asafov.ru/person/abramova-elena-ivanovna,source_linked_review_pending,https://asafov.ru/person/abramova-elena-ivanovna
 Чертаново Северное,Андреева Светлана Александровна,1970-10-29,56,https://asafov.ru/person/andreeva-svetlana-aleksandrovna,source_linked_review_pending,https://asafov.ru/person/andreeva-svetlana-aleksandrovna
 Чертаново Северное,Горбачёв Антон Сергеевич,1994-08-12,32,https://asafov.ru/person/gorbachyov-anton-sergeevich,source_linked_review_pending,https://asafov.ru/person/gorbachyov-anton-sergeevich
-Чертаново Северное,Курапов Пётр Геннадьевич,,,,missing,https://asafov.ru/person/kurapov-petr-gennadevich
+Чертаново Северное,Курапов Пётр Геннадьевич,1995-03-09,31,https://asafov.ru/person/kurapov-petr-gennadevich,cross_checked,https://asafov.ru/person/kurapov-petr-gennadevich
 Чертаново Северное,Лукоянов Алексей Александрович,1995-10-29,31,https://asafov.ru/person/lukoyanov-aleksej-aleksandrovich,source_linked_review_pending,https://asafov.ru/person/lukoyanov-aleksej-aleksandrovich
 Чертаново Северное,Морозов Максим Александрович,1986-07-03,40,https://asafov.ru/person/morozov-maksim-aleksandrovich,source_linked_review_pending,https://asafov.ru/person/morozov-maksim-aleksandrovich
 Чертаново Северное,Морозова Ирина Викторовна,1967-11-20,59,https://asafov.ru/person/morozova-irina-viktorovna,source_linked_review_pending,https://asafov.ru/person/morozova-irina-viktorovna
 Чертаново Северное,Ряхмятуллина Алла Рафековна,1989-09-16,37,https://asafov.ru/person/ryahmyatullina-alla-rafekovna,source_linked_review_pending,https://asafov.ru/person/ryahmyatullina-alla-rafekovna
 Чертаново Северное,Смирнов Валерий Николаевич,1960-07-08,66,https://asafov.ru/person/smirnov-valerij-nikolaevich,source_linked_review_pending,https://asafov.ru/person/smirnov-valerij-nikolaevich
 Чертаново Северное,Тозик Александр Михайлович,1960-05-21,66,https://asafov.ru/person/tozik-aleksandr-mihajlovich,source_linked_review_pending,https://asafov.ru/person/tozik-aleksandr-mihajlovich
-Чертаново Центральное,Коношенко Богдан Александрович,,,,missing,https://moscow.er.ru/media/documents/September2022/0W6RT2sxbyWuXFCYlRJ6.pdf
+Чертаново Центральное,Коношенко Богдан Александрович,1970-11-22,56,https://www.sovet.chertanovocentr.ru/all_deputies/konoshenko_bogdan_aleksandrovich/,cross_checked,https://moscow.er.ru/media/documents/September2022/0W6RT2sxbyWuXFCYlRJ6.pdf
 Чертаново Центральное,Ларионова Евгения Иосифовна,1966-09-08,60,https://asafov.ru/person/larionova-evgeniya-iosifovna,source_linked_review_pending,https://asafov.ru/person/larionova-evgeniya-iosifovna
 Чертаново Центральное,Мелешин Василий Владимирович,1977-02-16,49,https://asafov.ru/person/meleshin-vasilij-vladimirovich,source_linked_review_pending,https://asafov.ru/person/meleshin-vasilij-vladimirovich
 Чертаново Центральное,Миронов Дмитрий Павлович,1986-07-05,40,https://asafov.ru/person/mironov-dmitrij-pavlovich,source_linked_review_pending,https://asafov.ru/person/mironov-dmitrij-pavlovich

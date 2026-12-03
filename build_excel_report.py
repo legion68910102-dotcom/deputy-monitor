@@ -2,6 +2,7 @@
 """Build a standards-compliant XLSX report for direct download from GitHub Pages."""
 import json
 import re
+import subprocess
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -29,12 +30,11 @@ if len({p[2]["handle"] for p in roster}) != len(roster):
 roster.sort(key=lambda x: (x[0].casefold(), x[1].casefold()))
 
 posts_file = ROOT / "vk-posts.json"
-try:
-    source = json.loads(posts_file.read_text(encoding="utf-8"))
-    posts = source.get("posts", []) if isinstance(source, dict) else []
-except (ValueError, OSError):
-    posts = []
-posts = [p for p in posts if post_in_term(p, term)] if isinstance(posts, list) else []
+source = json.loads(posts_file.read_text(encoding="utf-8"))
+if not isinstance(source, dict) or not isinstance(source.get("posts"), list):
+    raise ValueError("Invalid publication archive; refuse to replace report")
+# Match the browser's published-data view: one row per profile and URL, then term filter.
+posts = list({(p.get("profile"), p.get("url")): p for p in source["posts"] if post_in_term(p, term)}.values())
 by_profile = defaultdict(list)
 for post in posts:
     if isinstance(post, dict) and post.get("profile"):
@@ -99,12 +99,21 @@ for district, name, profile in roster:
     handle = profile.get("handle", "")
     count = len(by_profile.get(handle, [])) if handle else 0
     (ranking if count else missing_rank).append((district, name, count))
-ranking.sort(key=lambda x: (-x[2], x[1].casefold()))
-missing_rank.sort(key=lambda x: (x[0].casefold(), x[1].casefold()))
-scores = sorted({x[2] for x in ranking}, reverse=True)
+# Use the same Russian collation and largest-remainder position groups as V129.
+order_script = """const fs=require('node:fs');const x=JSON.parse(fs.readFileSync(0,'utf8'));
+const c=new Intl.Collator('ru',{sensitivity:'base'});
+x.ranking.sort((a,b)=>b[2]-a[2]||c.compare(a[1],b[1]));
+x.missing.sort((a,b)=>c.compare(a[0],b[0])||c.compare(a[1],b[1]));
+const n=x.ranking.length,w=[0.6,0.3,0.1],counts=w.map(v=>Math.floor(n*v));
+const rem=w.map((v,i)=>({i,fraction:n*v-counts[i]})).sort((a,b)=>b.fraction-a.fraction||a.i-b.i);
+for(let i=0,left=n-counts.reduce((a,b)=>a+b,0);i<left;i++)counts[rem[i].i]++;
+x.counts=counts;process.stdout.write(JSON.stringify(x));"""
+ordered = json.loads(subprocess.run(["node", "-e", order_script], input=json.dumps({"ranking":ranking,"missing":missing_rank},ensure_ascii=False), text=True, capture_output=True, check=True).stdout)
+ranking, missing_rank = ordered["ranking"], ordered["missing"]
+counts = ordered["counts"]
 fills = {"Отлично": "D9EAD3", "Допустимо": "FFF2CC", "Плохо": "F4CCCC"}
 for position, (district, name, count) in enumerate(ranking, 1):
-    bucket = 1 if len(scores) == 1 else min(2, (scores.index(count) * 3) // len(scores))
+    bucket = 0 if position <= counts[0] else 1 if position <= counts[0]+counts[1] else 2
     category = ["Отлично", "Допустимо", "Плохо"][bucket]
     rs.append([position, district, name, count, category, "Есть публикации в опубликованной выборке"])
     for cell in rs[rs.max_row]:
@@ -136,6 +145,12 @@ rank_path = ROOT / "Deputies_YUAO_Ranking.xlsx"
 rank.save(rank_path)
 verified_rank = load_workbook(rank_path, read_only=True)
 assert verified_rank["Рейтинг"].max_row == len(roster) + 1
+actual_counts = [0,0,0]
+for row in verified_rank["Рейтинг"].iter_rows(min_row=2,values_only=True):
+    if row[4] in ("Отлично","Допустимо","Плохо"):
+        actual_counts[("Отлично","Допустимо","Плохо").index(row[4])] += 1
+assert actual_counts == counts, "Ranking groups differ from V129"
+print(f"Verified V129 ranking groups: {counts}")
 verified_rank.close()
 print(f"Validated ranking: {len(roster)} deputies, {len(ranking)} with published posts")
 

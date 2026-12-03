@@ -48,8 +48,14 @@ def run(root,token,budget=50,fetch=api_wall_get,pause=time.sleep):
         calls+=1
         try:
             payload=fetch(h,token,offset)
-        except (OSError,ValueError,TypeError) as e:
+        except urllib.error.HTTPError as e:
+            stopped=("network_http_" if 500 <= e.code < 600 else "http_")+str(e.code)
+            break
+        except OSError as e:
             stopped="network_"+type(e).__name__
+            break
+        except (ValueError,TypeError) as e:
+            stopped="invalid_response_"+type(e).__name__
             break
         if not isinstance(payload,dict):
             stopped="unexpected_response";break

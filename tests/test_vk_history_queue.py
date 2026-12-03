@@ -40,3 +40,18 @@ class HistoryQueueTests(unittest.TestCase):
             self.assertEqual(result["requests"],1)
             self.assertEqual(result["archive_posts"],1)
             self.assertFalse(json.loads((root/STATE).read_text())["enabled"])
+
+    def test_transient_network_retries_but_http_quota_stops(self):
+        import urllib.error
+        for error, enabled in [(urllib.error.URLError("temporary"), True), (urllib.error.HTTPError("https://api.vk.ru",429,"quota",{},None),False),(ValueError("invalid response"),False)]:
+            with self.subTest(error=type(error).__name__), tempfile.TemporaryDirectory() as temp:
+                root=Path(temp)
+                term={"id":"test","start":"2020-01-01","end":"2099-01-01","roster":[{"handle":"alpha"}]}
+                (root/"monitoring-term-v1.js").write_text(PREFIX+json.dumps(term)+";\n")
+                (root/"vk-posts.json").write_text('{"posts":[{"profile":"old","date":"2019-01-01"}]}')
+                (root/"monitor-status.json").write_text('{"profiles":{"alpha":{"status":"success"}}}')
+                def fetch(*args): raise error
+                result=run(root,"TEST",10,fetch=fetch,pause=lambda _:None)
+                self.assertEqual(result["requests"],1)
+                self.assertEqual(result["archive_posts"],1)
+                self.assertEqual(json.loads((root/STATE).read_text())["enabled"],enabled)

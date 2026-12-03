@@ -2,7 +2,7 @@ name: Browser smoke test for approved v129
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'repair/**']
     paths:
       - '.github/workflows/browser-smoke-v129.yml'
       - 'index.html'

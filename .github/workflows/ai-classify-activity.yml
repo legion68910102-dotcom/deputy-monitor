@@ -8,6 +8,7 @@ on:
       - "scripts/activity-batch-helper.cjs"
       - "scripts/test-activity-batching.mjs"
       - "scripts/test-activity-taxonomy.mjs"
+      - "tests/test_repost_detection.cjs"
       - "activity-analysis-v129.js"
       - "activity-category-policy-v1.js"
       - "activity-taxonomy-approved-v1.json"

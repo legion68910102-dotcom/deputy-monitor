@@ -9,7 +9,7 @@ on:
   schedule:
     - cron: '15 12 * * *'
   push:
-    branches: [main]
+    branches: [main, 'repair/**']
     paths:
       - 'scripts/backfill_vk_queue.py'
       - 'tests/test_vk_history_queue.py'

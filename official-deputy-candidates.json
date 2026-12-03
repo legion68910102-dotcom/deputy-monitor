@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T09:42:15.126816+00:00",
+  "generated_at": "2026-12-03T09:52:35.999577+00:00",
   "source": "Official council websites via GitHub Actions",
   "districts": {
     "Бирюлёво Восточное": {
       "source": "https://mrbv.ru/sovet/",
-      "checked_at": "2026-12-02T09:42:15.126834+00:00",
+      "checked_at": "2026-12-03T09:52:35.999597+00:00",
       "status": "stale",
       "candidates": [
         {
@@ -117,7 +117,7 @@
     },
     "Бирюлёво Западное": {
       "source": "https://www.m-bz.ru/",
-      "checked_at": "2026-12-02T09:42:25.450730+00:00",
+      "checked_at": "2026-12-03T09:52:46.328431+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -126,7 +126,7 @@
     },
     "Братеево": {
       "source": "https://mun-brateevo.ru/",
-      "checked_at": "2026-12-02T09:42:27.050151+00:00",
+      "checked_at": "2026-12-03T09:52:47.791308+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -135,7 +135,7 @@
     },
     "Даниловский": {
       "source": "https://danilovskoe.org/index.php/council-of-deputies",
-      "checked_at": "2026-12-02T09:42:27.925891+00:00",
+      "checked_at": "2026-12-03T09:52:48.580949+00:00",
       "status": "names_only",
       "candidates": [],
       "roster": [
@@ -192,7 +192,7 @@
     },
     "Донской": {
       "source": "https://mo-donskoy.ru/",
-      "checked_at": "2026-12-02T09:42:33.711198+00:00",
+      "checked_at": "2026-12-03T09:52:52.762762+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -201,7 +201,7 @@
     },
     "Зябликово": {
       "source": "https://mos-zyablikovo.ru/sovet-deputatov/",
-      "checked_at": "2026-12-02T09:42:34.918581+00:00",
+      "checked_at": "2026-12-03T09:52:53.379860+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -209,7 +209,7 @@
     },
     "Москворечье-Сабурово": {
       "source": "https://mos-saburovo.ru/",
-      "checked_at": "2026-12-02T09:42:35.992065+00:00",
+      "checked_at": "2026-12-03T09:52:54.455360+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -218,8 +218,8 @@
     },
     "Нагатино-Садовники": {
       "source": "https://sovet.n-sadovniki.ru/",
-      "checked_at": "2026-12-02T09:42:36.880722+00:00",
-      "status": "ok",
+      "checked_at": "2026-12-03T09:52:55.136364+00:00",
+      "status": "stale",
       "candidates": [
         {
           "name": "Каминский Юрий Викторович",
@@ -304,11 +304,13 @@
           "source": "https://sovet.n-sadovniki.ru/all_deputies/chuganova_aziza_kabyl_bekovna/"
         }
       ],
-      "pages_checked": 1
+      "pages_checked": 0,
+      "error": "HTTPError",
+      "last_success_at": "2026-12-02T09:42:36.880722+00:00"
     },
     "Нагатинский Затон": {
       "source": "https://nzaton.ru/",
-      "checked_at": "2026-12-02T09:42:38.212505+00:00",
+      "checked_at": "2026-12-03T09:52:55.946884+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -317,15 +319,16 @@
     },
     "Нагорный": {
       "source": "https://monagornoe.ru/",
-      "checked_at": "2026-12-02T09:42:39.370821+00:00",
-      "status": "no_candidates",
+      "checked_at": "2026-12-03T09:52:56.903292+00:00",
+      "status": "unavailable",
       "candidates": [],
       "roster": [],
-      "pages_checked": 1
+      "pages_checked": 0,
+      "error": "HTTPError"
     },
     "Орехово-Борисово Северное": {
       "source": "https://mo-obs.ru/",
-      "checked_at": "2026-12-02T09:42:41.476518+00:00",
+      "checked_at": "2026-12-03T09:52:57.727207+00:00",
       "status": "ok",
       "candidates": [
         {
@@ -435,7 +438,7 @@
     },
     "Орехово-Борисово Южное": {
       "source": "https://mo-obu.ru/",
-      "checked_at": "2026-12-02T09:42:48.633081+00:00",
+      "checked_at": "2026-12-03T09:53:04.716481+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -443,7 +446,7 @@
     },
     "Царицыно": {
       "source": "https://mcaricino.ru/",
-      "checked_at": "2026-12-02T09:42:52.387471+00:00",
+      "checked_at": "2026-12-03T09:53:08.433517+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -451,8 +454,8 @@
     },
     "Чертаново Северное": {
       "source": "https://ch-sever.ru/",
-      "checked_at": "2026-12-02T09:42:58.828024+00:00",
-      "status": "names_only",
+      "checked_at": "2026-12-03T09:53:13.388844+00:00",
+      "status": "stale",
       "candidates": [],
       "roster": [
         {
@@ -464,20 +467,23 @@
           "source": "https://ch-sever.ru/deputaty/deputat_gosudarstvennoj_dumy/"
         }
       ],
-      "pages_checked": 4
+      "pages_checked": 0,
+      "error": "HTTPError",
+      "last_success_at": "2026-12-02T09:42:58.828024+00:00"
     },
     "Чертаново Центральное": {
       "source": "https://chertanovocentr.ru/",
-      "checked_at": "2026-12-02T09:43:04.576466+00:00",
-      "status": "no_candidates",
+      "checked_at": "2026-12-03T09:53:14.198556+00:00",
+      "status": "unavailable",
       "candidates": [],
       "roster": [],
-      "pages_checked": 5
+      "pages_checked": 0,
+      "error": "HTTPError"
     },
     "Чертаново Южное": {
       "source": "https://vmo-chu.ru/",
-      "checked_at": "2026-12-02T09:43:09.007664+00:00",
-      "status": "names_only",
+      "checked_at": "2026-12-03T09:53:14.939315+00:00",
+      "status": "stale",
       "candidates": [],
       "roster": [
         {
@@ -489,7 +495,9 @@
           "source": "https://vmo-chu.ru/deputaty_gosudarstvennoj_dumy_fs_rf/roman_yur_evich_romanenko/"
         }
       ],
-      "pages_checked": 3
+      "pages_checked": 0,
+      "error": "HTTPError",
+      "last_success_at": "2026-12-02T09:43:09.007664+00:00"
     }
   }
 }

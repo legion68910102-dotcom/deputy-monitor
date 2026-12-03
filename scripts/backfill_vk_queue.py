@@ -48,8 +48,14 @@ def run(root,token,budget=50,fetch=api_wall_get,pause=time.sleep):
         calls+=1
         try:
             payload=fetch(h,token,offset)
-        except (OSError,ValueError,TypeError) as e:
+        except urllib.error.HTTPError as e:
+            stopped=("network_http_" if 500 <= e.code < 600 else "http_")+str(e.code)
+            break
+        except OSError as e:
             stopped="network_"+type(e).__name__
+            break
+        except (ValueError,TypeError) as e:
+            stopped="invalid_response_"+type(e).__name__
             break
         if not isinstance(payload,dict):
             stopped="unexpected_response";break
@@ -100,7 +106,9 @@ def run(root,token,budget=50,fetch=api_wall_get,pause=time.sleep):
              "history_blocked":sum(states.get(h,{}).get("state")=="blocked" or status.get(h,{}).get("status")!="success" for h in handles),
              "stopped_reason":stopped,"roster_size":len(handles)}
     progress["last_run"]=summary
-    if stopped:
+    # Retry a transient network failure at the next scheduled bounded batch;
+    # still stop on authorization, quota, malformed responses, and other errors.
+    if stopped and not stopped.startswith("network_"):
         progress["enabled"]=False
     else:
         progress["enabled"]=bool(summary["history_pending"])

@@ -15,11 +15,11 @@ import urllib.request
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-html_path = ROOT / "index.html"
+html_path = ROOT / "index-v129.html"
 html = html_path.read_text(encoding="utf-8")
 match = re.search(r"const officialDeputyPhotos=({.*?});", html)
 if not match:
-    raise SystemExit("Photo map not found; refusing to modify index.html")
+    raise SystemExit("Approved photo map not found")
 photos = json.loads(match.group(1))
 directory = ROOT / "assets/deputy-photos"
 directory.mkdir(parents=True, exist_ok=True)
@@ -90,14 +90,12 @@ by_name = {name: (local, status) for name, local, status in results}
 for name, (local, _) in by_name.items():
     if local:
         photos[name][0] = local
-new_map = json.dumps(photos, ensure_ascii=False, separators=(",", ":"))
-html = html[:match.start(1)] + new_map + html[match.end(1):]
-html_path.write_text(html, encoding="utf-8")
+# Keep approved HTML byte-for-byte unchanged. Persist local mappings in the report only.
 missing = [{"name": name, "url": photos[name][0], "reason": status}
            for name, local, status in results if not local]
 report = {"generated_at": datetime.now(timezone.utc).isoformat(),
           "total": len(photos), "local": len(photos) - len(missing),
-          "missing_count": len(missing), "missing": missing}
+          "missing_count": len(missing), "missing": missing, "photo_map": photos}
 (ROOT / "photo-import-status.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("Local photo archive:", report["local"], "/", report["total"], "; missing:", len(missing))
 for item in missing[:8]:

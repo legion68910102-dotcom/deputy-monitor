@@ -2,7 +2,7 @@ name: Verify filtered XLSX downloads
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'repair/**']
     paths: ['index.html', 'index-v129.html', '.github/workflows/test-filtered-xlsx.yml']
 permissions:
   contents: read

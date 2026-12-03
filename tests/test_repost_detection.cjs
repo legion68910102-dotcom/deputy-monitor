@@ -80,7 +80,7 @@ test("both live HTML versions use shared date filters, and filtered export is of
  for(const path of ["index.html","index-v129.html"]){
   const html=fs.readFileSync(path,"utf8");
   assert.match(html,/date-filter-v1\.js/);
-  assert.match(html,/dmDateFilter\.includes\(post\.date,activityFrom,activityTo\)/);
+  assert.match(html,/dmDateFilter\.includes\(r\.date,from,to\)/);
   assert.match(html,/dmDateFilter\.includes\(r\.date,a,b\)/);
   assert.match(html,/dmDateFilter\.includes\(p\.date,from,to\)/);
   assert.match(html,/id="report-filtered-download"/);
@@ -112,9 +112,15 @@ test("all dates and all archived records are accessible; legacy activity initial
  const win={deputyRoster:[{handle:"a",name:"Иванов Иван"}],dmDateFilter:dates,dmActivityRows:()=>[]};
  vm.runInNewContext(code,{window:win,document:{addEventListener:(n,f)=>callbacks.push(f)}});
  assert.equal(callbacks.length,1);
- for(const path of ["activity-analysis.js","activity-analysis-v129.js"]){
-  const script=fs.readFileSync(path,"utf8");assert.match(script,/slice\(0,resultLimit\)/);assert.match(script,/resultLimit\+=150/);
- }
+ const legacy=fs.readFileSync("activity-analysis.js","utf8");
+ assert.match(legacy,/slice\(0,resultLimit\)/);assert.match(legacy,/resultLimit\+=150/);
+ const current=fs.readFileSync("activity-analysis-v129.js","utf8");
+ assert.match(current,/resultLimit=150/);
+ assert.match(current,/slice\(resultOffset,resultOffset\+resultLimit\)/);
+ assert.match(current,/resultOffset\+=resultLimit/);
+ assert.match(current,/resultOffset=Math\.max\(0,resultOffset-resultLimit\)/);
+ assert.match(current,/Math\.floor\(\(matchedResults\.length-1\)\/resultLimit\)/);
+ assert.equal(fs.readFileSync("index.html","utf8"),fs.readFileSync("index-v129.html","utf8"));
 });
 
 test("approved term excludes historical and next-term posts, including reelected deputies",()=>{

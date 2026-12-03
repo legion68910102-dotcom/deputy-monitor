@@ -16,15 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Collect public workplace data for all 159 profiles
+      - name: Collect public workplace data for current roster
         run: python3 scripts/collect_workplaces.py
-      - name: Sync sourced workplaces to deputy cards
-        run: python3 scripts/sync_workplaces.py
+      # The approved HTML is immutable; refreshed biographies stay in deputies.json.
       - name: Commit source-linked data and report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add deputies.json index.html reports/workplace-collection.json
+          git add deputies.json reports/workplace-collection.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh public workplace biographies across YuAO"
             git push

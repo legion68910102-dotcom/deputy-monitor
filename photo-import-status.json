@@ -1,7 +1,645 @@
 {
-  "generated_at": "2026-11-30T04:26:08.894249+00:00",
+  "generated_at": "2026-12-03T03:01:45.246236+00:00",
   "total": 159,
   "local": 159,
   "missing_count": 0,
-  "missing": []
+  "missing": [],
+  "photo_map": {
+    "Булатов Александр Александрович": [
+      "assets/deputy-photos/5f9b434bcad5a2e16cc8.png",
+      "https://mcaricino.ru/munitsipalnoe-sobranie/deputaty/bulatov-aleksandr-aleksandrovich/"
+    ],
+    "Видутина Оксана Вячеславовна": [
+      "assets/deputy-photos/f9b1eed46c39230003d8.jpg",
+      "https://mcaricino.ru/munitsipalnoe-sobranie/deputaty/vidutina-oksana-vyacheslavovna"
+    ],
+    "Гаврилина Мария Сергеевна": [
+      "assets/deputy-photos/bb8ba5c8bc5220ccd770.jpg",
+      "https://mcaricino.ru/munitsipalnoe-sobranie/deputaty/gavrilina-mariya-sergeevna/"
+    ],
+    "Нуйкина Карина Вячеславовна": [
+      "assets/deputy-photos/8e1759ad3f1211b2f9d6.jpg",
+      "https://mcaricino.ru/munitsipalnoe-sobranie/deputaty/nuykina-karina-vyacheslavovna/"
+    ],
+    "Назарова Елена Андреевна": [
+      "assets/deputy-photos/cd060bbb1a8c50b7581b.jpg",
+      "https://mcaricino.ru/munitsipalnoe-sobranie/deputaty/rubtsova-elena-andreevna/"
+    ],
+    "Тишкова Елена Алексеевна": [
+      "assets/deputy-photos/654b1e03396d022efb4d.jpg",
+      "https://mcaricino.ru/munitsipalnoe-sobranie/deputaty/tishkova-elena-alekseevna"
+    ],
+    "Тютюнникова Екатерина Владимировна": [
+      "assets/deputy-photos/eb3ffac44f79442309d5.png",
+      "https://mcaricino.ru/munitsipalnoe-sobranie/deputaty/tyutyunnikova-ekaterina-vladimirovna/"
+    ],
+    "Шабашева Наталья Викторовна": [
+      "assets/deputy-photos/50126d043bdf8f849333.jpg",
+      "https://mcaricino.ru/munitsipalnoe-sobranie/deputaty/shabasheva-natalya-viktorovna"
+    ],
+    "Шмакова Ольга Сергеевна": [
+      "assets/deputy-photos/658028c0406ece7e2102.jpg",
+      "https://mcaricino.ru/munitsipalnoe-sobranie/deputaty/shmakova-olga-sergeevna/"
+    ],
+    "Глотова Ирина Борисовна": [
+      "assets/deputy-photos/1cf8c09b921759434bc1.jpg",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Демченков Максим Леонидович": [
+      "assets/deputy-photos/d4b69c88e20f23e88727.jpg",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Нефедова Светлана Юрьевна": [
+      "assets/deputy-photos/b29ab7ad9a909f404f95.jpg",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Новосельская Людмила Александровна": [
+      "assets/deputy-photos/f89b9c27ec7690bab0ad.jpg",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Ткач Ирина Петровна": [
+      "assets/deputy-photos/c5cc0b14287940e06a76.jpg",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Донская Татьяна Викторовна": [
+      "assets/deputy-photos/135fc0f12dcf51fd0bba.png",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Золкина Ирина Вячеславовна": [
+      "assets/deputy-photos/e08ce2b0a7a4f468f7e8.jpg",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Комиссарова Альбина Анатольевна": [
+      "assets/deputy-photos/3cf2954db97391a235d7.png",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Овчинникова Светлана Юрьевна": [
+      "assets/deputy-photos/de3de179e6df0d62096c.png",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Яшкин Андрей Петрович": [
+      "assets/deputy-photos/48676ee47a2c7891da26.jpg",
+      "https://mo-obu.ru/deputaty/"
+    ],
+    "Мордовин Андрей Юрьевич": [
+      "assets/deputy-photos/3c4498953c7aa1576d54.jpg",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Лапланш Елена Львовна": [
+      "assets/deputy-photos/b018cc7af971bc28d5f0.png",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Заплатникова Людмила Викторовна": [
+      "assets/deputy-photos/abca7bfff7f637be10b8.jpg",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Коннова Елена Львовна": [
+      "assets/deputy-photos/aeaec0eb6e890387a638.jpg",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Дмитриева Наталия Николаевна": [
+      "assets/deputy-photos/a8034ec31d80088df8d1.jpg",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Баранчикова Наталья Алексеевна": [
+      "assets/deputy-photos/bc649f891c36d99510b2.jpg",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Ежкова Анна Александровна": [
+      "assets/deputy-photos/a301ff0aaa769c34a92f.jpg",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Кускова Надежда Юрьевна": [
+      "assets/deputy-photos/f6bc8b356f02dca6337a.jpg",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Сысоева Людмила Анатольевна": [
+      "assets/deputy-photos/6a6701a90ccd9a604ae2.jpg",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Долгашова Галина Георгиевна": [
+      "assets/deputy-photos/ea33dc358a4a7770adc2.jpg",
+      "https://mo-obs.ru/sovet-deputatov/deputatyi/"
+    ],
+    "Винокуров Роман Евгеньевич": [
+      "assets/deputy-photos/a73de904804540cf9c5c.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Балыков Дмитрий Евгеньевич": [
+      "assets/deputy-photos/e422d425667c8dbbf676.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Башлыкова Мария Николаевна": [
+      "assets/deputy-photos/445b520f066b425be815.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Быкова Юлия Валерьевна": [
+      "assets/deputy-photos/a4a2828a9b377b0c5e6a.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Головин Михаил Сергеевич": [
+      "assets/deputy-photos/20360f1002328630cfbf.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Горбунов Станислав Игоревич": [
+      "assets/deputy-photos/a100eabe26d9a2fd97dc.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Горемыкин Михаил Юрьевич": [
+      "assets/deputy-photos/9c2d8874acd7e31fcb9c.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Коршунова Наталья Евгеньевна": [
+      "assets/deputy-photos/9112aaa35d99a6bc44b3.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Кундыль Татьяна Евгеньевна": [
+      "assets/deputy-photos/b7546290c8b2643df0d6.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Рузина Лидия Владимировна": [
+      "assets/deputy-photos/d7baee6dc898e6fe373e.jpg",
+      "http://nzaton.ru/assembly/deputy"
+    ],
+    "Ильясов Харис Нябиуллович": [
+      "assets/deputy-photos/4013243af07ea88593b7.webp",
+      "https://asafov.ru/person/ilyasov-haris-nyabiullovich"
+    ],
+    "Молчанов Павел Викторович": [
+      "assets/deputy-photos/b8c5e9f1c177908c889c.webp",
+      "https://asafov.ru/person/molchanov-pavel-viktorovich"
+    ],
+    "Нерсесова Елена Валериевна": [
+      "assets/deputy-photos/e8fc7e131197fefce1b1.webp",
+      "https://asafov.ru/person/nersesova-elena-valerievna"
+    ],
+    "Птицына Ксения Кирилловна": [
+      "assets/deputy-photos/7128e49c9459b7feabb1.webp",
+      "https://asafov.ru/person/pticzyna-kseniya-kirillovna"
+    ],
+    "Сычева Наталья Владимировна": [
+      "assets/deputy-photos/151d990517f052ea8edf.webp",
+      "https://asafov.ru/person/sycheva-natalya-vladimirovna"
+    ],
+    "Алейникова Юлия Владимировна": [
+      "assets/deputy-photos/80065dd5add1fca876a5.webp",
+      "https://asafov.ru/person/alejnikova-yuliya-vladimirovna"
+    ],
+    "Антонова Лариса Петровна": [
+      "assets/deputy-photos/6c9fb14a7128cded4966.webp",
+      "https://asafov.ru/person/antonova-larisa-petrovna"
+    ],
+    "Голубева Елена Васильевна": [
+      "assets/deputy-photos/644f10f5a6b7a87a148c.webp",
+      "https://asafov.ru/person/golubeva-elena-vasilevna"
+    ],
+    "Кутайсова Наталья Викторовна": [
+      "assets/deputy-photos/057ede9a1c6d49971b04.webp",
+      "https://asafov.ru/person/kutajsova-natalya-viktorovna"
+    ],
+    "Рытов Сергей Владимирович": [
+      "assets/deputy-photos/787e25dc0b466c150ebd.webp",
+      "https://asafov.ru/person/rytov-sergej-vladimirovich"
+    ],
+    "Бойков Алексей Александрович": [
+      "assets/deputy-photos/6a64fb102fb010f83fcc.webp",
+      "https://asafov.ru/person/bojkov-aleksej-aleksandrovich"
+    ],
+    "Есин Александр Борисович": [
+      "assets/deputy-photos/98a241c4ec4f4630468d.webp",
+      "https://asafov.ru/person/esin-aleksandr-borisovich"
+    ],
+    "Конарев Илья Сергеевич": [
+      "assets/deputy-photos/46c3b13358153b3315f1.webp",
+      "https://asafov.ru/person/konarev-ilya-sergeevich"
+    ],
+    "Леликова Елена Сергеевна": [
+      "assets/deputy-photos/454e012d740859d867c4.webp",
+      "https://asafov.ru/person/lelikova-elena-sergeevna"
+    ],
+    "Терехова Ирина Юрьевна": [
+      "assets/deputy-photos/f4a7dc4abe2efdc657e1.webp",
+      "https://asafov.ru/person/terehova-irina-yurevna"
+    ],
+    "Бурых Ярослав Юрьевич": [
+      "assets/deputy-photos/320ca3e21b51e4975af4.webp",
+      "https://asafov.ru/person/buryh-yaroslav-yurevich"
+    ],
+    "Виноградова Елена Геннадьевна": [
+      "assets/deputy-photos/22f2869ed49eb58a438e.webp",
+      "https://asafov.ru/person/vinogradova-elena-gennadevna"
+    ],
+    "Жабина Татьяна Викторовна": [
+      "assets/deputy-photos/ecdd00251c81546febb1.webp",
+      "https://asafov.ru/person/zhabina-tatyana-viktorovna"
+    ],
+    "Мартанова Юлия Валентиновна": [
+      "assets/deputy-photos/ffc291d82c485d1800a4.webp",
+      "https://asafov.ru/person/martanova-yuliya-valentinovna"
+    ],
+    "Орехов Александр Валентинович": [
+      "assets/deputy-photos/e0e981768876944cfe5d.webp",
+      "https://asafov.ru/person/orehov-aleksandr-valentinovich"
+    ],
+    "Белоусова Ольга Андреевна": [
+      "assets/deputy-photos/b1b29c2c850c36963db8.webp",
+      "https://asafov.ru/person/belousova-olga-andreevna"
+    ],
+    "Гонцова Ирина Борисовна": [
+      "assets/deputy-photos/1b62d1c0c172251b7541.webp",
+      "https://asafov.ru/person/gonczova-irina-borisovna"
+    ],
+    "Коростиленко Елена Алексеевна": [
+      "assets/deputy-photos/9c3b2176f923e34e0402.webp",
+      "https://asafov.ru/person/korostilenko-elena-alekseevna"
+    ],
+    "Уколова Елена Васильевна": [
+      "assets/deputy-photos/dfd4336ace1b96f3b59b.webp",
+      "https://asafov.ru/person/ukolova-elena-vasilevna"
+    ],
+    "Чинилина Ирина Викторовна": [
+      "assets/deputy-photos/6fc8dceeec8170b40a33.webp",
+      "https://asafov.ru/person/chinilina-irina-viktorovna"
+    ],
+    "Власенко Антон Юрьевич": [
+      "assets/deputy-photos/0cecc8ce40c4bd72d3ec.webp",
+      "https://asafov.ru/person/vlasenko-anton-yurevich"
+    ],
+    "Волков Дмитрий Александрович": [
+      "assets/deputy-photos/dd5a3dac19f141e74a49.webp",
+      "https://asafov.ru/person/volkov-dmitrij-aleksandrovich"
+    ],
+    "Вольская Анна Львовна": [
+      "assets/deputy-photos/736df4de7dfef557a59b.webp",
+      "https://asafov.ru/person/volskaya-anna-lvovna"
+    ],
+    "Ильяшенко Александр Викторович": [
+      "assets/deputy-photos/7bd2a9d16702b23ffbfc.webp",
+      "https://asafov.ru/person/ilyashenko-aleksandr-viktorovich"
+    ],
+    "Серегин Александр Викторович": [
+      "assets/deputy-photos/39439fbf39a21a988b60.webp",
+      "https://asafov.ru/person/ceregin-aleksandr-viktorovich"
+    ],
+    "Аркусов Дмитрий Юрьевич": [
+      "assets/deputy-photos/dba59a86163fce236692.webp",
+      "https://asafov.ru/person/arkusov-dmitrij-yurevich"
+    ],
+    "Кирьянова Людмила Николаевна": [
+      "assets/deputy-photos/1abb34a18eadd922d8cf.webp",
+      "https://asafov.ru/person/kiryanova-lyudmila-nikolaevna"
+    ],
+    "Левштанов Дмитрий Николаевич": [
+      "assets/deputy-photos/c957710f2347d995b9f4.webp",
+      "https://asafov.ru/person/levshtanov-dmitrij-nikolaevich"
+    ],
+    "Фадеева Инна Геннадьевна": [
+      "assets/deputy-photos/ea70c7b517d220b97fcc.webp",
+      "https://asafov.ru/person/fadeeva-inna-gennadevna"
+    ],
+    "Иванов Олег Игорьевич": [
+      "assets/deputy-photos/0418832525ee910d4d66.webp",
+      "https://asafov.ru/person/ivanov-oleg-igorevich"
+    ],
+    "Подольская Ольга Вячеславовна": [
+      "assets/deputy-photos/650dc8d5401d874beb0b.webp",
+      "https://asafov.ru/person/podolskaya-olga-vyacheslavovna"
+    ],
+    "Сагаловская Надежда Викторовна": [
+      "assets/deputy-photos/5f97cc81d0cdf31eb08b.webp",
+      "https://asafov.ru/person/sagalovskaya-nadezhda-viktorovna"
+    ],
+    "Султанов Владислав Геннадьевич": [
+      "assets/deputy-photos/fc21b5109d43b62f173b.webp",
+      "https://asafov.ru/person/sultanov-vladislav-gennadevich"
+    ],
+    "Аббасова Наталья Александровна": [
+      "assets/deputy-photos/04584f503a251dc7f8d4.webp",
+      "https://asafov.ru/person/abbasova-natalya-aleksandrovna"
+    ],
+    "Григорьева Людмила Васильевна": [
+      "assets/deputy-photos/f10e56157c36843a76b7.webp",
+      "https://asafov.ru/person/grigoreva-lyudmila-vasilevna"
+    ],
+    "Родионова Татьяна Вячеславовна": [
+      "assets/deputy-photos/ba2634fd9a362f47c23f.webp",
+      "https://asafov.ru/person/rodionova-tatyana-vyacheslavovna"
+    ],
+    "Граськин Сергей Сергеевич": [
+      "assets/deputy-photos/fb4f797c2140420435f1.webp",
+      "https://asafov.ru/person/graskin-sergej-sergeevich"
+    ],
+    "Зайковская Галина Викторовна": [
+      "assets/deputy-photos/ff5f0aded1e8ea1302f5.webp",
+      "https://asafov.ru/person/zajkovskaya-galina-viktorovna"
+    ],
+    "Кобцев Павел Николаевич": [
+      "assets/deputy-photos/d18dae5084c1a03db275.webp",
+      "https://asafov.ru/person/kobczev-pavel-nikolaevich"
+    ],
+    "Скорлупкина Лариса Николаевна": [
+      "assets/deputy-photos/7b68614ca40025bb64a9.webp",
+      "https://asafov.ru/person/skorlupkina-larisa-nikolaevna"
+    ],
+    "Фурсова Елена Даниловна": [
+      "assets/deputy-photos/f068e355346965cf5bd5.webp",
+      "https://asafov.ru/person/fursova-elena-danilovna"
+    ],
+    "Кабанова Татьяна Викторовна": [
+      "assets/deputy-photos/72092fe034a2cd039340.webp",
+      "https://asafov.ru/person/kabanova-tatyana-viktorovna"
+    ],
+    "Костюшина Светлана Викторовна": [
+      "assets/deputy-photos/753854968f8e8c435e49.webp",
+      "https://asafov.ru/person/kostyushina-svetlana-viktorovna"
+    ],
+    "Резков Владислав Валерьевич": [
+      "assets/deputy-photos/7311c04cac54b7fddfec.webp",
+      "https://asafov.ru/person/rezkov-vladislav-valerevich"
+    ],
+    "Седачева Юлия Владимировна": [
+      "assets/deputy-photos/df5a52f517a0709b3275.webp",
+      "https://asafov.ru/person/sedacheva-yuliya-vladimirovna"
+    ],
+    "Шерстюк Элина Сергеевна": [
+      "assets/deputy-photos/e7daded1565dc51dcf9a.webp",
+      "https://asafov.ru/person/sherstyuk-elina-sergeevna"
+    ],
+    "Пушкин Павел Павлович": [
+      "assets/deputy-photos/718f41944497a0c2b5e1.webp",
+      "https://asafov.ru/person/pushkin-pavel-pavlovich"
+    ],
+    "Рафальская Ирина Владимировна": [
+      "assets/deputy-photos/867b9a4013388570200a.webp",
+      "https://asafov.ru/person/rafalskaya-irina-vladimirovna"
+    ],
+    "Тиханова Альбина Викторовна": [
+      "assets/deputy-photos/c386a96397f2fca05c88.webp",
+      "https://asafov.ru/person/tihanova-albina-viktorovna"
+    ],
+    "Харитонова Алия Гафурджановна": [
+      "assets/deputy-photos/930efac3c0f405fba304.webp",
+      "https://asafov.ru/person/haritonova-aliya-gafurdzhanovna"
+    ],
+    "Воропаева Алла Викторовна": [
+      "assets/deputy-photos/89882d9de39c4b12e9b8.webp",
+      "https://asafov.ru/person/voropaeva-alla-viktorovna"
+    ],
+    "Каляев Александр Вячеславович": [
+      "assets/deputy-photos/f9ea2e8c6812fdef94a5.webp",
+      "https://asafov.ru/person/kalyaev-aleksandr-vyacheslavovich"
+    ],
+    "Рябева Евгения Николаевна": [
+      "assets/deputy-photos/97266e378a5c8f953406.webp",
+      "https://asafov.ru/person/ryabeva-evgeniya-nikolaevna"
+    ],
+    "Семёнов Дмитрий Витальевич": [
+      "assets/deputy-photos/074779f31ea1fe273c96.webp",
+      "https://asafov.ru/person/semenov-dmitrij-vitalevich"
+    ],
+    "Шлякова Елена Николаевна": [
+      "assets/deputy-photos/1988f3976765d6f7aef4.webp",
+      "https://asafov.ru/person/shlyakova-elena-nikolaevna"
+    ],
+    "Алленов Андрей Михайлович": [
+      "assets/deputy-photos/d4107c3e50d82ecf95a8.webp",
+      "https://asafov.ru/person/allenov-andrej-mihajlovich"
+    ],
+    "Андрианов Михаил Владимирович": [
+      "assets/deputy-photos/97bbea75471101e2bddc.webp",
+      "https://asafov.ru/person/andrianov-mihail-vladimirovich"
+    ],
+    "Заусаева Наталья Васильевна": [
+      "assets/deputy-photos/17fa30cd1b3988be9ea1.webp",
+      "https://asafov.ru/person/zausaeva-natalya-vasilevna"
+    ],
+    "Кондрашов Артем Вячеславович": [
+      "assets/deputy-photos/0f3f894de35aaf15be1d.webp",
+      "https://asafov.ru/person/kondrashov-artem-vyacheslavovich"
+    ],
+    "Москалев Александр Евгеньевич": [
+      "assets/deputy-photos/5ce99c1065446f3304bb.webp",
+      "https://asafov.ru/person/moskalev-aleksandr-evgenevich"
+    ],
+    "Абертасов Андрей Алексеевич": [
+      "assets/deputy-photos/920f4770eda0801d0ab6.webp",
+      "https://asafov.ru/person/abertasov-andrej-alekseevich"
+    ],
+    "Комаха Вячеслав Михайлович": [
+      "assets/deputy-photos/3bb1f530760bff186219.webp",
+      "https://asafov.ru/person/komaha-vyacheslav-mihajlovich"
+    ],
+    "Кондратьева Екатерина Вадимовна": [
+      "assets/deputy-photos/d535798073377988a33e.webp",
+      "https://asafov.ru/person/kondrateva-ekaterina-vadimovna"
+    ],
+    "Кудинова Марина Феликсовна": [
+      "assets/deputy-photos/c187226a8a5966cfe9c2.webp",
+      "https://asafov.ru/person/kudinova-marina-feliksovna"
+    ],
+    "Потёмкин Анатолий Викторович": [
+      "assets/deputy-photos/f1a33f32c5599a16d62a.webp",
+      "https://asafov.ru/person/potyomkin-anatolij-viktorovich"
+    ],
+    "Каминский Юрий Викторович": [
+      "assets/deputy-photos/6aa0b42404a1d5320047.webp",
+      "https://asafov.ru/person/kaminskij-yurij-viktorovich"
+    ],
+    "Михарева Наталья Борисовна": [
+      "assets/deputy-photos/2561c1cbb0bf71a504b4.webp",
+      "https://asafov.ru/person/mihareva-natalya-borisovna"
+    ],
+    "Сафонова Татьяна Владимировна": [
+      "assets/deputy-photos/2da1d056216ac52f099b.webp",
+      "https://asafov.ru/person/safonova-tatyana-vladimirovna"
+    ],
+    "Тихомиров Алексей Александрович": [
+      "assets/deputy-photos/ee2b23e18ea5dcf3cdee.webp",
+      "https://asafov.ru/person/tihomirov-aleksej-aleksandrovich"
+    ],
+    "Никольская Анджела Вадимовна": [
+      "assets/deputy-photos/c8597035632d8a01a143.webp",
+      "https://asafov.ru/person/nikolskaya-andzhela-vadimovna"
+    ],
+    "Сезёмов Андрей Владимирович": [
+      "assets/deputy-photos/bd1e6e112c9b768559fc.webp",
+      "https://asafov.ru/person/sezyomov-andrej-vladimirovich"
+    ],
+    "Уваров Антон Анатольевич": [
+      "assets/deputy-photos/9cb48d4eeaf0fbdcb0bb.webp",
+      "https://asafov.ru/person/uvarov-anton-anatolevich"
+    ],
+    "Чуганова Азиза Кабыльбековна": [
+      "assets/deputy-photos/9c06598f6ec8ea20aaa2.webp",
+      "https://asafov.ru/person/chuganova-aziza-kabylbekovna"
+    ],
+    "Введенская Инна Васильевна": [
+      "assets/deputy-photos/aae23fae9bd721dfffa5.webp",
+      "https://asafov.ru/person/vvedenskaya-inna-vasilevna"
+    ],
+    "Виноградова Елена Михайловна": [
+      "assets/deputy-photos/1fbfea23a2f6f5f91b3a.webp",
+      "https://asafov.ru/person/vinogradova-elena-mihajlovna"
+    ],
+    "Кульнев Дмитрий Владимирович": [
+      "assets/deputy-photos/bbcd0c78b85ef82b6c44.webp",
+      "https://asafov.ru/person/kulnev-dmitrij-vladimirovich"
+    ],
+    "Рыгин Алексей Борисович": [
+      "assets/deputy-photos/7a8c62be419ff10155fb.webp",
+      "https://asafov.ru/person/rygin-aleksej-borisovich"
+    ],
+    "Шутов Павел Викторович": [
+      "assets/deputy-photos/9564d4e7d4f0d33019b6.webp",
+      "https://asafov.ru/person/shutov-pavel-viktorovich"
+    ],
+    "Бурова Екатерина Николаевна": [
+      "assets/deputy-photos/c3d09aadb5176f8c32b4.webp",
+      "https://asafov.ru/person/burova-ekaterina-nikolaevna"
+    ],
+    "Горн Виктор Викторович": [
+      "assets/deputy-photos/12c5e899bc769c211cbd.webp",
+      "https://asafov.ru/person/gorn-viktor-viktorovich"
+    ],
+    "Новикова Юлия Ивановна": [
+      "assets/deputy-photos/8f94f6e4151d6b847db8.webp",
+      "https://asafov.ru/person/novikova-yuliya-ivanovna"
+    ],
+    "Тарасенко Ольга Вячеславовна": [
+      "assets/deputy-photos/6aee7108d1c394f22a13.webp",
+      "https://asafov.ru/person/tarasenko-olga-vyacheslavovna"
+    ],
+    "Филиппова Татьяна Викторовна": [
+      "assets/deputy-photos/be6c2b16ba2a6e229d69.webp",
+      "https://asafov.ru/person/filippova-tatyana-viktorovna"
+    ],
+    "Абрамова Елена Ивановна": [
+      "assets/deputy-photos/8bf62cee023599a254a9.webp",
+      "https://asafov.ru/person/abramova-elena-ivanovna"
+    ],
+    "Горбачёв Антон Сергеевич": [
+      "assets/deputy-photos/90a0b9e0ac6a03aedf93.webp",
+      "https://asafov.ru/person/gorbachyov-anton-sergeevich"
+    ],
+    "Курапов Пётр Геннадьевич": [
+      "assets/deputy-photos/8bc48ef667583916a061.webp",
+      "https://asafov.ru/person/kurapov-petr-gennadevich"
+    ],
+    "Морозова Ирина Викторовна": [
+      "assets/deputy-photos/b213e813948ed8c020e4.webp",
+      "https://asafov.ru/person/morozova-irina-viktorovna"
+    ],
+    "Смирнов Валерий Николаевич": [
+      "assets/deputy-photos/7920250802893e836c14.webp",
+      "https://asafov.ru/person/smirnov-valerij-nikolaevich"
+    ],
+    "Андреева Светлана Александровна": [
+      "assets/deputy-photos/c755687ab90155762712.webp",
+      "https://asafov.ru/person/andreeva-svetlana-aleksandrovna"
+    ],
+    "Лукоянов Алексей Александрович": [
+      "assets/deputy-photos/5283d3e96a76d581d4ca.webp",
+      "https://asafov.ru/person/lukoyanov-aleksej-aleksandrovich"
+    ],
+    "Морозов Максим Александрович": [
+      "assets/deputy-photos/82dbab6dcfce07aedf3a.webp",
+      "https://asafov.ru/person/morozov-maksim-aleksandrovich"
+    ],
+    "Ряхмятуллина Алла Рафековна": [
+      "assets/deputy-photos/100bae6698073da1911f.webp",
+      "https://asafov.ru/person/ryahmyatullina-alla-rafekovna"
+    ],
+    "Тозик Александр Михайлович": [
+      "assets/deputy-photos/04fae3050efdccd8fb53.webp",
+      "https://asafov.ru/person/tozik-aleksandr-mihajlovich"
+    ],
+    "Ларионова Евгения Иосифовна": [
+      "assets/deputy-photos/cd3171b689dcd9f214e6.webp",
+      "https://asafov.ru/person/larionova-evgeniya-iosifovna"
+    ],
+    "Полозов Сергей Андреевич": [
+      "assets/deputy-photos/8e3886ad8f2f0fb0d0b8.webp",
+      "https://asafov.ru/person/polozov-sergej-andreevich"
+    ],
+    "Родина Ирина Алексеевна": [
+      "assets/deputy-photos/1738ece14c49a6b779ae.webp",
+      "https://asafov.ru/person/rodina-irina-alekseevna"
+    ],
+    "Смитиенко Степан Борисович": [
+      "assets/deputy-photos/e60640800502512ec2a7.webp",
+      "https://asafov.ru/person/smitienko-stepan"
+    ],
+    "Мелешин Василий Владимирович": [
+      "assets/deputy-photos/0580b63d478de2b79c01.webp",
+      "https://asafov.ru/person/meleshin-vasilij-vladimirovich"
+    ],
+    "Миронов Дмитрий Павлович": [
+      "assets/deputy-photos/a2c853bf5c80daeb6421.webp",
+      "https://asafov.ru/person/mironov-dmitrij-pavlovich"
+    ],
+    "Репкина Елена Владимировна": [
+      "assets/deputy-photos/d4ab5d2285ae7ff217a4.webp",
+      "https://asafov.ru/person/repkina-elena-vladimirovna"
+    ],
+    "Рыбакова Евгения Валентиновна": [
+      "assets/deputy-photos/486d01aa60b780556ca2.webp",
+      "https://asafov.ru/person/rybakova-evgeniya-valentinovna"
+    ],
+    "Шиндряева Наталья Николаевна": [
+      "assets/deputy-photos/2e002f7d89ff4ae9c900.webp",
+      "https://asafov.ru/person/shindryaeva-natalya-nikolaevna"
+    ],
+    "Зотова Маргарита Сергеевна": [
+      "assets/deputy-photos/b89df63e7659ffc22062.webp",
+      "https://asafov.ru/person/zotova-margarita-sergeevna"
+    ],
+    "Кашлев Сергей Николаевич": [
+      "assets/deputy-photos/83a8b5f6c1fa819cd6d2.webp",
+      "https://asafov.ru/person/kashlev-sergej-nikolaevich"
+    ],
+    "Кураш Ирина Анатольевна": [
+      "assets/deputy-photos/634f2d183c4756c0575f.webp",
+      "https://asafov.ru/person/kurash-irina-anatolevna"
+    ],
+    "Новиков Александр Анатольевич": [
+      "assets/deputy-photos/f00e1aff4c1ae50e437d.webp",
+      "https://asafov.ru/person/novikov-aleksandr-anatolevich"
+    ],
+    "Птушкина Наталья Александровна": [
+      "assets/deputy-photos/3a895d60d27a71372edb.webp",
+      "https://asafov.ru/person/ptushkina-natalya-aleksandrovna"
+    ],
+    "Бордовская Ольга Геннадьевна": [
+      "assets/deputy-photos/02061965c24239d34e67.webp",
+      "https://asafov.ru/person/bordovskaya-olga-gennadevna"
+    ],
+    "Гунина Екатерина Алексеевна": [
+      "assets/deputy-photos/8892bcd6740b3c516402.webp",
+      "https://asafov.ru/person/gunina-ekaterina-alekseevna"
+    ],
+    "Леонова Наталья Александровна": [
+      "assets/deputy-photos/9d8d473b43e60740e085.webp",
+      "https://asafov.ru/person/leonova-natalya-aleksandrovna"
+    ],
+    "Маркова Татьяна Владимировна": [
+      "assets/deputy-photos/93aec3bdcaf160973146.webp",
+      "https://asafov.ru/person/markova-tatyana-vladimirovna"
+    ],
+    "Смирнова Елена Владимировна": [
+      "assets/deputy-photos/d42d733b677901495413.webp",
+      "https://asafov.ru/person/smirnova-elena-vladimirovna"
+    ],
+    "Ситников Иван Иванович": [
+      "assets/deputy-photos/2a8f41364da8a4de4bc9.webp",
+      "https://asafov.ru/person/sitnikov-ivan-ivanovich"
+    ],
+    "Анисимова Светлана Геннадьевна": [
+      "assets/deputy-photos/a90a8d53db294beae847.webp",
+      "https://asafov.ru/person/anisimova-svetlana"
+    ],
+    "Коношенко Богдан Александрович": [
+      "assets/deputy-photos/3cc0abe803d2eca975ec.webp",
+      "https://asafov.ru/person/konoshenko-bogdan-aleksandrovich"
+    ]
+  }
 }

@@ -36,3 +36,44 @@ jobs:
           node --test tests/test_repost_detection.cjs
           node scripts/audit-ai-coverage.mjs
           echo "Zero-cost mode: local rules in browser; historical AI cache retained; no GigaChat requests."
+
+  publish-coverage:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    concurrency:
+      group: ai-coverage-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Publish real AI counters and metadata without API calls
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/audit-ai-coverage.mjs --sync-metadata
+          node scripts/audit-ai-coverage.mjs
+          git add ai-analysis.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Synchronize AI coverage and source-only metadata (no model requests)"
+          # A concurrent publication must not cause stale counters or overwrite data.
+          git fetch origin main
+          if [ "$(git rev-parse HEAD^:vk-posts.json)" != "$(git rev-parse origin/main:vk-posts.json)" ] || [ "$(git rev-parse HEAD^:ai-analysis.json)" != "$(git rev-parse origin/main:ai-analysis.json)" ]; then
+            echo "::error::Source or AI cache changed during audit; retry on new snapshot."
+            exit 1
+          fi
+          git rebase origin/main
+          git push origin HEAD:main
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

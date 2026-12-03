@@ -5,7 +5,7 @@
 ## Настройка
 1. Создайте проект GigaChat API в кабинете [Sber Developers](https://developers.sber.ru/docs/ru/gigachat/individuals-quickstart) и скопируйте **Authorization key**.
 2. В репозитории GitHub откройте **Settings → Secrets and variables → Actions → New repository secret**, укажите имя `GIGACHAT_AUTH_KEY`, а в значении — ключ авторизации GigaChat. Не добавляйте префикс `Basic`, если его нет в скопированном значении; скрипт обработает оба варианта.
-3. Откройте **Actions → AI classification of deputy publications → Run workflow**. Запуск по расписанию сохранён: дважды в день. Автоматический запуск происходит также при изменении `vk-posts.json`.
+3. Текущий режим (03.12.2026) — **без платных запросов**. Workflow `Activity classification (zero-cost local rules)` проверяет методику, сверяет кэш с архивом и обновляет счётчики и метаданные публикаций без текста. GigaChat не вызывается. Полноценный переанализ возможен только при подтверждённом бесплатном лимите; включать `DEPUTY_MONITOR_ALLOW_BILLABLE_AI=YES` без согласия владельца нельзя.
 4. Если GitHub Actions сообщает об ошибке проверки TLS-сертификата, скачайте корневой сертификат Минцифры **из официального источника**, сохраните PEM-текст в дополнительном секрете GitHub Actions `GIGACHAT_CA_PEM` и повторите запуск. Workflow автоматически подключит его через `NODE_EXTRA_CA_CERTS`, **не отключая** TLS-проверку. [Официальная инструкция GigaChat](https://developers.sber.ru/docs/ru/gigachat/certificates).
 5. Проверьте `ai-analysis.json`: поля `provider: "gigachat"`, `model`, `status`, `classified_posts`. На сайте откройте вкладку **🧠 Анализ**.
 

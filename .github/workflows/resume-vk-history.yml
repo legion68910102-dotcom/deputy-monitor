@@ -70,4 +70,5 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
             gh workflow run build-excel-report.yml --repo "$GITHUB_REPOSITORY" --ref main
+            gh workflow run ai-classify-activity.yml --repo "$GITHUB_REPOSITORY" --ref main
           fi

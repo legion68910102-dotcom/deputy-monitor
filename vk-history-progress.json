@@ -1015,7 +1015,7 @@
     "stopped_reason": "network_URLError",
     "roster_size": 158
   },
-  "enabled": false,
+  "enabled": true,
   "previous_roster_last_run": {
     "requests": 50,
     "new_posts": 1,

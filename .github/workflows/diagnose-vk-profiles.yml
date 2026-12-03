@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/diagnose-vk-profiles.yml'
+      - 'scripts/diagnose_vk_profiles.py'
 permissions:
   contents: read
 concurrency:

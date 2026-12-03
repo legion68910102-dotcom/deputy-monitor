@@ -28,21 +28,27 @@ jobs:
       - run: python -m unittest discover -s tests -p test_vk_history_queue.py -v
   collect:
     needs: check
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.confirm_free_quota == 'YES'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.confirm_free_quota == 'YES') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[resume-vk-history-once]')))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Confirm previously enabled queue or manual approval
         id: gate
         env:
           EVENT: ${{ github.event_name }}
         run: |
           python - <<'PY'
-          import json,os
+          import json,os,datetime
           from pathlib import Path
           p=Path("vk-history-progress.json")
-          active=os.environ["EVENT"]=="workflow_dispatch" or (p.exists() and json.loads(p.read_text()).get("enabled") is True)
+          state=json.loads(p.read_text()) if p.exists() else {}
+          today=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          # One bounded batch per UTC day, including explicit one-off recovery.
+          active=(os.environ["EVENT"]=="workflow_dispatch" or state.get("enabled") is True) and str(state.get("last_run_at",""))[:10]!=today
+          if not active: print("History queue disabled or daily batch already attempted; no API requests.")
           with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write("active="+str(active).lower()+"\n")
           PY
       - name: Process at most 50 public wall requests

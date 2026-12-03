@@ -106,6 +106,7 @@ def run(root,token,budget=50,fetch=api_wall_get,pause=time.sleep):
              "history_blocked":sum(states.get(h,{}).get("state")=="blocked" or status.get(h,{}).get("status")!="success" for h in handles),
              "stopped_reason":stopped,"roster_size":len(handles)}
     progress["last_run"]=summary
+    progress["last_run_at"]=dt.datetime.now(dt.timezone.utc).isoformat()
     # Retry a transient network failure at the next scheduled bounded batch;
     # still stop on authorization, quota, malformed responses, and other errors.
     if stopped and not stopped.startswith("network_"):

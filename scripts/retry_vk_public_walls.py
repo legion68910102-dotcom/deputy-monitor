@@ -135,7 +135,7 @@ def main():
         return payload
     rows=[]
     stopped=None
-    resolver={"available":True}
+    resolver={"available":os.environ.get("VK_RESOLVE_USERS","1")!="0"}
     for person,prior in targets:
         try:
             row=retry(person,prior,call,resolver)

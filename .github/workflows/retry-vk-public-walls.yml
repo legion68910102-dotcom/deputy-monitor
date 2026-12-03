@@ -21,6 +21,7 @@ jobs:
       - name: Recheck existing public addresses (28 calls maximum)
         env:
           VK_TOKEN: ${{ secrets.VK_TOKEN }}
+          VK_RESOLVE_USERS: '0' # Current credential cannot use account-resolution methods
         run: python scripts/retry_vk_public_walls.py
       - name: Upload diagnostic metadata
         if: always()

@@ -6,13 +6,13 @@
   "policy_version": 3,
   "provider": "gigachat",
   "status": "partial",
-  "generated_at": "2026-12-04T13:37:22.680Z",
+  "generated_at": "2026-12-04T19:58:54.435Z",
   "model": "GigaChat-2-Pro",
   "source": "vk-posts.json",
-  "total_posts": 22582,
+  "total_posts": 22675,
   "classified_posts": 857,
   "legacy_classified_posts": 0,
-  "pending_posts": 21222,
+  "pending_posts": 21313,
   "blocked_posts": 9,
   "posts": {
     "aabulatov\u001fhttps://vk.com/wall352446434_1674\u001f2026-11-22": {
@@ -16878,6 +16878,22 @@
       "explanation": "Текст не получен.",
       "evidence": "",
       "method": "metadata"
+    },
+    "grigorievalv\u001fhttps://vk.com/wall671334115_839\u001f2026-12-04": {
+      "signature": "69c266ee",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "bashlykova.mari\u001fhttps://vk.com/wall3233729_9067\u001f2026-12-04": {
+      "signature": "6fefdbba",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
     }
   },
   "archived_results": {
@@ -16902,22 +16918,22 @@
       }
     ]
   },
-  "coverage_source_sha256": "6412961cdf6caee1a317547dc28dc3121312f4c1cebb82a2f2a061774ec92ebe",
+  "coverage_source_sha256": "27963ead418c7de8f415af4b0ed1405f86484ca725a0373f81d40ab67d187732",
   "coverage": {
-    "archive_rows": 22582,
-    "unique_identities": 22582,
-    "text_rows": 22079,
-    "no_text_rows": 503,
+    "archive_rows": 22675,
+    "unique_identities": 22675,
+    "text_rows": 22170,
+    "no_text_rows": 505,
     "current_ai": 857,
     "legacy_ai": 0,
     "blocked": 9,
     "stale": 511,
-    "missing": 20702,
+    "missing": 20793,
     "other": 0,
-    "metadata_no_text": 503,
+    "metadata_no_text": 505,
     "missing_no_text_metadata": 0,
     "orphan_cache": 10,
-    "pending_text": 21222,
+    "pending_text": 21313,
     "complete": false
   },
   "last_gigachat_generated_at": "2026-11-24T18:08:21.308Z"

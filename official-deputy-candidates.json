@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T08:23:11.997327+00:00",
+  "generated_at": "2026-12-06T08:20:53.236595+00:00",
   "source": "Official council websites via GitHub Actions",
   "districts": {
     "Бирюлёво Восточное": {
       "source": "https://mrbv.ru/sovet/",
-      "checked_at": "2026-12-05T08:23:11.997344+00:00",
+      "checked_at": "2026-12-06T08:20:53.236614+00:00",
       "status": "stale",
       "candidates": [
         {
@@ -117,7 +117,7 @@
     },
     "Бирюлёво Западное": {
       "source": "https://www.m-bz.ru/",
-      "checked_at": "2026-12-05T08:23:22.339614+00:00",
+      "checked_at": "2026-12-06T08:21:03.553712+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -126,7 +126,7 @@
     },
     "Братеево": {
       "source": "https://mun-brateevo.ru/",
-      "checked_at": "2026-12-05T08:23:23.694694+00:00",
+      "checked_at": "2026-12-06T08:21:05.005955+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -135,7 +135,7 @@
     },
     "Даниловский": {
       "source": "https://danilovskoe.org/index.php/council-of-deputies",
-      "checked_at": "2026-12-05T08:23:24.338286+00:00",
+      "checked_at": "2026-12-06T08:21:05.792070+00:00",
       "status": "names_only",
       "candidates": [],
       "roster": [
@@ -192,7 +192,7 @@
     },
     "Донской": {
       "source": "https://mo-donskoy.ru/",
-      "checked_at": "2026-12-05T08:23:27.922580+00:00",
+      "checked_at": "2026-12-06T08:21:12.351731+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -201,15 +201,117 @@
     },
     "Зябликово": {
       "source": "https://mos-zyablikovo.ru/sovet-deputatov/",
-      "checked_at": "2026-12-05T08:23:28.460344+00:00",
-      "status": "no_candidates",
-      "candidates": [],
-      "roster": [],
+      "checked_at": "2026-12-06T08:21:13.300294+00:00",
+      "status": "ok",
+      "candidates": [
+        {
+          "name": "Анисимова Светлана Геннадьевна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/anisimova-svetlana-gennadevna/",
+          "photo": "https://mos-zyablikovo.ru/sovet-deputatov/deputats/pushkin.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        },
+        {
+          "name": "Воропаева Алла Викторовна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/voropaeva-alla-viktorovna/",
+          "photo": "https://mos-zyablikovo.ru/sovet-deputatov/deputats/semenov.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        },
+        {
+          "name": "Каляев Александр Вячеславович",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/kalyaev-aleksandr-vyacheslavovich/",
+          "photo": "https://mos-zyablikovo.ru/sovet-deputatov/deputats/semenov.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        },
+        {
+          "name": "Пушкин Павел Павлович",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/pushkin-pavel-pavlovich/",
+          "photo": "https://mos-zyablikovo.ru/sovet-deputatov/deputats/pushkin.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        },
+        {
+          "name": "Рафальская Ирина Владимировна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/rafalskaya-irina-vladimirovna/",
+          "photo": "https://mos-zyablikovo.ru/sovet-deputatov/deputats/pushkin.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        },
+        {
+          "name": "Семёнов Дмитрий Витальевич",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/semenov-dmitriy-vitalevich/",
+          "photo": "https://mos-zyablikovo.ru/upload/medialibrary/a50/a5055a81e993941b272bf9914f969019.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        },
+        {
+          "name": "Тиханова Альбина Викторовна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/tikhanova-albina-viktorovna/",
+          "photo": "https://mos-zyablikovo.ru/sovet-deputatov/deputats/pushkin.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        },
+        {
+          "name": "Харитонова Алия Гафурджановна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/kharitonova-aliya-gafurdzhanovna/",
+          "photo": "https://mos-zyablikovo.ru/sovet-deputatov/deputats/pushkin.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        },
+        {
+          "name": "Чеканова Евгения Николаевна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/ryabeva-evgeniya-nikolaevna/",
+          "photo": "https://mos-zyablikovo.ru/sovet-deputatov/deputats/semenov.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        },
+        {
+          "name": "Шлякова Елена Николаевна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/shlyakova-elena-nikolaevna/",
+          "photo": "https://mos-zyablikovo.ru/sovet-deputatov/deputats/semenov.jpg",
+          "page": "https://mos-zyablikovo.ru/sovet-deputatov/"
+        }
+      ],
+      "roster": [
+        {
+          "name": "Анисимова Светлана Геннадьевна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/anisimova-svetlana-gennadevna/"
+        },
+        {
+          "name": "Воропаева Алла Викторовна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/voropaeva-alla-viktorovna/"
+        },
+        {
+          "name": "Каляев Александр Вячеславович",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/kalyaev-aleksandr-vyacheslavovich/"
+        },
+        {
+          "name": "Пушкин Павел Павлович",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/pushkin-pavel-pavlovich/"
+        },
+        {
+          "name": "Рафальская Ирина Владимировна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/rafalskaya-irina-vladimirovna/"
+        },
+        {
+          "name": "Семёнов Дмитрий Витальевич",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/semenov-dmitriy-vitalevich/"
+        },
+        {
+          "name": "Тиханова Альбина Викторовна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/tikhanova-albina-viktorovna/"
+        },
+        {
+          "name": "Харитонова Алия Гафурджановна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/kharitonova-aliya-gafurdzhanovna/"
+        },
+        {
+          "name": "Чеканова Евгения Николаевна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/ryabeva-evgeniya-nikolaevna/"
+        },
+        {
+          "name": "Шлякова Елена Николаевна",
+          "source": "https://mos-zyablikovo.ru/sovet-deputatov/deputaty/shlyakova-elena-nikolaevna/"
+        }
+      ],
       "pages_checked": 1
     },
     "Москворечье-Сабурово": {
       "source": "https://mos-saburovo.ru/",
-      "checked_at": "2026-12-05T08:23:29.209083+00:00",
+      "checked_at": "2026-12-06T08:21:14.535685+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -218,7 +320,7 @@
     },
     "Нагатино-Садовники": {
       "source": "https://sovet.n-sadovniki.ru/",
-      "checked_at": "2026-12-05T08:23:29.843502+00:00",
+      "checked_at": "2026-12-06T08:21:15.345204+00:00",
       "status": "stale",
       "candidates": [
         {
@@ -310,7 +412,7 @@
     },
     "Нагатинский Затон": {
       "source": "https://nzaton.ru/",
-      "checked_at": "2026-12-05T08:23:30.466893+00:00",
+      "checked_at": "2026-12-06T08:21:16.087419+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -319,7 +421,7 @@
     },
     "Нагорный": {
       "source": "https://monagornoe.ru/",
-      "checked_at": "2026-12-05T08:23:31.228944+00:00",
+      "checked_at": "2026-12-06T08:21:16.854709+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -328,7 +430,7 @@
     },
     "Орехово-Борисово Северное": {
       "source": "https://mo-obs.ru/",
-      "checked_at": "2026-12-05T08:23:31.915527+00:00",
+      "checked_at": "2026-12-06T08:21:17.698637+00:00",
       "status": "ok",
       "candidates": [
         {
@@ -438,7 +540,7 @@
     },
     "Орехово-Борисово Южное": {
       "source": "https://mo-obu.ru/",
-      "checked_at": "2026-12-05T08:23:37.432647+00:00",
+      "checked_at": "2026-12-06T08:21:24.723205+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -446,7 +548,7 @@
     },
     "Царицыно": {
       "source": "https://mcaricino.ru/",
-      "checked_at": "2026-12-05T08:23:40.449010+00:00",
+      "checked_at": "2026-12-06T08:21:28.269865+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -454,7 +556,7 @@
     },
     "Чертаново Северное": {
       "source": "https://ch-sever.ru/",
-      "checked_at": "2026-12-05T08:23:44.882430+00:00",
+      "checked_at": "2026-12-06T08:21:32.975149+00:00",
       "status": "stale",
       "candidates": [],
       "roster": [
@@ -473,7 +575,7 @@
     },
     "Чертаново Центральное": {
       "source": "https://chertanovocentr.ru/",
-      "checked_at": "2026-12-05T08:23:45.505251+00:00",
+      "checked_at": "2026-12-06T08:21:33.986510+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -482,7 +584,7 @@
     },
     "Чертаново Южное": {
       "source": "https://vmo-chu.ru/",
-      "checked_at": "2026-12-05T08:23:46.183160+00:00",
+      "checked_at": "2026-12-06T08:21:34.991267+00:00",
       "status": "stale",
       "candidates": [],
       "roster": [

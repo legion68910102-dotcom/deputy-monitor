@@ -6,13 +6,13 @@
   "policy_version": 3,
   "provider": "gigachat",
   "status": "partial",
-  "generated_at": "2026-12-05T19:47:22.245Z",
+  "generated_at": "2026-12-06T08:04:39.675Z",
   "model": "GigaChat-2-Pro",
   "source": "vk-posts.json",
-  "total_posts": 23961,
+  "total_posts": 23971,
   "classified_posts": 857,
   "legacy_classified_posts": 0,
-  "pending_posts": 22553,
+  "pending_posts": 22563,
   "blocked_posts": 9,
   "posts": {
     "aabulatov\u001fhttps://vk.com/wall352446434_1674\u001f2026-11-22": {
@@ -17300,22 +17300,22 @@
       }
     ]
   },
-  "coverage_source_sha256": "e1c44b853f0e169d90dbf747224172bda87179d7b21bf8a3e82097aaec0d6962",
+  "coverage_source_sha256": "9ae41c1b69aa6d395f1d084c94fc8fed5b6735f2b53a74445a6bb99b90943ec3",
   "coverage": {
-    "archive_rows": 23961,
-    "unique_identities": 23961,
-    "text_rows": 23410,
+    "archive_rows": 23971,
+    "unique_identities": 23971,
+    "text_rows": 23420,
     "no_text_rows": 551,
     "current_ai": 857,
     "legacy_ai": 0,
     "blocked": 9,
     "stale": 511,
-    "missing": 22033,
+    "missing": 22043,
     "other": 0,
     "metadata_no_text": 551,
     "missing_no_text_metadata": 0,
     "orphan_cache": 10,
-    "pending_text": 22553,
+    "pending_text": 22563,
     "complete": false
   },
   "last_gigachat_generated_at": "2026-11-24T18:08:21.308Z"

@@ -213,11 +213,11 @@
       "anchor": null
     },
     "olga_podolskay": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:33:46.089335+00:00",
-      "pages_read": 3,
-      "anchor": "544486561_289"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:13:08.140031+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "sagalovskaya": {
       "state": "complete",
@@ -234,11 +234,11 @@
       "anchor": null
     },
     "natalia.abbasova": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:33:53.614711+00:00",
-      "pages_read": 3,
-      "anchor": "25822405_1160"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:13:11.592274+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "grigorievalv": {
       "state": "complete",
@@ -255,46 +255,46 @@
       "anchor": null
     },
     "graskinss": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:01.846189+00:00",
-      "pages_read": 3,
-      "anchor": "708830211_918"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:13:15.167957+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "galinazaykovskaya": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:05.853276+00:00",
-      "pages_read": 3,
-      "anchor": "468767151_801"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:13:19.996373+00:00",
+      "pages_read": 4,
+      "anchor": "468767151_713"
     },
     "pkobtsev": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:09.451074+00:00",
-      "pages_read": 3,
-      "anchor": "579062692_95"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:13:23.762749+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "ln_skorlupkina": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:12.771262+00:00",
-      "pages_read": 3,
-      "anchor": "728264699_112"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:13:27.300347+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "elena_fursova1": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:15.597561+00:00",
-      "pages_read": 3,
-      "anchor": "54273651_1155"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:13:30.613386+00:00",
+      "pages_read": 4,
+      "anchor": "54273651_1077"
     },
     "tkabanova2022": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:19.727067+00:00",
-      "pages_read": 3,
-      "anchor": "139769280_752"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:13:35.059626+00:00",
+      "pages_read": 4,
+      "anchor": "139769280_671"
     },
     "svetlanakostyushina": {
       "state": "complete",
@@ -312,10 +312,10 @@
     },
     "yulia_sedacheva": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:26.836730+00:00",
-      "pages_read": 3,
-      "anchor": "719523301_605"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:13:38.412669+00:00",
+      "pages_read": 4,
+      "anchor": "719523301_526"
     },
     "elina_sherstyuk": {
       "state": "complete",
@@ -325,11 +325,11 @@
       "anchor": null
     },
     "pushkinpp": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:35.692857+00:00",
-      "pages_read": 3,
-      "anchor": "3139512_704"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:13:42.225812+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "rafalskayairina": {
       "state": "complete",
@@ -339,25 +339,25 @@
       "anchor": null
     },
     "tikhanovaalbina": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:42.963459+00:00",
-      "pages_read": 3,
-      "anchor": "707866999_284"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:13:45.706841+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "haritonova_aliya": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:46.369658+00:00",
-      "pages_read": 3,
-      "anchor": "3113975_502"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:13:49.317916+00:00",
+      "pages_read": 4,
+      "anchor": "3113975_429"
     },
     "semenovdmitry80": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:56.845208+00:00",
-      "pages_read": 3,
-      "anchor": "708608893_790"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:13:56.558642+00:00",
+      "pages_read": 4,
+      "anchor": "708608893_715"
     },
     "allavoropaeva": {
       "state": "complete",
@@ -368,10 +368,10 @@
     },
     "kalyaev84": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:34:53.441605+00:00",
-      "pages_read": 3,
-      "anchor": "367507819_3963"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:13:53.413581+00:00",
+      "pages_read": 4,
+      "anchor": "367507819_3836"
     },
     "ryabevaen": {
       "state": "complete",
@@ -382,24 +382,24 @@
     },
     "elenashlyakova": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:00.230612+00:00",
-      "pages_read": 3,
-      "anchor": "4006679_2619"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:14:00.195000+00:00",
+      "pages_read": 4,
+      "anchor": "4006679_2526"
     },
     "andrianov001": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:04.108314+00:00",
-      "pages_read": 3,
-      "anchor": "58854462_5192"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:14:04.963197+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "nvzausaeva": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:07.785659+00:00",
-      "pages_read": 3,
-      "anchor": "708798431_880"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:14:09.799234+00:00",
+      "pages_read": 4,
+      "anchor": "708798431_796"
     },
     "aleks_moskalev": {
       "state": "complete",
@@ -409,11 +409,11 @@
       "anchor": null
     },
     "andrey.abertasov": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:17.279045+00:00",
-      "pages_read": 3,
-      "anchor": "455808255_336"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:14:13.610320+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "vyacheslav_komaha": {
       "state": "complete",
@@ -437,11 +437,11 @@
       "anchor": null
     },
     "anatoli_viktorovich_potiomkin": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:24.238067+00:00",
-      "pages_read": 3,
-      "anchor": "707496242_389"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:14:18.033870+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "deputat_kaminskiy": {
       "state": "complete",
@@ -452,10 +452,10 @@
     },
     "natalyamikhareva": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:28.449541+00:00",
-      "pages_read": 3,
-      "anchor": "709054480_828"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:14:21.879081+00:00",
+      "pages_read": 4,
+      "anchor": "709054480_746"
     },
     "safonovatatiana85": {
       "state": "complete",
@@ -479,11 +479,11 @@
       "anchor": null
     },
     "andrey.sezemov": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:36.610529+00:00",
-      "pages_read": 3,
-      "anchor": "701986008_444"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:14:27.622162+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "antonuvarov90": {
       "state": "complete",
@@ -493,11 +493,11 @@
       "anchor": null
     },
     "azizakabulovnachuganova": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:40.586653+00:00",
-      "pages_read": 3,
-      "anchor": "206244317_738"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:14:31.301626+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "golovin_mikhail_sergeevich": {
       "state": "complete",
@@ -507,11 +507,11 @@
       "anchor": null
     },
     "gorbunovsi": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:48.519002+00:00",
-      "pages_read": 3,
-      "anchor": "1863197_9986"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:14:35.180331+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "kundyltatyana": {
       "state": "complete",
@@ -522,10 +522,10 @@
     },
     "l.ruzina": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:35:52.501615+00:00",
-      "pages_read": 3,
-      "anchor": "492270648_2823"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:14:39.846249+00:00",
+      "pages_read": 4,
+      "anchor": "492270648_2748"
     },
     "balykovde": {
       "state": "complete",
@@ -557,24 +557,24 @@
     },
     "goremykinmy": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:36:00.844110+00:00",
-      "pages_read": 3,
-      "anchor": "711712325_3528"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:14:45.596897+00:00",
+      "pages_read": 4,
+      "anchor": "711712325_3453"
     },
     "vvedenskaya_i": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:36:06.269572+00:00",
-      "pages_read": 3,
-      "anchor": "712112574_361"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:14:50.489121+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "vinogradova_len": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:36:09.721726+00:00",
-      "pages_read": 3,
-      "anchor": "261236479_351"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:14:53.901773+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "dkulnev": {
       "state": "complete",
@@ -598,11 +598,11 @@
       "anchor": null
     },
     "viktorgorn": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:36:12.640945+00:00",
-      "pages_read": 3,
-      "anchor": "708831253_949"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:14:57.269695+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "id666378177": {
       "state": "complete",
@@ -619,11 +619,11 @@
       "anchor": null
     },
     "tatyana_filippova20": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:36:16.368941+00:00",
-      "pages_read": 3,
-      "anchor": "516688454_1167"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:01.430574+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "dmitrieva_n_n": {
       "state": "complete",
@@ -654,11 +654,11 @@
       "anchor": null
     },
     "galinadolgashova": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:36:24.038617+00:00",
-      "pages_read": 3,
-      "anchor": "638282157_1293"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:05.400460+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "anna_ezhkova": {
       "state": "complete",
@@ -675,11 +675,11 @@
       "anchor": null
     },
     "nadezhda_kuskova": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:36:29.259751+00:00",
-      "pages_read": 3,
-      "anchor": "710102837_800"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:11.815694+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "sysoevala": {
       "state": "complete",
@@ -689,11 +689,11 @@
       "anchor": null
     },
     "ib.glotova": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:36:32.676025+00:00",
-      "pages_read": 3,
-      "anchor": "708843237_493"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:15.498996+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "demchenkov_ml": {
       "state": "complete",
@@ -704,10 +704,10 @@
     },
     "svetlana_rodnik": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-04T13:36:36.169596+00:00",
-      "pages_read": 3,
-      "anchor": "457358469_1214"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:15:19.430549+00:00",
+      "pages_read": 4,
+      "anchor": "457358469_1132"
     },
     "novoselskayala": {
       "state": "complete",
@@ -724,11 +724,11 @@
       "anchor": null
     },
     "tatiyana_donskaya": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:17:54.890121+00:00",
-      "pages_read": 3,
-      "anchor": "21481368_5752"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:23.007634+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "i.v.zolkina": {
       "state": "complete",
@@ -738,11 +738,11 @@
       "anchor": null
     },
     "albinakomissarova2022": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:01.280365+00:00",
-      "pages_read": 3,
-      "anchor": "670967634_478"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:27.099833+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "ap.yashkin": {
       "state": "complete",
@@ -753,59 +753,59 @@
     },
     "aabulatov": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:05.051150+00:00",
-      "pages_read": 3,
-      "anchor": "352446434_1442"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:15:30.698946+00:00",
+      "pages_read": 4,
+      "anchor": "352446434_1364"
     },
     "vidutinaov": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:09.236789+00:00",
-      "pages_read": 3,
-      "anchor": "5848362_593"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:34.224621+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "elena.rubtsovanazarova": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:13.163191+00:00",
-      "pages_read": 3,
-      "anchor": "711997762_609"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:15:37.973947+00:00",
+      "pages_read": 4,
+      "anchor": "711997762_530"
     },
     "tishkovaea": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:16.773257+00:00",
-      "pages_read": 3,
-      "anchor": "451321637_871"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:15:41.860971+00:00",
+      "pages_read": 4,
+      "anchor": "451321637_796"
     },
     "gavrilinams": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:19.902772+00:00",
-      "pages_read": 3,
-      "anchor": "4693702_7027"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:15:45.659647+00:00",
+      "pages_read": 4,
+      "anchor": "4693702_6947"
     },
     "ekaterina.tyutyunnikova": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:23.654046+00:00",
-      "pages_read": 3,
-      "anchor": "24071303_2098"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:49.269458+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "natalia_shabasheva": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:27.427521+00:00",
-      "pages_read": 3,
-      "anchor": "638021931_618"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:53.225986+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "shmakova_os": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:31.827712+00:00",
-      "pages_read": 3,
-      "anchor": "342305442_536"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:15:57.920259+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "abramovaei_chs": {
       "state": "complete",
@@ -816,10 +816,10 @@
     },
     "antongorbachev": {
       "state": "pending",
-      "offset": 150,
-      "last_attempt": "2026-12-05T13:18:35.178613+00:00",
-      "pages_read": 2,
-      "anchor": "12302196_63241"
+      "offset": 225,
+      "last_attempt": "2026-12-06T13:16:01.595439+00:00",
+      "pages_read": 3,
+      "anchor": "12302196_63137"
     },
     "petr.kurapov": {
       "state": "complete",
@@ -830,10 +830,10 @@
     },
     "i_v_morozova": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:37.950357+00:00",
-      "pages_read": 3,
-      "anchor": "708249711_1391"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:16:04.741003+00:00",
+      "pages_read": 4,
+      "anchor": "708249711_1290"
     },
     "smirnovvalerii": {
       "state": "complete",
@@ -843,18 +843,18 @@
       "anchor": null
     },
     "lukoyanov_chs": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:41.523637+00:00",
-      "pages_read": 3,
-      "anchor": "359021346_2069"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:16:08.789649+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "maxsimmorozov": {
-      "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:18:45.140273+00:00",
-      "pages_read": 3,
-      "anchor": "708818586_251"
+      "state": "complete",
+      "offset": 0,
+      "last_attempt": "2026-12-06T13:16:12.768396+00:00",
+      "pages_read": 4,
+      "anchor": null
     },
     "riakhmiatullina": {
       "state": "complete",
@@ -893,10 +893,10 @@
     },
     "i_rodina": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:19:03.781439+00:00",
-      "pages_read": 3,
-      "anchor": "497797256_2174"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:16:17.296928+00:00",
+      "pages_read": 4,
+      "anchor": "497797256_2021"
     },
     "smitsb": {
       "state": "complete",
@@ -949,17 +949,17 @@
     },
     "ikurash1": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:19:14.069764+00:00",
-      "pages_read": 3,
-      "anchor": "127816965_3364"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:16:21.491290+00:00",
+      "pages_read": 4,
+      "anchor": "127816965_3288"
     },
     "alexandr_novikov_chu": {
       "state": "pending",
-      "offset": 225,
-      "last_attempt": "2026-12-05T13:19:18.295007+00:00",
-      "pages_read": 3,
-      "anchor": "198772248_1515"
+      "offset": 300,
+      "last_attempt": "2026-12-06T13:16:26.010321+00:00",
+      "pages_read": 4,
+      "anchor": "198772248_1438"
     },
     "n.ptushkina56": {
       "state": "pending",
@@ -1006,11 +1006,11 @@
   },
   "last_run": {
     "requests": 50,
-    "new_posts": 1194,
-    "updated_posts": 849,
-    "archive_posts": 23884,
-    "history_complete": 78,
-    "history_pending": 65,
+    "new_posts": 971,
+    "updated_posts": 553,
+    "archive_posts": 24942,
+    "history_complete": 106,
+    "history_pending": 37,
     "history_blocked": 15,
     "stopped_reason": null,
     "roster_size": 158
@@ -1027,5 +1027,5 @@
     "stopped_reason": null,
     "roster_size": 159
   },
-  "last_run_at": "2026-12-05T13:20:58.578246+00:00"
+  "last_run_at": "2026-12-06T13:16:30.690865+00:00"
 }

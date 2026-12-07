@@ -6,13 +6,13 @@
   "policy_version": 3,
   "provider": "gigachat",
   "status": "partial",
-  "generated_at": "2026-12-07T08:33:34.526Z",
+  "generated_at": "2026-12-07T13:39:42.559Z",
   "model": "GigaChat-2-Pro",
   "source": "vk-posts.json",
-  "total_posts": 24995,
+  "total_posts": 25864,
   "classified_posts": 857,
   "legacy_classified_posts": 0,
-  "pending_posts": 23571,
+  "pending_posts": 24423,
   "blocked_posts": 9,
   "posts": {
     "aabulatov\u001fhttps://vk.com/wall352446434_1674\u001f2026-11-22": {
@@ -17412,6 +17412,142 @@
       "explanation": "Текст не получен.",
       "evidence": "",
       "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2165\u001f2026-04-29": {
+      "signature": "236ad492",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2154\u001f2026-04-23": {
+      "signature": "bdb8db24",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2153\u001f2026-04-23": {
+      "signature": "f39799e5",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2149\u001f2026-04-20": {
+      "signature": "94aeb549",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2130\u001f2026-04-12": {
+      "signature": "e5222ee6",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2113\u001f2026-04-03": {
+      "signature": "c5dd2c7f",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2108\u001f2026-03-31": {
+      "signature": "05f34379",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "olga_belousova1998\u001fhttps://vk.com/wall645695590_5410\u001f2026-03-27": {
+      "signature": "460bb08f",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2085\u001f2026-03-17": {
+      "signature": "622dc0e9",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2056\u001f2026-02-16": {
+      "signature": "18e04f07",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2050\u001f2026-02-10": {
+      "signature": "9a61c88b",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "olga_belousova1998\u001fhttps://vk.com/wall645695590_5307\u001f2026-01-28": {
+      "signature": "942afbd3",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2034\u001f2026-01-22": {
+      "signature": "d5d052db",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "tishkovaea\u001fhttps://vk.com/wall451321637_786\u001f2026-01-14": {
+      "signature": "c0f2ef49",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "aabulatov\u001fhttps://vk.com/wall352446434_1249\u001f2026-01-14": {
+      "signature": "1dbd52a3",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2026\u001f2026-01-13": {
+      "signature": "6ce06744",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "alexandr_novikov_chu\u001fhttps://vk.com/wall198772248_1363\u001f2026-01-01": {
+      "signature": "4613656d",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
     }
   },
   "archived_results": {
@@ -17436,22 +17572,22 @@
       }
     ]
   },
-  "coverage_source_sha256": "9ed036eaa425b608d3ae3da4d9069d46ec771f80ef2514402b4784d6d0cbecc4",
+  "coverage_source_sha256": "9998bfbe46309b17b656789f70ed6146aaf177304bbebe894bd7370689f2b4a8",
   "coverage": {
-    "archive_rows": 24995,
-    "unique_identities": 24995,
-    "text_rows": 24428,
-    "no_text_rows": 567,
+    "archive_rows": 25864,
+    "unique_identities": 25864,
+    "text_rows": 25280,
+    "no_text_rows": 584,
     "current_ai": 857,
     "legacy_ai": 0,
     "blocked": 9,
     "stale": 511,
-    "missing": 23051,
+    "missing": 23903,
     "other": 0,
-    "metadata_no_text": 567,
+    "metadata_no_text": 584,
     "missing_no_text_metadata": 0,
     "orphan_cache": 10,
-    "pending_text": 23571,
+    "pending_text": 24423,
     "complete": false
   },
   "last_gigachat_generated_at": "2026-11-24T18:08:21.308Z"

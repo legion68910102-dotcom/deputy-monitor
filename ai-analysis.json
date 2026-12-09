@@ -6,13 +6,13 @@
   "policy_version": 3,
   "provider": "gigachat",
   "status": "partial",
-  "generated_at": "2026-12-09T08:54:37.591Z",
+  "generated_at": "2026-12-09T19:59:09.862Z",
   "model": "GigaChat-2-Pro",
   "source": "vk-posts.json",
-  "total_posts": 26195,
+  "total_posts": 26312,
   "classified_posts": 857,
   "legacy_classified_posts": 0,
-  "pending_posts": 24754,
+  "pending_posts": 24866,
   "blocked_posts": 9,
   "posts": {
     "aabulatov\u001fhttps://vk.com/wall352446434_1674\u001f2026-11-22": {
@@ -17548,6 +17548,48 @@
       "explanation": "Текст не получен.",
       "evidence": "",
       "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2602\u001f2026-12-09": {
+      "signature": "5988a03d",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "aleinikovayv\u001fhttps://vk.com/wall5923205_1146\u001f2026-12-09": {
+      "signature": "1567f5c7",
+      "categories": [
+        "repost"
+      ],
+      "confidence": 1,
+      "explanation": "Подтверждено метаданными источника.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "antonovalp1\u001fhttps://vk.com/wall486801117_951\u001f2026-12-09": {
+      "signature": "cd700177",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "golubevaev947\u001fhttps://vk.com/wall225403364_1227\u001f2026-12-09": {
+      "signature": "5efee66c",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "rytovsergey\u001fhttps://vk.com/wall34433606_1062\u001f2026-12-09": {
+      "signature": "90b63496",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
     }
   },
   "archived_results": {
@@ -17572,22 +17614,22 @@
       }
     ]
   },
-  "coverage_source_sha256": "dbcf631cd67679bbbcc3a4018a5b563a66ad913bc70d6135f472ed612c36c5f7",
+  "coverage_source_sha256": "49380f34bd234224883d5679fa31bd1263cc69758861713ee19f4b5f5310ebe2",
   "coverage": {
-    "archive_rows": 26195,
-    "unique_identities": 26195,
-    "text_rows": 25611,
-    "no_text_rows": 584,
+    "archive_rows": 26312,
+    "unique_identities": 26312,
+    "text_rows": 25723,
+    "no_text_rows": 589,
     "current_ai": 857,
     "legacy_ai": 0,
     "blocked": 9,
     "stale": 511,
-    "missing": 24234,
+    "missing": 24346,
     "other": 0,
-    "metadata_no_text": 584,
+    "metadata_no_text": 589,
     "missing_no_text_metadata": 0,
     "orphan_cache": 10,
-    "pending_text": 24754,
+    "pending_text": 24866,
     "complete": false
   },
   "last_gigachat_generated_at": "2026-11-24T18:08:21.308Z"

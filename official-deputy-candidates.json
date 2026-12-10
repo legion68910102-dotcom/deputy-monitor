@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T09:12:11.761216+00:00",
+  "generated_at": "2026-12-10T09:21:03.045981+00:00",
   "source": "Official council websites via GitHub Actions",
   "districts": {
     "Бирюлёво Восточное": {
       "source": "https://mrbv.ru/sovet/",
-      "checked_at": "2026-12-09T09:12:11.761233+00:00",
+      "checked_at": "2026-12-10T09:21:03.045996+00:00",
       "status": "stale",
       "candidates": [
         {
@@ -117,7 +117,7 @@
     },
     "Бирюлёво Западное": {
       "source": "https://www.m-bz.ru/",
-      "checked_at": "2026-12-09T09:12:22.143968+00:00",
+      "checked_at": "2026-12-10T09:21:13.328829+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -126,7 +126,7 @@
     },
     "Братеево": {
       "source": "https://mun-brateevo.ru/",
-      "checked_at": "2026-12-09T09:12:23.373649+00:00",
+      "checked_at": "2026-12-10T09:21:14.578743+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -135,7 +135,7 @@
     },
     "Даниловский": {
       "source": "https://danilovskoe.org/index.php/council-of-deputies",
-      "checked_at": "2026-12-09T09:12:24.051238+00:00",
+      "checked_at": "2026-12-10T09:21:15.237681+00:00",
       "status": "names_only",
       "candidates": [],
       "roster": [
@@ -192,7 +192,7 @@
     },
     "Донской": {
       "source": "https://mo-donskoy.ru/",
-      "checked_at": "2026-12-09T09:12:28.324564+00:00",
+      "checked_at": "2026-12-10T09:21:19.361598+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -201,7 +201,7 @@
     },
     "Зябликово": {
       "source": "https://mos-zyablikovo.ru/sovet-deputatov/",
-      "checked_at": "2026-12-09T09:12:29.347717+00:00",
+      "checked_at": "2026-12-10T09:21:24.541683+00:00",
       "status": "ok",
       "candidates": [
         {
@@ -311,7 +311,7 @@
     },
     "Москворечье-Сабурово": {
       "source": "https://mos-saburovo.ru/",
-      "checked_at": "2026-12-09T09:12:30.242589+00:00",
+      "checked_at": "2026-12-10T09:21:25.683363+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -320,99 +320,16 @@
     },
     "Нагатино-Садовники": {
       "source": "https://sovet.n-sadovniki.ru/",
-      "checked_at": "2026-12-09T09:12:30.943441+00:00",
-      "status": "stale",
-      "candidates": [
-        {
-          "name": "Каминский Юрий Викторович",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/kaminskij_yurij_viktorovich/",
-          "photo": "https://sovet.n-sadovniki.ru/files/sadovn/img/2022/27091143-c2bb-4045-b488-5b2d481b7f78.jpg",
-          "page": "https://sovet.n-sadovniki.ru/"
-        },
-        {
-          "name": "Михарева Наталья Борисовна",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/mihareva_natal_ya_borisovna/",
-          "photo": "https://sovet.n-sadovniki.ru/files/sadovn/img/2022/nagsad1_mihareva_45a5266_copy.jpg",
-          "page": "https://sovet.n-sadovniki.ru/"
-        },
-        {
-          "name": "Никольская Анджела Вадимовна",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/nikol_skaya_andzhela_vadimovna/",
-          "photo": "https://sovet.n-sadovniki.ru/files/sadovn/img/2022/nagsad2_nikol_skaya_0c3a0422_copy.jpg",
-          "page": "https://sovet.n-sadovniki.ru/"
-        },
-        {
-          "name": "Сафонова Татьяна Владимировна",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/safonova_tat_yana_vladimirovna/",
-          "photo": "https://sovet.n-sadovniki.ru/files/sadovn/img/2022/nagsad1_safonova_0c3a0405_copy.jpg",
-          "page": "https://sovet.n-sadovniki.ru/"
-        },
-        {
-          "name": "Сезёмов Андрей Владимирович",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/sezyomov_andrej_vladimirovich/",
-          "photo": "https://sovet.n-sadovniki.ru/files/sadovn/img/2022/nagsad2_sezemov_45a5005_copy.jpg",
-          "page": "https://sovet.n-sadovniki.ru/"
-        },
-        {
-          "name": "Тихомиров Алексей Александрович",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/tihomirov_aleksej_aleksandrovich/",
-          "photo": "https://sovet.n-sadovniki.ru/files/sadovn/img/2022/nagsad1_tihomirov_45a5110_copy.jpg",
-          "page": "https://sovet.n-sadovniki.ru/"
-        },
-        {
-          "name": "Уваров Антон Анатольевич",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/uvarov_anton_anatol_evich/",
-          "photo": "https://sovet.n-sadovniki.ru/files/sadovn/img/2022/nagsad2_uvarov_45a7844_copy.jpg",
-          "page": "https://sovet.n-sadovniki.ru/"
-        },
-        {
-          "name": "Чуганова Азиза Кабыльбековна",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/chuganova_aziza_kabyl_bekovna/",
-          "photo": "https://sovet.n-sadovniki.ru/files/sadovn/img/2022/nagsad2_chuganova_45a4969_copy.jpg",
-          "page": "https://sovet.n-sadovniki.ru/"
-        }
-      ],
-      "roster": [
-        {
-          "name": "Каминский Юрий Викторович",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/kaminskij_yurij_viktorovich/"
-        },
-        {
-          "name": "Михарева Наталья Борисовна",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/mihareva_natal_ya_borisovna/"
-        },
-        {
-          "name": "Никольская Анджела Вадимовна",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/nikol_skaya_andzhela_vadimovna/"
-        },
-        {
-          "name": "Сафонова Татьяна Владимировна",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/safonova_tat_yana_vladimirovna/"
-        },
-        {
-          "name": "Сезёмов Андрей Владимирович",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/sezyomov_andrej_vladimirovich/"
-        },
-        {
-          "name": "Тихомиров Алексей Александрович",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/tihomirov_aleksej_aleksandrovich/"
-        },
-        {
-          "name": "Уваров Антон Анатольевич",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/uvarov_anton_anatol_evich/"
-        },
-        {
-          "name": "Чуганова Азиза Кабыльбековна",
-          "source": "https://sovet.n-sadovniki.ru/all_deputies/chuganova_aziza_kabyl_bekovna/"
-        }
-      ],
+      "checked_at": "2026-12-10T09:21:26.405678+00:00",
+      "status": "unavailable",
+      "candidates": [],
+      "roster": [],
       "pages_checked": 0,
-      "error": "HTTPError",
-      "last_success_at": "2026-12-02T09:42:36.880722+00:00"
+      "error": "HTTPError"
     },
     "Нагатинский Затон": {
       "source": "https://nzaton.ru/",
-      "checked_at": "2026-12-09T09:12:31.753211+00:00",
+      "checked_at": "2026-12-10T09:21:27.090998+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -421,7 +338,7 @@
     },
     "Нагорный": {
       "source": "https://monagornoe.ru/",
-      "checked_at": "2026-12-09T09:12:32.552324+00:00",
+      "checked_at": "2026-12-10T09:21:27.896026+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -430,7 +347,7 @@
     },
     "Орехово-Борисово Северное": {
       "source": "https://mo-obs.ru/",
-      "checked_at": "2026-12-09T09:12:33.185425+00:00",
+      "checked_at": "2026-12-10T09:21:28.564832+00:00",
       "status": "ok",
       "candidates": [
         {
@@ -540,7 +457,7 @@
     },
     "Орехово-Борисово Южное": {
       "source": "https://mo-obu.ru/",
-      "checked_at": "2026-12-09T09:12:39.295638+00:00",
+      "checked_at": "2026-12-10T09:21:35.018527+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -548,7 +465,7 @@
     },
     "Царицыно": {
       "source": "https://mcaricino.ru/",
-      "checked_at": "2026-12-09T09:12:42.532173+00:00",
+      "checked_at": "2026-12-10T09:21:38.162503+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -556,26 +473,16 @@
     },
     "Чертаново Северное": {
       "source": "https://ch-sever.ru/",
-      "checked_at": "2026-12-09T09:12:46.982170+00:00",
-      "status": "stale",
+      "checked_at": "2026-12-10T09:21:42.770249+00:00",
+      "status": "unavailable",
       "candidates": [],
-      "roster": [
-        {
-          "name": "День Крещения Руси",
-          "source": "https://ch-sever.ru/fotogalereya/den_kreweniya_rusi2025/"
-        },
-        {
-          "name": "Депутат Государственной Думы",
-          "source": "https://ch-sever.ru/deputaty/deputat_gosudarstvennoj_dumy/"
-        }
-      ],
+      "roster": [],
       "pages_checked": 0,
-      "error": "HTTPError",
-      "last_success_at": "2026-12-02T09:42:58.828024+00:00"
+      "error": "HTTPError"
     },
     "Чертаново Центральное": {
       "source": "https://chertanovocentr.ru/",
-      "checked_at": "2026-12-09T09:12:47.648783+00:00",
+      "checked_at": "2026-12-10T09:21:43.605770+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -584,22 +491,12 @@
     },
     "Чертаново Южное": {
       "source": "https://vmo-chu.ru/",
-      "checked_at": "2026-12-09T09:12:48.326817+00:00",
-      "status": "stale",
+      "checked_at": "2026-12-10T09:21:44.242826+00:00",
+      "status": "unavailable",
       "candidates": [],
-      "roster": [
-        {
-          "name": "Анатолий Борисович Выборный",
-          "source": "https://vmo-chu.ru/deputaty_gosudarstvennoj_dumy_fs_rf/anatolij_borisovich_vybornyj/"
-        },
-        {
-          "name": "Роман Юрьевич Романенко",
-          "source": "https://vmo-chu.ru/deputaty_gosudarstvennoj_dumy_fs_rf/roman_yur_evich_romanenko/"
-        }
-      ],
+      "roster": [],
       "pages_checked": 0,
-      "error": "HTTPError",
-      "last_success_at": "2026-12-02T09:43:09.007664+00:00"
+      "error": "HTTPError"
     }
   }
 }

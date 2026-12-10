@@ -6,13 +6,13 @@
   "policy_version": 3,
   "provider": "gigachat",
   "status": "partial",
-  "generated_at": "2026-12-10T09:04:34.445Z",
+  "generated_at": "2026-12-10T20:19:58.506Z",
   "model": "GigaChat-2-Pro",
   "source": "vk-posts.json",
-  "total_posts": 26379,
+  "total_posts": 26472,
   "classified_posts": 857,
   "legacy_classified_posts": 0,
-  "pending_posts": 24932,
+  "pending_posts": 25023,
   "blocked_posts": 9,
   "posts": {
     "aabulatov\u001fhttps://vk.com/wall352446434_1674\u001f2026-11-22": {
@@ -17598,6 +17598,22 @@
       "explanation": "Текст не получен.",
       "evidence": "",
       "method": "metadata"
+    },
+    "ilyasov_kn\u001fhttps://vk.com/wall710351480_2604\u001f2026-12-10": {
+      "signature": "f2928edd",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "polozovs\u001fhttps://vk.com/wall182756438_3610\u001f2026-12-10": {
+      "signature": "d2cb0a3d",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
     }
   },
   "archived_results": {
@@ -17622,22 +17638,22 @@
       }
     ]
   },
-  "coverage_source_sha256": "5fdb3263089bf5e10359fb0ad56aba008b02699e70049989164b9c34a8f5a18f",
+  "coverage_source_sha256": "bfdc6cbbac4cee83303b0efe074faa5e903c3a452e0bf605ff612633552ae06e",
   "coverage": {
-    "archive_rows": 26379,
-    "unique_identities": 26379,
-    "text_rows": 25789,
-    "no_text_rows": 590,
+    "archive_rows": 26472,
+    "unique_identities": 26472,
+    "text_rows": 25880,
+    "no_text_rows": 592,
     "current_ai": 857,
     "legacy_ai": 0,
     "blocked": 9,
     "stale": 511,
-    "missing": 24412,
+    "missing": 24503,
     "other": 0,
-    "metadata_no_text": 590,
+    "metadata_no_text": 592,
     "missing_no_text_metadata": 0,
     "orphan_cache": 10,
-    "pending_text": 24932,
+    "pending_text": 25023,
     "complete": false
   },
   "last_gigachat_generated_at": "2026-11-24T18:08:21.308Z"

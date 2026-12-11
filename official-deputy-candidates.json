@@ -1,123 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T09:21:03.045981+00:00",
+  "generated_at": "2026-12-11T09:02:23.033362+00:00",
   "source": "Official council websites via GitHub Actions",
   "districts": {
     "Бирюлёво Восточное": {
       "source": "https://mrbv.ru/sovet/",
-      "checked_at": "2026-12-10T09:21:03.045996+00:00",
-      "status": "stale",
-      "candidates": [
-        {
-          "name": "Алейникова Юлия Владимировна",
-          "source": "https://mrbv.ru/sovet/alejnikova_yuliya_vladimirovna/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/alejnikova_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        },
-        {
-          "name": "Антонова Лариса Петровна",
-          "source": "https://mrbv.ru/sovet/antonova_larisa_petrovna/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/antonova_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        },
-        {
-          "name": "Голубева Елена Васильевна",
-          "source": "https://mrbv.ru/sovet/golubeva_elena_vasil_evna/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/golubeva_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        },
-        {
-          "name": "Ильясов Харис Нябиуллович",
-          "source": "https://mrbv.ru/sovet/il_yasov_haris_nyabiullovich/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/il_yasov_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        },
-        {
-          "name": "Кутайсова Наталья Викторовна",
-          "source": "https://mrbv.ru/sovet/kutajsova_natal_ya_viktorovna/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/kutajsova_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        },
-        {
-          "name": "Молчанов Павел Викторович",
-          "source": "https://mrbv.ru/sovet/molchanov_pavel_viktorovich/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/molchanov_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        },
-        {
-          "name": "Нерсесова Елена Валериевна",
-          "source": "https://mrbv.ru/sovet/nersesova_elena_valerievna/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/nersesova_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        },
-        {
-          "name": "Птицына Ксения Кирилловна",
-          "source": "https://mrbv.ru/sovet/pticyna_kseniya_kirillovna/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/pticyna_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        },
-        {
-          "name": "Рытов Сергей Владимирович",
-          "source": "https://mrbv.ru/sovet/rytov_sergej_vladimirovich/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/rytov_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        },
-        {
-          "name": "Сычева Наталья Владимировна",
-          "source": "https://mrbv.ru/sovet/sycheva_natal_ya_vladimirovna/",
-          "photo": "https://mrbv.ru/images/cms/thumbs/ecd18d7c6bcefa637702e4cc857b5f3e47d1962b/sycheva_43_67_5_80.jpg",
-          "page": "https://mrbv.ru/sovet/"
-        }
-      ],
-      "roster": [
-        {
-          "name": "Алейникова Юлия Владимировна",
-          "source": "https://mrbv.ru/sovet/alejnikova_yuliya_vladimirovna/"
-        },
-        {
-          "name": "Антонова Лариса Петровна",
-          "source": "https://mrbv.ru/sovet/antonova_larisa_petrovna/"
-        },
-        {
-          "name": "Голубева Елена Васильевна",
-          "source": "https://mrbv.ru/sovet/golubeva_elena_vasil_evna/"
-        },
-        {
-          "name": "Ильясов Харис Нябиуллович",
-          "source": "https://mrbv.ru/sovet/il_yasov_haris_nyabiullovich/"
-        },
-        {
-          "name": "Кутайсова Наталья Викторовна",
-          "source": "https://mrbv.ru/sovet/kutajsova_natal_ya_viktorovna/"
-        },
-        {
-          "name": "Молчанов Павел Викторович",
-          "source": "https://mrbv.ru/sovet/molchanov_pavel_viktorovich/"
-        },
-        {
-          "name": "Нерсесова Елена Валериевна",
-          "source": "https://mrbv.ru/sovet/nersesova_elena_valerievna/"
-        },
-        {
-          "name": "Птицына Ксения Кирилловна",
-          "source": "https://mrbv.ru/sovet/pticyna_kseniya_kirillovna/"
-        },
-        {
-          "name": "Рытов Сергей Владимирович",
-          "source": "https://mrbv.ru/sovet/rytov_sergej_vladimirovich/"
-        },
-        {
-          "name": "Сычева Наталья Владимировна",
-          "source": "https://mrbv.ru/sovet/sycheva_natal_ya_vladimirovna/"
-        }
-      ],
+      "checked_at": "2026-12-11T09:02:23.033377+00:00",
+      "status": "unavailable",
+      "candidates": [],
+      "roster": [],
       "pages_checked": 0,
-      "error": "ConnectionError",
-      "last_success_at": "2026-12-04T08:38:13.813419+00:00"
+      "error": "ConnectionError"
     },
     "Бирюлёво Западное": {
       "source": "https://www.m-bz.ru/",
-      "checked_at": "2026-12-10T09:21:13.328829+00:00",
+      "checked_at": "2026-12-11T09:02:33.241334+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -126,7 +23,7 @@
     },
     "Братеево": {
       "source": "https://mun-brateevo.ru/",
-      "checked_at": "2026-12-10T09:21:14.578743+00:00",
+      "checked_at": "2026-12-11T09:02:34.378723+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -135,7 +32,7 @@
     },
     "Даниловский": {
       "source": "https://danilovskoe.org/index.php/council-of-deputies",
-      "checked_at": "2026-12-10T09:21:15.237681+00:00",
+      "checked_at": "2026-12-11T09:02:35.037259+00:00",
       "status": "names_only",
       "candidates": [],
       "roster": [
@@ -192,7 +89,7 @@
     },
     "Донской": {
       "source": "https://mo-donskoy.ru/",
-      "checked_at": "2026-12-10T09:21:19.361598+00:00",
+      "checked_at": "2026-12-11T09:02:40.302618+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -201,7 +98,7 @@
     },
     "Зябликово": {
       "source": "https://mos-zyablikovo.ru/sovet-deputatov/",
-      "checked_at": "2026-12-10T09:21:24.541683+00:00",
+      "checked_at": "2026-12-11T09:02:41.179459+00:00",
       "status": "ok",
       "candidates": [
         {
@@ -311,7 +208,7 @@
     },
     "Москворечье-Сабурово": {
       "source": "https://mos-saburovo.ru/",
-      "checked_at": "2026-12-10T09:21:25.683363+00:00",
+      "checked_at": "2026-12-11T09:02:42.146046+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -320,7 +217,7 @@
     },
     "Нагатино-Садовники": {
       "source": "https://sovet.n-sadovniki.ru/",
-      "checked_at": "2026-12-10T09:21:26.405678+00:00",
+      "checked_at": "2026-12-11T09:02:42.716672+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -329,7 +226,7 @@
     },
     "Нагатинский Затон": {
       "source": "https://nzaton.ru/",
-      "checked_at": "2026-12-10T09:21:27.090998+00:00",
+      "checked_at": "2026-12-11T09:02:43.353496+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -338,7 +235,7 @@
     },
     "Нагорный": {
       "source": "https://monagornoe.ru/",
-      "checked_at": "2026-12-10T09:21:27.896026+00:00",
+      "checked_at": "2026-12-11T09:02:44.156312+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -347,7 +244,7 @@
     },
     "Орехово-Борисово Северное": {
       "source": "https://mo-obs.ru/",
-      "checked_at": "2026-12-10T09:21:28.564832+00:00",
+      "checked_at": "2026-12-11T09:02:44.855313+00:00",
       "status": "ok",
       "candidates": [
         {
@@ -457,15 +354,15 @@
     },
     "Орехово-Борисово Южное": {
       "source": "https://mo-obu.ru/",
-      "checked_at": "2026-12-10T09:21:35.018527+00:00",
+      "checked_at": "2026-12-11T09:02:52.261107+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
-      "pages_checked": 4
+      "pages_checked": 5
     },
     "Царицыно": {
       "source": "https://mcaricino.ru/",
-      "checked_at": "2026-12-10T09:21:38.162503+00:00",
+      "checked_at": "2026-12-11T09:02:56.082961+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -473,7 +370,7 @@
     },
     "Чертаново Северное": {
       "source": "https://ch-sever.ru/",
-      "checked_at": "2026-12-10T09:21:42.770249+00:00",
+      "checked_at": "2026-12-11T09:03:00.613837+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -482,7 +379,7 @@
     },
     "Чертаново Центральное": {
       "source": "https://chertanovocentr.ru/",
-      "checked_at": "2026-12-10T09:21:43.605770+00:00",
+      "checked_at": "2026-12-11T09:03:01.278594+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -491,7 +388,7 @@
     },
     "Чертаново Южное": {
       "source": "https://vmo-chu.ru/",
-      "checked_at": "2026-12-10T09:21:44.242826+00:00",
+      "checked_at": "2026-12-11T09:03:01.934224+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],

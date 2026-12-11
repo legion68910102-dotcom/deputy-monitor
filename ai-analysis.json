@@ -6,13 +6,13 @@
   "policy_version": 3,
   "provider": "gigachat",
   "status": "partial",
-  "generated_at": "2026-12-11T08:46:47.253Z",
+  "generated_at": "2026-12-11T20:15:49.522Z",
   "model": "GigaChat-2-Pro",
   "source": "vk-posts.json",
-  "total_posts": 26493,
+  "total_posts": 26567,
   "classified_posts": 857,
   "legacy_classified_posts": 0,
-  "pending_posts": 25042,
+  "pending_posts": 25115,
   "blocked_posts": 9,
   "posts": {
     "aabulatov\u001fhttps://vk.com/wall352446434_1674\u001f2026-11-22": {
@@ -17630,6 +17630,14 @@
       "explanation": "Текст не получен.",
       "evidence": "",
       "method": "metadata"
+    },
+    "bogdan.konoshenko\u001fhttps://vk.com/wall650123734_479\u001f2026-12-11": {
+      "signature": "b3a4b459",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
     }
   },
   "archived_results": {
@@ -17654,22 +17662,22 @@
       }
     ]
   },
-  "coverage_source_sha256": "4d51ed5133d8e34a42efd4d5e5d65b02062401d7508d580af562383009037d9e",
+  "coverage_source_sha256": "f6934500d6dbaa0100065dd4bfbb1c7bdeeb81cad82aa3cdb697cd74faecc756",
   "coverage": {
-    "archive_rows": 26493,
-    "unique_identities": 26493,
-    "text_rows": 25899,
-    "no_text_rows": 594,
+    "archive_rows": 26567,
+    "unique_identities": 26567,
+    "text_rows": 25972,
+    "no_text_rows": 595,
     "current_ai": 857,
     "legacy_ai": 0,
     "blocked": 9,
     "stale": 511,
-    "missing": 24522,
+    "missing": 24595,
     "other": 0,
-    "metadata_no_text": 594,
+    "metadata_no_text": 595,
     "missing_no_text_metadata": 0,
     "orphan_cache": 10,
-    "pending_text": 25042,
+    "pending_text": 25115,
     "complete": false
   },
   "last_gigachat_generated_at": "2026-11-24T18:08:21.308Z"

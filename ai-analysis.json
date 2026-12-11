@@ -6,13 +6,13 @@
   "policy_version": 3,
   "provider": "gigachat",
   "status": "partial",
-  "generated_at": "2026-12-10T20:19:58.506Z",
+  "generated_at": "2026-12-11T08:46:47.253Z",
   "model": "GigaChat-2-Pro",
   "source": "vk-posts.json",
-  "total_posts": 26472,
+  "total_posts": 26493,
   "classified_posts": 857,
   "legacy_classified_posts": 0,
-  "pending_posts": 25023,
+  "pending_posts": 25042,
   "blocked_posts": 9,
   "posts": {
     "aabulatov\u001fhttps://vk.com/wall352446434_1674\u001f2026-11-22": {
@@ -17614,6 +17614,22 @@
       "explanation": "Текст не получен.",
       "evidence": "",
       "method": "metadata"
+    },
+    "mironovdp\u001fhttps://vk.com/wall1223408_3933\u001f2026-12-11": {
+      "signature": "cb8508e0",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "olga_belousova1998\u001fhttps://vk.com/wall645695590_6058\u001f2026-12-10": {
+      "signature": "d5c7ed44",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
     }
   },
   "archived_results": {
@@ -17638,22 +17654,22 @@
       }
     ]
   },
-  "coverage_source_sha256": "bfdc6cbbac4cee83303b0efe074faa5e903c3a452e0bf605ff612633552ae06e",
+  "coverage_source_sha256": "4d51ed5133d8e34a42efd4d5e5d65b02062401d7508d580af562383009037d9e",
   "coverage": {
-    "archive_rows": 26472,
-    "unique_identities": 26472,
-    "text_rows": 25880,
-    "no_text_rows": 592,
+    "archive_rows": 26493,
+    "unique_identities": 26493,
+    "text_rows": 25899,
+    "no_text_rows": 594,
     "current_ai": 857,
     "legacy_ai": 0,
     "blocked": 9,
     "stale": 511,
-    "missing": 24503,
+    "missing": 24522,
     "other": 0,
-    "metadata_no_text": 592,
+    "metadata_no_text": 594,
     "missing_no_text_metadata": 0,
     "orphan_cache": 10,
-    "pending_text": 25023,
+    "pending_text": 25042,
     "complete": false
   },
   "last_gigachat_generated_at": "2026-11-24T18:08:21.308Z"

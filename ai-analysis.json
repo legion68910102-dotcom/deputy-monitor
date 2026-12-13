@@ -6,13 +6,13 @@
   "policy_version": 3,
   "provider": "gigachat",
   "status": "partial",
-  "generated_at": "2026-12-12T20:05:48.541Z",
+  "generated_at": "2026-12-13T08:50:56.041Z",
   "model": "GigaChat-2-Pro",
   "source": "vk-posts.json",
-  "total_posts": 26624,
+  "total_posts": 26638,
   "classified_posts": 857,
   "legacy_classified_posts": 0,
-  "pending_posts": 25172,
+  "pending_posts": 25183,
   "blocked_posts": 9,
   "posts": {
     "aabulatov\u001fhttps://vk.com/wall352446434_1674\u001f2026-11-22": {
@@ -17638,6 +17638,30 @@
       "explanation": "Текст не получен.",
       "evidence": "",
       "method": "metadata"
+    },
+    "ptitsynakk\u001fhttps://vk.com/wall980194_2141\u001f2026-12-13": {
+      "signature": "9f8879d3",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ptitsynakk\u001fhttps://vk.com/wall980194_2140\u001f2026-12-13": {
+      "signature": "23eddf7c",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "ptitsynakk\u001fhttps://vk.com/wall980194_2139\u001f2026-12-12": {
+      "signature": "c9e7ad2d",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
     }
   },
   "archived_results": {
@@ -17662,22 +17686,22 @@
       }
     ]
   },
-  "coverage_source_sha256": "ad19764627f425e053176e59493c106d79e7ff878a8034d45b48011ad4b842ae",
+  "coverage_source_sha256": "6cc76aa512eb26f0ce0a93f1bb4f9772cf34865906c656f22e82d734882dd154",
   "coverage": {
-    "archive_rows": 26624,
-    "unique_identities": 26624,
-    "text_rows": 26029,
-    "no_text_rows": 595,
+    "archive_rows": 26638,
+    "unique_identities": 26638,
+    "text_rows": 26040,
+    "no_text_rows": 598,
     "current_ai": 857,
     "legacy_ai": 0,
     "blocked": 9,
     "stale": 511,
-    "missing": 24652,
+    "missing": 24663,
     "other": 0,
-    "metadata_no_text": 595,
+    "metadata_no_text": 598,
     "missing_no_text_metadata": 0,
     "orphan_cache": 10,
-    "pending_text": 25172,
+    "pending_text": 25183,
     "complete": false
   },
   "last_gigachat_generated_at": "2026-11-24T18:08:21.308Z"

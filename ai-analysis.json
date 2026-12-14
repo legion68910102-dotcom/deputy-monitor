@@ -6,13 +6,13 @@
   "policy_version": 3,
   "provider": "gigachat",
   "status": "partial",
-  "generated_at": "2026-12-14T10:32:30.031Z",
+  "generated_at": "2026-12-14T20:06:21.901Z",
   "model": "GigaChat-2-Pro",
   "source": "vk-posts.json",
-  "total_posts": 26698,
+  "total_posts": 26725,
   "classified_posts": 857,
   "legacy_classified_posts": 0,
-  "pending_posts": 25241,
+  "pending_posts": 25266,
   "blocked_posts": 9,
   "posts": {
     "aabulatov\u001fhttps://vk.com/wall352446434_1674\u001f2026-11-22": {
@@ -17678,6 +17678,22 @@
       "explanation": "Текст не получен.",
       "evidence": "",
       "method": "metadata"
+    },
+    "kiryanova_ln\u001fhttps://vk.com/wall516890540_437\u001f2026-12-14": {
+      "signature": "dca3980a",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
+    },
+    "rafalskayairina\u001fhttps://vk.com/wall709230675_2305\u001f2026-12-14": {
+      "signature": "427d2860",
+      "categories": [],
+      "confidence": 0,
+      "explanation": "Текст не получен.",
+      "evidence": "",
+      "method": "metadata"
     }
   },
   "archived_results": {
@@ -17702,22 +17718,22 @@
       }
     ]
   },
-  "coverage_source_sha256": "aa2759da3ac04fe2f3229249e77e17aa58aede265894afa803192969516cf1ce",
+  "coverage_source_sha256": "b8011dfb1daf55e8ad4da1f6bd3e4ad37d70b65b23a0df31b7473ed4901006a6",
   "coverage": {
-    "archive_rows": 26698,
-    "unique_identities": 26698,
-    "text_rows": 26098,
-    "no_text_rows": 600,
+    "archive_rows": 26725,
+    "unique_identities": 26725,
+    "text_rows": 26123,
+    "no_text_rows": 602,
     "current_ai": 857,
     "legacy_ai": 0,
     "blocked": 9,
     "stale": 511,
-    "missing": 24721,
+    "missing": 24746,
     "other": 0,
-    "metadata_no_text": 600,
+    "metadata_no_text": 602,
     "missing_no_text_metadata": 0,
     "orphan_cache": 10,
-    "pending_text": 25241,
+    "pending_text": 25266,
     "complete": false
   },
   "last_gigachat_generated_at": "2026-11-24T18:08:21.308Z"

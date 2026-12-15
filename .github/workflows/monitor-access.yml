@@ -1,5 +1,9 @@
 name: Подключить пароль мониторинга
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/monitor-access.yml']
 permissions:
   contents: write
   actions: write

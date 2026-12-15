@@ -25,14 +25,13 @@ jobs:
         run: |
           set -euo pipefail
           expected=3f626244efae6df34f78cf073ec8afe97a5bd771
-          for file in index.html index-v129.html; do
+          for file in index-v129.html; do
             actual="$(git hash-object "$file")"
             if [ "$actual" != "$expected" ]; then
               echo "::error file=$file::Approved v129 interface changed. Explicit owner approval and an intentional baseline update are required."
               exit 1
             fi
           done
-          cmp index.html index-v129.html
           check_file() {
             local file="$1" expected_hash="$2" actual_hash
             actual_hash="$(git hash-object "$file")"
@@ -41,6 +40,7 @@ jobs:
               exit 1
             fi
           }
+          check_file 'index.html' '4be52d81dad19dee7df8abf07083f2e317b25988'
           check_file 'date-filter-v1.js' '1ebccde051822136793b55250186fad7b0642262'
           check_file 'okrug-branding-v132.js' '9cf28cfab88d1e21147900de4b28827232047455'
           check_file 'district-coats-uao-v133.js' '944b561ec2d003c16cc565032239111b5962243c'

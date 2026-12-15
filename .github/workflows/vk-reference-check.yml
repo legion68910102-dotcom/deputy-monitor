@@ -59,6 +59,13 @@ jobs:
           try{
             const ready=()=>page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456'),null,{timeout:45000});
             await ready();
+            await page.locator('.pill[data-health="ok"]').waitFor();
+            assert.ok((await page.locator('.hero .pill').innerText()).includes('1 из 1'));
+            assert.equal(await page.locator('text=Пилотная версия').count(),0);
+            await page.evaluate(()=>window.dmLive({profiles:{test:{status:'success'}},generated_at:new Date(Date.now()-9*3600000).toISOString()}));
+            await page.locator('.pill[data-health="warning"]').waitFor();
+            await page.evaluate(()=>window.dmLive({},true));
+            await page.locator('.pill[data-health="error"]').waitFor();
             await page.close();
             page=await browser.newPage();
             await page.route('**/owner-vk-*.dat*',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
@@ -74,6 +81,13 @@ jobs:
             await page.locator('button').click();
             await page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456')&&monitor?.profiles?.repkinae?.status==='success',null,{timeout:45000});
             await page.waitForFunction(()=>document.title==='Цифровой профиль депутата — ЮАО · аналитика');
+            await page.locator('.pill[data-health="ok"]').waitFor();
+            snapshot.profiles.extra={status:'checked_unavailable',checked_at:new Date().toISOString()};
+            await page.evaluate(()=>refreshMonitor({manual:true}));
+            await page.locator('.pill[data-health="warning"]').waitFor();
+            assert.ok((await page.locator('.hero .pill').innerText()).includes('1 из 2'));
+            await page.getByText('Выйти',{exact:true}).first().click();
+            await page.locator('input[name=pass]').waitFor();
             console.log('STATUS Mobile overlay OK');
           }finally{console.log('STATUS',await page.title(),(await page.locator('body').innerText()).slice(0,120));await browser.close()}
           JS

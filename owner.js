@@ -17,7 +17,7 @@ async function decryptSnapshot(bytes,data){
  return new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
 }
 function mergeOwner(data,snapshot,isStatus){
- if(isStatus)Object.assign(data.profiles,snapshot.profiles);
+ if(isStatus){data.profiles={...snapshot.profiles};data.roster_size=Object.keys(data.profiles).length;}
  else{
    const keys=new Set(snapshot.posts.map(p=>p.profile+'|'+p.url));
    data.posts=snapshot.posts.concat(data.posts.filter(p=>!keys.has(p.profile+'|'+p.url))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -33,14 +33,18 @@ async function openOwner(portable){
  const device=portable||await monitorDevice();
  const get=window.fetch.bind(window);
  const file='owner-vk-'+device.id+'.dat';
- let snapshot,missing=0;
+ let snapshot;
+ async function readArchive(){
+ let missing=0;
  for(const base of ['./','https://raw.githubusercontent.com/legion68910102-dotcom/deputy-monitor/main/']){
    try{
      stage='загрузка архива';
      const res=await get(base+file+'?v='+Math.floor(Date.now()/300000),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
      if(!res.ok){if(res.status===404)missing++;throw Error('HTTP '+res.status)}
-     snapshot=await decryptSnapshot(device.bytes,await res.arrayBuffer());
-     break;
+     const next=await decryptSnapshot(device.bytes,await res.arrayBuffer());
+     if(!next.profiles||!Array.isArray(next.posts)||!Number.isFinite(Date.parse(next.generated_at))||snapshot&&Date.parse(next.generated_at)<Date.parse(snapshot.generated_at))throw Error('archive');
+     snapshot=next;
+     return;
    }catch(e){
      if(stage!=='загрузка архива')throw e;
      const code=/^HTTP \d+$/.test(e.message)?e.message:e.name;
@@ -48,6 +52,8 @@ async function openOwner(portable){
      else throw missing===2?Error('pending'):e;
    }
  }
+ }
+ await readArchive();
  stage='открытие интерфейса';
  if(location.hash==='#review'){
    const roster=await (await get('./deputies.json')).json();
@@ -67,10 +73,16 @@ async function openOwner(portable){
    }
    return;
  }
- const page=await get('./index-v129.html',{cache:'no-cache'});
+ const page=await get('./index.html?v=release1',{cache:'no-cache'});
  if(!page.ok)throw Error('html');
  const html=(await page.text()).replace('async function dmWriteSnapshot(data){','async function dmWriteSnapshot(data){return;').replace('async function dmReadSnapshot(){','async function dmReadSnapshot(){return null;').replaceAll('dm_vk_posts','dm_owner_volatile').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(j.posts))','void 0').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(data.posts))','void 0');
  document.open();
+ let loaded=Date.now();
+ window.dmRefreshArchive=async manual=>{
+   if(!manual&&Date.now()-loaded<60000)return;
+   try{await readArchive();loaded=Date.now();window.dmArchiveFailed=false}
+   catch{window.dmArchiveFailed=true}
+ };
  window.fetch=async (arg,opts)=>{
    const u=new URL(arg.url||arg,location.href);
    const response=await get(arg,opts);

@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -59,6 +60,18 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+          name: site-${{ github.run_attempt }}
+      - name: Confirm uploaded site is visible to Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..15}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[].name' | grep -Fxq "site-$GITHUB_RUN_ATTEMPT"; then exit 0; fi
+            sleep 4
+          done
+          exit 1
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: site-${{ github.run_attempt }}

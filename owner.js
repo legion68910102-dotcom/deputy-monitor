@@ -26,6 +26,24 @@ async function openOwner(){
  const res=await get('./owner-vk-'+device.id+'.dat',{cache:'no-store'});
  if(!res.ok)throw Error('pending');
  const snapshot=await decryptSnapshot(device.bytes,await res.arrayBuffer());
+ if(location.hash==='#review'){
+   const roster=await (await get('./deputies.json')).json();
+   const el=document.getElementById('info');
+   el.textContent='Последняя проверка '+new Date(snapshot.generated_at).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК. Возможные совпадения требуют проверки.';
+   for(const p of roster.deputies){
+     const result=snapshot.profiles[p.handle];
+     if(result?.status==='success')continue;
+     const row=document.createElement('p');
+     row.textContent=p.name+' · '+p.district+' — '+(result?.reason||'нет данных');
+     for(const id of snapshot.leads?.[p.handle]||[]){
+       if(!Number.isSafeInteger(id))continue;
+       const link=document.createElement('a');
+       link.href='https://vk.ru/id'+id;link.textContent='Проверить возможное совпадение в ВК';link.rel='noreferrer';link.target='_blank';row.append(link);
+     }
+     el.append(row);
+   }
+   return;
+ }
  const page=await get('./index-v129.html',{cache:'no-cache'});
  if(!page.ok)throw Error('html');
  const html=(await page.text()).replace('async function dmWriteSnapshot(data){','async function dmWriteSnapshot(data){return;').replace('async function dmReadSnapshot(){','async function dmReadSnapshot(){return null;').replaceAll('dm_vk_posts','dm_owner_volatile').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(j.posts))','void 0').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(data.posts))','void 0');

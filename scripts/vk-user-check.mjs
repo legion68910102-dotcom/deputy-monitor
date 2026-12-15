@@ -89,6 +89,38 @@ export function normalize(batch){
   if(proc.status!==0)throw Error('Normalization failed');
   return JSON.parse(proc.stdout);
 }
+// An explicit district mention is a lead only. Do not attach an unverified namesake.
+async function districtLeads(roster,profiles,batch,token){
+  const sources={sitnikov_danilovskiy:'publicdanilovskiymo',sovchinnikova79:'publicorehovouznoe',korshunovane:'upravanz'};
+  const leads={};
+  for(const [h,domain] of Object.entries(sources)){
+    if(profiles[h]?.reason!=='vk_api_error_100')continue;
+    const person=roster.find(d=>d.handle===h);
+    const [surname,first]=person.name.split(' ');
+    const ids=new Set();
+    function scan(items){
+      for(const p of items)for(const m of (p.text||'').matchAll(/\[id(\d+)\|([^\]]{1,80})\]/g)){
+        if(m[2].toLowerCase().includes(surname.toLowerCase().slice(0,-1)))ids.add(m[1]);
+      }
+    }
+    for(const rows of Object.values(batch))scan(rows);
+    try{
+      for(let page=0;page<3;page++){
+        await pause(600);
+        const r=await post('https://api.vk.ru/method/wall.get',{domain,offset:page*100,count:100,filter:'owner',v:'5.199',access_token:token});
+        if(!Array.isArray(r.response?.items))break;
+        scan(r.response.items);
+        if(r.response.items.length<100)break;
+      }
+      if(!ids.size)continue;
+      await pause(600);
+      const r=await post('https://api.vk.ru/method/users.get',{user_ids:[...ids].slice(0,100).join(','),v:'5.199',access_token:token});
+      const verified=(r.response||[]).filter(u=>!u.deactivated&&u.first_name===first&&u.last_name===surname&&ids.has(String(u.id))).map(u=>u.id);
+      if(verified.length){leads[h]=verified;console.log('STATUS',h,'review_candidates',verified.length)}
+    }catch{console.log('STATUS',h,'reference_check_incomplete')}
+  }
+  return leads;
+}
 async function check(){
   const key=viewerKey();
   const keyId=createHash('sha256').update(key).digest('hex').slice(0,24);
@@ -143,7 +175,8 @@ async function check(){
   const count=Object.keys(profiles).length;
   console.log('COVERAGE',count,ok,roster.length);
   if(!ok||fatal||count!==roster.length)throw Error('Incomplete collection');
-  const snapshot={generated_at:now,profiles,posts:[...index.values()],aliases};
+  const leads=await districtLeads(roster,profiles,batch,token);
+  const snapshot={generated_at:now,profiles,posts:[...index.values()],aliases,leads};
   const bytes=encodeArchive(key,snapshot);
   if(decodeArchive(key,bytes).posts.length!==index.size)throw Error('Archive check failed');
   writeFileSync(out,bytes);

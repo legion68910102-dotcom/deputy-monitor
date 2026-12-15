@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - run: |
           npm install --no-save --no-package-lock playwright
-          npx playwright install --with-deps webkit
+          npx playwright install webkit
       - run: |
           mkdir -p /tmp/mobile
           ln -s "$PWD" /tmp/mobile/deputy-monitor
@@ -30,13 +30,14 @@ jobs:
           const root='http://127.0.0.1:8765/deputy-monitor/';
           page.on('pageerror',err=>console.log('STATUS',err.message.slice(0,100)));
           await page.goto(root+'vk-login.html');
-          await page.locator('#login').waitFor();
+          await page.locator('#login').waitFor({state:'attached'});
+          assert.equal(await page.locator('#login').isVisible(),false);
           const key=await page.evaluate(async()=>Array.from((await monitorDevice(true)).bytes));
           const snapshot={generated_at:new Date().toISOString(),aliases:{},posts:[{profile:'repkinae',url:'https://vk.com/wall123_456',date:'2026-12-01',text:'TEST'}],profiles:{repkinae:{status:'success',checked_at:new Date().toISOString()}}};
           await page.route('**/owner-vk-*.dat',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
-          await page.goto(root+'owner.html',{waitUntil:'commit'});
+          await page.goto(root+'owner.html',{waitUntil:'domcontentloaded'});
           try{
-            await page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456')&&monitor?.profiles?.repkinae?.status==='success',null,{timeout:85000});
+            await page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456')&&monitor?.profiles?.repkinae?.status==='success',null,{timeout:45000});
             assert.equal(await page.title(), 'Цифровой профиль депутата — аналитика');
             console.log('STATUS Mobile overlay OK');
           }finally{console.log('STATUS',await page.title(),(await page.locator('body').innerText()).slice(0,120));await browser.close()}

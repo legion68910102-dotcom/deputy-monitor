@@ -1,0 +1,33 @@
+name: Check public VK roster references
+on:
+  push:
+    paths: ['.github/workflows/vk-reference-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm public coverage
+        env:
+          VK_TOKEN: ${{ secrets.VK_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          from collect_vk import api_wall_get
+          import os,time,re
+          for h in ('aabulatov','anisimova_svetlanaa','burovaen','a.a.boikov','publicdanilovskiymo','publicorehovouznoe','upravanz'):
+              for page in range(4 if h.startswith(('public','uprava')) else 1):
+                  try:
+                      r=api_wall_get(h,os.environ['VK_TOKEN'].strip(),page*100)
+                      items=r.get('response',{}).get('items',[])
+                      print('VERIFY public',h,r.get('error',{}).get('error_code'),len(items))
+                      for p in items:
+                          for uid,label in re.findall(r'\[id(\d+)\|([^\]]+)\]',p.get('text','')):
+                              if re.search(r'Ситников|Коршунов|Овчинников',label):print('VERIFY mention',h,uid)
+                      time.sleep(.6)
+                      if len(items)<100: break
+                  except Exception: print('VERIFY network');break
+          PY

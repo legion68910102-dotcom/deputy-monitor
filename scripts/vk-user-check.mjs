@@ -26,7 +26,7 @@ async function post(url, params) {
     method: 'POST', body: new URLSearchParams(params), redirect: 'error',
     signal: AbortSignal.timeout(25000)
   });
-  if (!response.ok) throw new Error('HTTP failure');
+  if (!response.ok) {console.log('VK HTTP ' + response.status); throw new Error('HTTP failure');}
   return response.json();
 }
 
@@ -37,6 +37,7 @@ export async function renew(device, refresh) {
     redirect_uri: redirect, state
   });
   const result = await post('https://id.vk.ru/oauth2/auth?' + query, {refresh_token: refresh});
+  if (result.error) console.log('VK refresh error: ' + (['invalid_grant','invalid_client','invalid_request','invalid_token','access_denied','invalid_refresh_token'].includes(result.error) ? result.error : 'other'));
   if (result.error || result.state !== state || !result.access_token || !result.refresh_token)
     throw new Error('Invalid VK ID response');
   return result;
@@ -68,7 +69,7 @@ export async function probe(domain, token) {
 async function check() {
   const status = JSON.parse(readFileSync('monitor-status.json', 'utf8'));
   const domains = Object.entries(status.profiles)
-    .filter(([name, row]) => row.reason === 'vk_api_error_15' && /^[a-z0-9._]+$/i.test(name))
+    .filter(([name, row]) => /^vk_api_error_(15|30|100)$/.test(row.reason) && /^[a-z0-9._]+$/i.test(name))
     .map(([name]) => name);
   const token = readFileSync(process.env.RUNNER_TEMP + '/vk-user-access', 'utf8');
   const report = ['## Проверка VK ID', 'Последний обычный сбор (UTC) ' + status.generated_at,
@@ -80,6 +81,7 @@ async function check() {
     } catch {
       result = 'Ответ не получен';
     }
+    console.log('VK probe #' + (report.length - 4) + ' ' + (result.startsWith('Получено') ? 'OK' : result));
     report.push('| ' + name + ' | ' + result + ' |');
     await pause(500);
   }

@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {encodeArchive,decodeArchive,normalize} from '../scripts/vk-user-check.mjs';
+import {webcrypto} from 'node:crypto';
+const {decryptSnapshot,mergeOwner}=Function('crypto',readFileSync('owner.js','utf8')+';return {decryptSnapshot,mergeOwner}')(webcrypto);
+test('device decrypts only its archive, retains old records and avoids duplicates',async()=>{
+ const key=randomBytes(32);
+ const records=normalize({test:[{owner_id:5,from_id:5,date:1750000000,id:2,text:'Собрание'},{owner_id:5,from_id:4,date:1750000000,id:3}]});
+ assert.equal(records.length,1);
+ const snap={posts:records,profiles:{test:{status:'success'}},generated_at:new Date().toISOString()};
+ const bytes=encodeArchive(key,snap);
+ assert.deepEqual(decodeArchive(key,bytes),snap);
+ assert.deepEqual(await decryptSnapshot(key,bytes),snap);
+ await assert.rejects(decryptSnapshot(randomBytes(32),bytes));
+ assert.equal(mergeOwner({posts:[...records,{profile:'old',date:'2020-01-01'}]},snap,false).posts.length,2);
+ assert.equal(mergeOwner({profiles:{}},snap,true).vk_api_last_run.successful_profiles,1);
+ bytes[30]^=1;
+ await assert.rejects(decryptSnapshot(key,bytes));
+});

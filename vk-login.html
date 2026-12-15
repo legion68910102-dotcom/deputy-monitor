@@ -20,21 +20,23 @@ a{color:#14539c;background:#eef5ff;text-decoration:none}
 small{display:block;color:#54637b}
 code{overflow-wrap:anywhere}
 </style>
-<script defer src="./vk-login.js"></script>
+<script defer src="./vk-device.js?v=2"></script>
+<script defer src="./vk-login.js?v=2"></script>
 </head>
 <body>
 <main>
 <header>Цифровой профиль депутата ЮАО</header>
 <h1>Подключение VK ID</h1>
-<p id="status" role="status">Для владельца мониторинга. Войдите в свой аккаунт ВК, чтобы проверить стены, недоступные при обычном сборе.</p>
+<p id="status" role="status">Для владельца мониторинга. Войдите на личном устройстве. Браузер сохранит ключ просмотра зашифрованных записей. Другие пользователи этого браузера смогут открыть их на этом устройстве.</p>
 <button id="login">Войти через VK ID</button>
 <section id="setup" hidden>
-<p>Скопируйте данные и сохраните их в GitHub как секрет Actions с именем <code>VK_USER_SESSION</code>. Если он уже существует, обновите его. Действующий <code>VK_TOKEN</code> оставьте как есть.</p>
+<p>Скопируйте данные и сохраните их в GitHub как секрет Actions с именем <code>VK_USER_SESSION</code>. Нажмите карандаш рядом с VK_USER_SESSION и замените значение. Действующий <code>VK_TOKEN</code> оставьте как есть.</p>
 <button id="copy">Скопировать данные подключения</button>
 <small>В буфере обмена будет ключ доступа. Вставляйте его только в поле Secret на GitHub. После сохранения очистите буфер, скопировав обычный текст.</small>
-<a href="https://github.com/legion68910102-dotcom/deputy-monitor/settings/secrets/actions/new" target="_blank" rel="noopener noreferrer">Создать секрет в GitHub</a>
-<a href="https://github.com/legion68910102-dotcom/deputy-monitor/actions/workflows/vk-user-check.yml" target="_blank" rel="noopener noreferrer">Проверить подключение в Actions</a>
-</section>
+<a href="https://github.com/legion68910102-dotcom/deputy-monitor/settings/secrets/actions" target="_blank" rel="noopener noreferrer">Обновить VK_USER_SESSION в GitHub</a>
+<a href="https://github.com/legion68910102-dotcom/deputy-monitor/actions/workflows/vk-user-check.yml" target="_blank" rel="noopener noreferrer">Запустить сбор в Actions</a>
+<small>Выберите Run workflow → main → Run workflow. После завершения откройте мониторинг на этом устройстве в том же браузере. Очистка данных сайта удалит ключ просмотра.</small>
+<a href="./owner.html">Мой мониторинг</a></section>
 <a href="./">Вернуться к мониторингу</a>
 </main>
 </body>

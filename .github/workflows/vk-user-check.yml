@@ -1,4 +1,4 @@
-name: VK ID — проверка доступности стен
+name: VK ID — сбор по всему списку
 on:
   workflow_dispatch:
   schedule:
@@ -11,8 +11,8 @@ on:
       - 'scripts/vk-user-check.mjs'
       - '.github/workflows/vk-user-check.yml'
 permissions:
-  contents: read
-  actions: read
+  contents: write
+  actions: write
 concurrency:
   group: vk-user-session
   cancel-in-progress: false
@@ -21,7 +21,7 @@ jobs:
   check:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +29,9 @@ jobs:
       - name: Validate scripts
         run: |
           node --check vk-login.js
+          node --check vk-device.js
+          node --check owner.js
+          node --test tests/owner-check.mjs
           node --check scripts/vk-user-check.mjs
       - name: Find the latest encrypted session
         id: session
@@ -39,6 +42,11 @@ jobs:
           if [ -z "$VK_USER_SESSION" ]; then
             echo "Сначала войдите на странице vk-login.html и сохраните VK_USER_SESSION." >> "$GITHUB_STEP_SUMMARY"
             if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
+            exit 0
+          fi
+          if ! node -e 'process.exit(JSON.parse(process.env.VK_USER_SESSION).view?0:1)' 2>/dev/null; then
+            echo "Требуется подключение устройства на vk-login.html и обновление VK_USER_SESSION." >> "$GITHUB_STEP_SUMMARY"
+            if [ "$GITHUB_EVENT_NAME" != push ]; then exit 1; fi
             exit 0
           fi
           node scripts/vk-user-check.mjs locate
@@ -61,23 +69,31 @@ jobs:
           name: ${{ steps.session.outputs.name }}
           path: session.bin
           if-no-files-found: error
-          retention-days: 7
-      - name: Check walls with error 15 and the control profile
+          retention-days: 30
+      - name: Collect and encrypt all roster walls
+        id: collect
         if: steps.session.outputs.name != ''
         env:
-          VK_TOKEN: ${{ secrets.VK_TOKEN }}
+          VK_USER_SESSION: ${{ secrets.VK_USER_SESSION }}
+        run: node scripts/vk-user-check.mjs check
+      - name: Persist ciphertext only
+        if: steps.collect.outputs.archive != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT: ${{ steps.collect.outputs.archive }}
         run: |
-          PYTHONPATH=scripts python - <<'PY'
-          from collect_vk import api_wall_get
-          import os,time
-          for h in ('aabulatov','anisimova_svetlanaa','burovaen','a.a.boikov'):
-              try:
-                  r=api_wall_get(h,os.environ['VK_TOKEN'].strip())
-                  print('VERIFY public',h,r.get('error',{}).get('error_code'),len(r.get('response',{}).get('items',[])))
-              except Exception: print('VERIFY network')
-              time.sleep(.6)
-          PY
-          node scripts/vk-user-check.mjs check
+          set -eu
+          [[ "$SNAPSHOT" =~ ^owner-vk-[a-f0-9]{24}\.dat$ ]]
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$SNAPSHOT"
+          git commit -m "Update encrypted owner snapshot" -- "$SNAPSHOT"
+          git remote set-url origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git fetch --depth=100 origin main
+          git rebase FETCH_HEAD
+          git push origin HEAD:main
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
       - name: Clear temporary access
         if: always()
         run: rm -f "$RUNNER_TEMP/vk-user-access"

@@ -21,7 +21,7 @@ API_VERSION = "5.199"
 MOSCOW = dt.timezone(dt.timedelta(hours=3))
 RETRYABLE_VK_CODES = {6, 9}
 QUOTA_CODES = {29}
-FATAL_AUTH_CODES = {5, 27, 111}
+FATAL_AUTH_CODES = {5, 27, 28, 111}
 
 
 def read_json(path: Path, default: dict) -> dict:
@@ -50,7 +50,7 @@ def roster_handles(root: Path) -> tuple[list[str], int]:
 
 # Verified public account references; retain stable archive keys when a screen name changes.
 # Source: https://www.amom.ru/news/2026/11/dmitrij-semyonov-prisoedinilsya-k-obxodu-rajona-zyablikovo.html
-VK_PUBLIC_IDS = {"semenovdmitry80": 708608893}
+VK_PUBLIC_IDS = {"semenovdmitry80": 708608893, "anisim_svet": 666985163, "kostina1920": 10930023}
 
 def api_wall_get(handle: str, token: str, offset: int = 0) -> dict:
     # VK API accepts access_token as a form parameter. Keep it in the
@@ -339,7 +339,7 @@ def collect(root: Path, token: str, *, start_at: int = 0,
         "unattempted_profiles": len(chosen) - attempted,
     }
 
-    if not dry_run:
+    if not dry_run and not (aborted and succeeded == 0):
         out = dict(existing)
         out["posts"] = sorted(records, key=lambda r: r.get("date", "")
                               if isinstance(r, dict) else "", reverse=True)

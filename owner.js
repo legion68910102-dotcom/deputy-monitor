@@ -1,0 +1,57 @@
+'use strict';
+async function decryptSnapshot(bytes,data){
+ const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+ const c=new Uint8Array(data),body=new Uint8Array(c.length-12);
+ body.set(c.subarray(28));body.set(c.subarray(12,28),c.length-28);
+ const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv:c.subarray(0,12)},key,body);
+ const zipped=Uint8Array.from(atob(new TextDecoder().decode(compressed)),c=>c.charCodeAt(0));
+ return new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+}
+function mergeOwner(data,snapshot,isStatus){
+ if(isStatus)Object.assign(data.profiles,snapshot.profiles);
+ else{
+   const keys=new Set(snapshot.posts.map(p=>p.profile+'|'+p.url));
+   data.posts=snapshot.posts.concat(data.posts.filter(p=>!keys.has(p.profile+'|'+p.url))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ }
+ const rows=Object.values(snapshot.profiles);
+ const success=rows.filter(p=>p.status==='success').length;
+ data.generated_at=data.vk_api_last_checked_at=snapshot.generated_at;
+ data.vk_api_last_run={roster_size:rows.length,selected_profiles:rows.length,attempted_profiles:rows.length,successful_profiles:success,failed_profiles:rows.length-success,unattempted_profiles:0,stopped_reason:null,dry_run:false};
+ return data;
+}
+async function openOwner(){
+ if(window.top!==window.self)throw Error('device');
+ const device=await monitorDevice();
+ const get=window.fetch.bind(window);
+ const res=await get('./owner-vk-'+device.id+'.dat',{cache:'no-store'});
+ if(!res.ok)throw Error('pending');
+ const snapshot=await decryptSnapshot(device.bytes,await res.arrayBuffer());
+ const page=await get('./index-v129.html',{cache:'no-cache'});
+ if(!page.ok)throw Error('html');
+ const html=(await page.text()).replace('async function dmWriteSnapshot(data){','async function dmWriteSnapshot(data){return;').replace('async function dmReadSnapshot(){','async function dmReadSnapshot(){return null;').replaceAll('dm_vk_posts','dm_owner_volatile').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(j.posts))','void 0').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(data.posts))','void 0');
+ document.open();
+ window.fetch=async (arg,opts)=>{
+   const u=new URL(arg.url||arg,location.href);
+   const response=await get(arg,opts);
+   if(!response.ok||u.origin!==location.origin||!/^\/deputy-monitor\/(vk-posts|monitor-status)\.json$/.test(u.pathname))return response;
+   const data=mergeOwner(await response.json(),snapshot,u.pathname.endsWith('monitor-status.json'));
+   return new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+ };
+ const remap=()=>{
+   for(const a of document.querySelectorAll('a[href]')){
+     const url=new URL(a.href,location.href);
+     if(!['vk.com','vk.ru'].includes(url.hostname))continue;
+     const id=snapshot.aliases[url.pathname.slice(1)];
+     if(Number.isSafeInteger(id))a.href='https://vk.ru/id'+id;
+   }
+ };
+ document.write(html);
+ document.close();
+ remap();
+ let scheduled=false;
+ new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;remap()})}}).observe(document.documentElement,{childList:true,subtree:true});
+}
+if(typeof window!=='undefined')openOwner().catch(e=>{
+ const el=document.getElementById('info');
+ if(el)el.textContent=e.message==='device'?'Откройте страницу в том браузере, где подключали VK ID. Если ключа ещё нет, подключите устройство.':e.message==='pending'?'Для этого браузера ещё нет данных. Проверьте обновление секрета и завершение сбора в GitHub Actions.':'Не удалось открыть данные. Проверьте подключение и повторите загрузку.';
+});

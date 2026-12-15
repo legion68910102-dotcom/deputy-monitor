@@ -1,5 +1,7 @@
 import { createCipheriv, createDecipheriv, randomBytes, createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { gzipSync, gunzipSync } from "node:zlib";
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { setTimeout as pause } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
@@ -66,47 +68,88 @@ export async function probe(domain, token) {
   return 'Получено записей: ' + result.response.items.length;
 }
 
-async function check() {
-  const status = JSON.parse(readFileSync('monitor-status.json', 'utf8'));
-  const domains = Object.entries(status.profiles)
-    .filter(([name, row]) => /^vk_api_error_(15|30|100)$/.test(row.reason) && /^[a-z0-9._]+$/i.test(name))
-    .map(([name]) => name);
-  const token = readFileSync(process.env.RUNNER_TEMP + '/vk-user-access', 'utf8');
-  const roster=JSON.parse(readFileSync('deputies.json')).deputies;
-  async function api(method,params,key=token){
-    await pause(500);
-    const r=await post('https://api.vk.ru/method/'+method,{...params,v:'5.199',access_token:key});
-    return r.response??r.error?.error_code;
-  }
-  for(const [domain,needle] of [['publicdanilovskiymo',/Ситников/i],['publicorehovouznoe',/Овчинников/i],['upravanz',/Коршунов/i]]){
-    const hits=new Set();
-    for(let page=0;page<4;page++){
-      const r=await api('wall.get',{domain,count:100,offset:page*100,filter:'owner'});
-      if(!r?.items){console.log('VERIFY council',domain,Number(r));break}
-      for(const p of r.items)for(const m of (p.text||'').matchAll(/\[id(\d+)\|([^\]]{1,80})\]/g))if(needle.test(m[2]))hits.add(m[1]);
-      if(r.items.length<100)break;
-    }
-    console.log('VERIFY references',domain,[...hits]);
-  }
-  return;
-  const report = ['## Проверка VK ID', 'Последний обычный сбор (UTC) ' + status.generated_at,
-    '', '| Профиль | Результат |', '|---|---|'];
-  for (const name of new Set(['aabulatov', ...domains])) {
-    let result;
-    try {
-      result = await probe(name, token);
-    } catch {
-      result = 'Ответ не получен';
-    }
-    console.log('VK probe #' + (report.length - 4) + ' ' + (result === 'Получено записей: 0' ? 'EMPTY' : result.startsWith('Получено') ? 'OK' : result));
-    report.push('| ' + name + ' | ' + result + ' |');
-    await pause(500);
-  }
-  appendFileSync(process.env.GITHUB_STEP_SUMMARY, report.join('\n') + '\n');
-  if (report.some(line => /Ответ не получен|Ошибка VK (5|27|111|29) \|/.test(line)))
-    throw new Error('Incomplete check');
-}
+const aliases = {anisim_svet:666985163,kostina1920:10930023,semenovdmitry80:708608893};
 
+function viewerKey(){
+  const raw=JSON.parse(process.env.VK_USER_SESSION).view;
+  if(!raw) throw Error('Reconnect VK ID on the device');
+  const key=Buffer.from(raw,'base64url');
+  if(key.length!==32)throw Error('Missing view key');
+  return key;
+}
+export function encodeArchive(key, snapshot){
+  return seal(key,gzipSync(JSON.stringify(snapshot)).toString('base64'));
+}
+export function decodeArchive(key, bytes){
+  return JSON.parse(gunzipSync(Buffer.from(unseal(key,bytes),'base64')));
+}
+export function normalize(batch){
+  const script="import json,sys;from collect_vk import normalize_post;print(json.dumps([r for h,items in json.load(sys.stdin).items() for p in items if (r:=normalize_post(p,h))],ensure_ascii=False))";
+  const proc=spawnSync("python",["-c",script],{cwd:"scripts",input:JSON.stringify(batch),encoding:"utf8",maxBuffer:128*1024*1024,env:{PATH:process.env.PATH,PYTHONUTF8:"1"}});
+  if(proc.status!==0)throw Error('Normalization failed');
+  return JSON.parse(proc.stdout);
+}
+async function check(){
+  const key=viewerKey();
+  const keyId=createHash('sha256').update(key).digest('hex').slice(0,24);
+  const out='owner-vk-'+keyId+'.dat';
+  const prev=existsSync(out)?decodeArchive(key,readFileSync(out)):{posts:[],profiles:{}};
+  const token=readFileSync(process.env.RUNNER_TEMP+'/vk-user-access','utf8');
+  const roster=JSON.parse(readFileSync('deputies.json')).deputies;
+  const status=JSON.parse(readFileSync('monitor-status.json')).profiles;
+  const known=new Map();
+  for(const p of [...prev.posts,...JSON.parse(readFileSync('vk-posts.json')).posts]){
+    const id=Number(p.url?.match(/wall(-?\d+)_/)?.[1]);
+    if(id&&!known.has(p.profile))known.set(p.profile,id);
+  }
+  const now=new Date().toISOString();
+  const profiles={},batch={};
+  if(roster.length!==new Set(roster.map(d=>d.handle)).size||roster.length<1)throw Error('Invalid roster');
+  let fatal=false,failures=0;
+  for(const d of roster.sort((a,b)=>Number(status[a.handle]?.status==='success')-Number(status[b.handle]?.status==='success'))){
+    const h=d.handle;
+    let items=[],error='network';
+    for(let i=0;i<2;i++){
+      await pause(i?2000:480);
+      try{
+        const r=await post('https://api.vk.ru/method/wall.get',{domain:aliases[h]||h,count:100,filter:'owner',offset:0,v:'5.199',access_token:token});
+        if(Array.isArray(r.response?.items)){
+          items=r.response.items;
+          const expected=aliases[h]||known.get(h)||items[0]?.owner_id;
+          error=!items.length?'empty':(!Number.isSafeInteger(expected)||items.some(p=>p.owner_id!==expected))?'owner_mismatch':null;
+          break;
+        }
+        const code=Number(r.error?.error_code);
+        error='vk_api_error_'+code;
+        fatal=[5,27,28,29,111,1051].includes(code);
+        if(![6,9].includes(code))break;
+      }catch{}
+    }
+    if(!error)batch[h]=items.map(({owner_id,id,date,from_id,text,is_deleted,marked_as_ads,post_type,copy_history,likes,comments,reposts,views})=>({owner_id,id,date,from_id,text,is_deleted,marked_as_ads,post_type,copy_history:copy_history?.map(({owner_id,id,text})=>({owner_id,id,text})),likes,comments,reposts,views}));
+    else console.log('STATUS',h,error);
+    failures=error==='network'?failures+1:0;
+    profiles[h]={status:error?'checked_unavailable':'success',checked_at:now,reason:error||'VK ID',posts_count:null};
+    if(fatal||failures>=5)break;
+  }
+  const fresh=normalize(batch);
+  const index=new Map(prev.posts.map(p=>[p.profile+'|'+p.url,p]));
+  for(const p of fresh){
+    const id=p.profile+'|'+p.url;
+    index.set(id,{...index.get(id),...p});
+    profiles[p.profile].posts_count++;
+  }
+  for(const p of Object.values(profiles))if(!p.posts_count&&p.status==='success'){p.status='checked_unavailable';p.reason='no_eligible_posts'}
+  const ok=Object.values(profiles).filter(p=>p.status==='success').length;
+  const count=Object.keys(profiles).length;
+  console.log('COVERAGE',count,ok,roster.length);
+  if(!ok||fatal||count!==roster.length)throw Error('Incomplete collection');
+  const snapshot={generated_at:now,profiles,posts:[...index.values()],aliases};
+  const bytes=encodeArchive(key,snapshot);
+  if(decodeArchive(key,bytes).posts.length!==index.size)throw Error('Archive check failed');
+  writeFileSync(out,bytes);
+  appendFileSync(process.env.GITHUB_OUTPUT,'archive='+out+'\n');
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Проверено '+count+', получены записи по '+ok+' профилям. Остальные требуют проверки.\n');
+}
 async function main(mode) {
   if (mode === 'check') return check();
   const session = JSON.parse(process.env.VK_USER_SESSION);
@@ -114,6 +157,7 @@ async function main(mode) {
   if (key.length !== 32 || !session.device || !session.refresh) throw new Error('Missing session');
   if (mode === 'locate') return locate(key);
   if (mode !== 'renew') throw new Error('Unknown mode');
+  viewerKey();
   const refresh = process.env.PREVIOUS_RUN
     ? unseal(key, readFileSync('previous/' + stateFile)) : session.refresh;
   const data = await renew(session.device, refresh);

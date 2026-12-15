@@ -1,33 +1,43 @@
-name: Check public VK roster references
+name: Mobile owner view test
 on:
+  workflow_dispatch:
   push:
-    paths: ['.github/workflows/vk-reference-check.yml']
+    paths: ['owner.js','owner.html','vk-device.js','.github/workflows/vk-reference-check.yml']
 permissions:
   contents: read
 jobs:
-  verify:
+  mobile:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Confirm public coverage
-        env:
-          VK_TOKEN: ${{ secrets.VK_TOKEN }}
-        run: |
-          PYTHONPATH=scripts python - <<'PY'
-          from collect_vk import api_wall_get
-          import os,time,re
-          for h in ('aabulatov','anisimova_svetlanaa','burovaen','a.a.boikov','publicdanilovskiymo','publicorehovouznoe','upravanz'):
-              for page in range(4 if h.startswith(('public','uprava')) else 1):
-                  try:
-                      r=api_wall_get(h,os.environ['VK_TOKEN'].strip(),page*100)
-                      items=r.get('response',{}).get('items',[])
-                      print('VERIFY public',h,r.get('error',{}).get('error_code'),len(items))
-                      for p in items:
-                          for uid,label in re.findall(r'\[id(\d+)\|([^\]]+)\]',p.get('text','')):
-                              if re.search(r'Ситников|Коршунов|Овчинников',label):print('VERIFY mention',h,uid)
-                      time.sleep(.6)
-                      if len(items)<100: break
-                  except Exception: print('VERIFY network');break
-          PY
+      - run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps webkit
+      - run: |
+          mkdir -p /tmp/mobile
+          ln -s "$PWD" /tmp/mobile/deputy-monitor
+          python -m http.server 8765 -d /tmp/mobile --bind 127.0.0.1 >/tmp/web.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          node --input-type=module <<'JS'
+          import {webkit,devices} from 'playwright';
+          import {encodeArchive} from './scripts/vk-user-check.mjs';
+          import assert from 'node:assert/strict';
+          const browser=await webkit.launch();
+          const page=await browser.newPage({...devices['iPhone 13']});
+          const root='http://127.0.0.1:8765/deputy-monitor/';
+          page.on('pageerror',err=>console.log('STATUS',err.message.slice(0,100)));
+          await page.goto(root+'vk-login.html');
+          await page.locator('#login').waitFor();
+          const key=await page.evaluate(async()=>Array.from((await monitorDevice(true)).bytes));
+          const snapshot={generated_at:new Date().toISOString(),aliases:{},posts:[{profile:'repkinae',url:'https://vk.com/wall123_456',date:'2026-12-01',text:'TEST'}],profiles:{repkinae:{status:'success',checked_at:new Date().toISOString()}}};
+          await page.route('**/owner-vk-*.dat',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
+          await page.goto(root+'owner.html',{waitUntil:'commit'});
+          try{
+            await page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456')&&monitor?.profiles?.repkinae?.status==='success',null,{timeout:85000});
+            assert.equal(await page.title(), 'Цифровой профиль депутата — аналитика');
+            console.log('STATUS Mobile overlay OK');
+          }finally{console.log('STATUS',await page.title(),(await page.locator('body').innerText()).slice(0,120));await browser.close()}
+          JS

@@ -49,8 +49,9 @@
     const data = await res.json();
     if (!res.ok || data.error || !data.refresh_token || !data.access_token ||
         data.state !== pending.state) return failed();
-    const bundle = JSON.stringify({device, refresh: data.refresh_token, key: random()});
-    status.textContent = 'Вход выполнен. Осталось подключить автоматическую проверку.';
+    const view=encode((await monitorDevice(true)).bytes);
+    const bundle = JSON.stringify({device, refresh: data.refresh_token, key: random(), view});
+    status.textContent = 'Вход выполнен. Обновите секрет для сбора на этом устройстве.';
     document.getElementById('setup').hidden = false;
     document.getElementById('copy').onclick = async () => {
       try {

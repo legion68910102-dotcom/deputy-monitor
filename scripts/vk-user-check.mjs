@@ -78,15 +78,38 @@ async function check() {
     const r=await post('https://api.vk.ru/method/'+method,{...params,v:'5.199',access_token:key});
     return r.response??r.error?.error_code;
   }
-  for (const id of ['10930023','burovaen','666985163','19207930','328592481','632176528','50616750','453371884','709934471','329423286','710263262','3808703']){
-    const u=(await api('users.get',{user_ids:id,fields:'screen_name'}))?.[0];
-    if(!u||u.deactivated||u.is_closed){console.log('VERIFY',id,'unavailable');continue}
-    const pub=await api('wall.get',{domain:u.id,count:3,filter:'owner'},process.env.VK_TOKEN);
-    const user=await api('wall.get',{domain:u.id,count:3,filter:'owner'});
-    const p=user?.items?.[0];
-    const byId=p?await api('wall.getById',{posts:u.id+'_'+p.id},process.env.VK_TOKEN):null;
-    console.log('VERIFY',id,u.id,u.first_name==='Екатерина',u.last_name==='Бурова',u.last_name==='Костина',pub?.items?.length??Number(pub),user?.items?.length??Number(user),byId?.items?.length??byId?.length??Number(byId),p?.friends_only,p?.privacy_view?.type, u.id===10930023?u.screen_name:'');
+  const posts=JSON.parse(readFileSync('vk-posts.json')).posts;
+  const ids=new Set();
+  for(const p of posts){
+    for(const m of (p.text||'').matchAll(/\[id(\d+)\|([^\]]{1,80})\]/g)){
+      if(/Ситников|Коршунов|Овчинников|Буров/i.test(m[2]))ids.add(m[1]);
+    }
+    if(domains.includes(p.profile)&&status.profiles[p.profile].reason==='vk_api_error_100'){
+      const id=p.url.match(/wall(\d+)_/)?.[1];if(id)ids.add(id);
+    }
   }
+  ids.add('10930023');
+  const users=await api('users.get',{user_ids:[...ids].slice(0,500).join(','),fields:'screen_name,bdate'});
+  if(Array.isArray(users))for(const u of users){
+    if(u.deactivated)continue;
+    for(const h of ['sitnikov_danilovskiy','korshunovane','sovchinnikova79','kostina1920']){
+      const person=roster.find(d=>d.handle===h);const [last,first]=person.name.split(' ');
+      if(last===u.last_name&&(u.first_name===first||u.id===10930023)){
+        const [year,month,day]=person.birth_date?.split('-')||[];
+        console.log('VERIFY',h,u.id,u.first_name===first,/^(Катя|Катерина|Екатерина\b|Екатерина )/iu.test(u.first_name),u.bdate?.startsWith(+day+'.'+(+month))||false,u.is_closed);
+      }
+    }
+  }
+  for(const h of ['sitnikov_danilovskiy','korshunovane','sovchinnikova79']){
+    const r=await api('utils.resolveScreenName',{screen_name:h});
+    console.log('VERIFY',h,r?.type??'not resolved',r?.object_id??Number(r));
+  }
+  for(const h of ['burovaen','anisimova_svetlanaa','aabulatov','a.a.boikov']){
+    const r=await api('wall.get',{domain:h,count:100,filter:'owner',offset:0},process.env.VK_TOKEN);
+    console.log('VERIFY',h,r?.items?.length??Number(r));
+  }
+  const b=await api('wall.get',{domain:'burovaen',count:100,filter:'owner'});
+  console.log('VERIFY district and name',b.items?.some(p=>/нагорн/i.test(p.text)),b.items?.some(p=>/екатерин|буроваен/i.test(p.text)),b.items?.some(p=>/социальн/i.test(p.text)));
   return;
   const report = ['## Проверка VK ID', 'Последний обычный сбор (UTC) ' + status.generated_at,
     '', '| Профиль | Результат |', '|---|---|'];

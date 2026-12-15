@@ -55,6 +55,18 @@ jobs:
           await page.route('**/owner-vk-*.dat*',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
           await page.goto(root+'owner.html',{waitUntil:'domcontentloaded'});
           try{
+            const ready=()=>page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456'),null,{timeout:45000});
+            await ready();
+            const {wrap}=await import('./scripts/monitor-access.mjs');
+            const pass=randomBytes(24).toString('hex');
+            const envelope=wrap(Buffer.from(key),pass);
+            await page.route('**/owner-access.json*',r=>r.fulfill({json:envelope}));
+            await page.goto(root+'access.html');
+            await page.locator('input[name=pass]').fill('incorrect');
+            await page.locator('button').click();
+            await page.getByText('Не удалось проверить пароль.',{exact:false}).waitFor();
+            await page.locator('input[name=pass]').fill(pass);
+            await page.locator('button').click();
             await page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456')&&monitor?.profiles?.repkinae?.status==='success',null,{timeout:45000});
             await page.waitForFunction(()=>document.title==='Цифровой профиль депутата — ЮАО · аналитика');
             console.log('STATUS Mobile overlay OK');

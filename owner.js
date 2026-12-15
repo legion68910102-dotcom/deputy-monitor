@@ -28,9 +28,9 @@ function mergeOwner(data,snapshot,isStatus){
  data.vk_api_last_run={roster_size:rows.length,selected_profiles:rows.length,attempted_profiles:rows.length,successful_profiles:success,failed_profiles:rows.length-success,unattempted_profiles:0,stopped_reason:null,dry_run:false};
  return data;
 }
-async function openOwner(){
+async function openOwner(portable){
  if(window.top!==window.self)throw Error('device');
- const device=await monitorDevice();
+ const device=portable||await monitorDevice();
  const get=window.fetch.bind(window);
  const file='owner-vk-'+device.id+'.dat';
  let snapshot,missing=0;
@@ -92,7 +92,34 @@ async function openOwner(){
  let scheduled=false;
  new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;remap()})}}).observe(document.documentElement,{childList:true,subtree:true});
 }
-if(typeof window!=='undefined')openOwner().catch(e=>{
- const el=document.getElementById('info');
- if(el)el.textContent=e.message==='device'?'Код 01. В этом браузере нет ключа просмотра. Сохранённые публикации остаются в архиве.':e.message==='pending'?'Код 02. По ключу этого браузера архив не найден на обоих серверах. Не очищайте данные браузера.':'Не удалось открыть данные. Этап — '+stage+' ('+(sourceError&&stage==='загрузка архива'?sourceError+' / ':'')+(/^HTTP \d+$/.test(e.message)?e.message:e.name)+'). Повторите загрузку. Не очищайте данные браузера.';
-});
+
+async function unlock(pass){
+ stage='загрузка файла входа';
+ const response=await fetch('./owner-access.json?t='+Date.now(),{cache:'no-store',credentials:'omit'});
+ if(!response.ok)throw Error(response.status===404?'setup':'download');
+ const envelope=await response.json();
+ const decode=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0));
+ stage='проверка пароля';
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass.trim().normalize('NFC')),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:decode(envelope.salt),iterations:1000000},material,{name:'AES-GCM',length:256},false,['decrypt']);
+ const bytes=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(envelope.iv)},key,decode(envelope.body)).catch(()=>{throw Error('password')}));
+ const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).slice(0,12).map(v=>v.toString(16).padStart(2,'0')).join('');
+ return {bytes,id};
+}
+if(typeof window!=='undefined'&&window.top===window.self){
+ const form=document.querySelector('form'),info=document.querySelector('#info');
+ function fail(e){
+   form.hidden=false;
+   form.querySelector('button').disabled=false;
+   info.textContent=({device:'Введите пароль мониторинга. Код 01.',pending:'Архив для ключа этого браузера не найден. Введите пароль мониторинга. Код 02.',setup:'Пароль ещё не подключён. Выполните настройку в GitHub.',password:'Не удалось проверить пароль. Проверьте ввод.'})[e.message]||'Ошибка на этапе «'+stage+'» ('+e.name+'). Повторите попытку.';
+ }
+ form.onsubmit=async e=>{
+   e.preventDefault();
+   const field=form.elements.pass;
+   form.querySelector('button').disabled=true;
+   info.textContent='Открываем защищённый архив…';
+   try{const device=await unlock(field.value);field.value='';await openOwner(device)}catch(err){fail(err)}
+ };
+ if(location.pathname.endsWith('/access.html')){form.hidden=false;info.textContent='Введите личный пароль мониторинга.'}
+ else openOwner().catch(fail);
+}

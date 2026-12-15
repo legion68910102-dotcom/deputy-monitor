@@ -68,6 +68,8 @@ jobs:
             await page.locator('.pill[data-health="error"]').waitFor();
             await page.close();
             page=await browser.newPage();
+            let downloads=0;
+            page.on('request',req=>{if(req.url().includes('/owner-vk-'))downloads++});
             await page.route('**/owner-vk-*.dat*',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
             const {wrap}=await import('./scripts/monitor-access.mjs');
             const pass=randomBytes(24).toString('hex');
@@ -82,10 +84,12 @@ jobs:
             await page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456')&&monitor?.profiles?.repkinae?.status==='success',null,{timeout:45000});
             await page.waitForFunction(()=>document.title==='Цифровой профиль депутата — ЮАО · аналитика');
             await page.locator('.pill[data-health="ok"]').waitFor();
+            assert.equal(downloads,1);
             snapshot.profiles.extra={status:'checked_unavailable',checked_at:new Date().toISOString()};
             await page.evaluate(()=>refreshMonitor({manual:true}));
             await page.locator('.pill[data-health="warning"]').waitFor();
             assert.ok((await page.locator('.hero .pill').innerText()).includes('1 из 2'));
+            assert.equal(downloads,2);
             await page.getByText('Выйти',{exact:true}).first().click();
             await page.locator('input[name=pass]').waitFor();
             console.log('STATUS Mobile overlay OK');

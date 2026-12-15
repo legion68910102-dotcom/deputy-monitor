@@ -77,8 +77,9 @@ async function openOwner(portable){
  if(!page.ok)throw Error('html');
  const html=(await page.text()).replace('async function dmWriteSnapshot(data){','async function dmWriteSnapshot(data){return;').replace('async function dmReadSnapshot(){','async function dmReadSnapshot(){return null;').replaceAll('dm_vk_posts','dm_owner_volatile').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(j.posts))','void 0').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(data.posts))','void 0');
  document.open();
- let loaded=Date.now();
+ let loaded=Date.now(),firstLoad=true;
  window.dmRefreshArchive=async manual=>{
+   if(firstLoad){firstLoad=false;return}
    if(!manual&&Date.now()-loaded<60000)return;
    try{await readArchive();loaded=Date.now();window.dmArchiveFailed=false}
    catch{window.dmArchiveFailed=true}

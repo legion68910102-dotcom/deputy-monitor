@@ -34,6 +34,8 @@ jobs:
           assert.equal(await page.locator('#login').isVisible(),false);
           const key=await page.evaluate(async()=>Array.from((await monitorDevice(true)).bytes));
           const snapshot={generated_at:new Date().toISOString(),aliases:{},posts:[{profile:'repkinae',url:'https://vk.com/wall123_456',date:'2026-12-01',text:'TEST'}],profiles:{repkinae:{status:'success',checked_at:new Date().toISOString()}}};
+          const {randomBytes}=await import('node:crypto');
+          snapshot.fixture=randomBytes(6000000).toString('base64');
           await page.route('**/owner-vk-*.dat',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
           await page.goto(root+'owner.html',{waitUntil:'domcontentloaded'});
           try{

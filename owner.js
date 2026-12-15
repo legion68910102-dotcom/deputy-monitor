@@ -1,10 +1,19 @@
 'use strict';
+let stage='ключ браузера';
 async function decryptSnapshot(bytes,data){
+ stage='расшифровка';
  const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
  const c=new Uint8Array(data),body=new Uint8Array(c.length-12);
  body.set(c.subarray(28));body.set(c.subarray(12,28),c.length-28);
  const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv:c.subarray(0,12)},key,body);
- const zipped=Uint8Array.from(atob(new TextDecoder().decode(compressed)),c=>c.charCodeAt(0));
+ stage='декодирование';
+ const raw=new Uint8Array(compressed),zipped=new Uint8Array(Math.floor(raw.length/4)*3-(raw.at(-1)===61?1:0)-(raw.at(-2)===61?1:0));
+ const decoder=new TextDecoder();
+ for(let i=0,k=0;i<raw.length;i+=65536){
+   const part=atob(decoder.decode(raw.subarray(i,i+65536)));
+   for(let j=0;j<part.length;j++)zipped[k++]=part.charCodeAt(j);
+ }
+ stage='распаковка';
  return new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
 }
 function mergeOwner(data,snapshot,isStatus){
@@ -23,9 +32,18 @@ async function openOwner(){
  if(window.top!==window.self)throw Error('device');
  const device=await monitorDevice();
  const get=window.fetch.bind(window);
- const res=await get('./owner-vk-'+device.id+'.dat',{cache:'no-store'});
- if(!res.ok)throw Error('pending');
- const snapshot=await decryptSnapshot(device.bytes,await res.arrayBuffer());
+ const file='owner-vk-'+device.id+'.dat';
+ let snapshot,missing=0;
+ for(const base of ['./','https://raw.githubusercontent.com/legion68910102-dotcom/deputy-monitor/main/']){
+   try{
+     stage='загрузка архива';
+     const res=await get(base+file,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
+     if(!res.ok){if(res.status===404)missing++;throw Error('HTTP '+res.status)}
+     snapshot=await decryptSnapshot(device.bytes,await res.arrayBuffer());
+     break;
+   }catch(e){if(base!=='./')throw missing===2?Error('pending'):e}
+ }
+ stage='открытие интерфейса';
  if(location.hash==='#review'){
    const roster=await (await get('./deputies.json')).json();
    const el=document.getElementById('info');
@@ -53,7 +71,7 @@ async function openOwner(){
    const response=await get(arg,opts);
    if(!response.ok||u.origin!==location.origin||!/^\/deputy-monitor\/(vk-posts|monitor-status)\.json$/.test(u.pathname))return response;
    const data=mergeOwner(await response.json(),snapshot,u.pathname.endsWith('monitor-status.json'));
-   return new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+   response.json=async()=>data;return response;
  };
  const remap=()=>{
    for(const a of document.querySelectorAll('a[href]')){
@@ -71,5 +89,5 @@ async function openOwner(){
 }
 if(typeof window!=='undefined')openOwner().catch(e=>{
  const el=document.getElementById('info');
- if(el)el.textContent=e.message==='device'?'Откройте страницу в том браузере, где подключали VK ID. Если ключа ещё нет, подключите устройство.':e.message==='pending'?'Для этого браузера ещё нет данных. Проверьте обновление секрета и завершение сбора в GitHub Actions.':'Не удалось открыть данные. Проверьте подключение и повторите загрузку.';
+ if(el)el.textContent=e.message==='device'?'Откройте страницу в том браузере, где подключали VK ID. Если ключа ещё нет, подключите устройство.':e.message==='pending'?'Для этого браузера ещё нет данных. Проверьте обновление секрета и завершение сбора в GitHub Actions.':'Не удалось открыть данные. Этап — '+stage+' ('+(/^HTTP \d+$/.test(e.message)?e.message:e.name)+'). Повторите загрузку. Не очищайте данные браузера.';
 });

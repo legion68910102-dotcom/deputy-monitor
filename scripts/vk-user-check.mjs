@@ -166,11 +166,14 @@ async function check(){
           const expected=aliases[h]||known.get(h)||items[0]?.owner_id;
           error=!items.length?'empty':(!Number.isSafeInteger(expected)||items.some(p=>p.owner_id!==expected))?'owner_mismatch':null;
           if(error==='owner_mismatch'&&!aliases[h]){
-            const uid=items[0]?.owner_id;
-            if(Number.isSafeInteger(uid)&&uid>0&&items.every(p=>p.owner_id===uid)&&await identity(d,uid,false)){
-              error=null;
-              console.log('STATUS',h,'confirmed_by_vk');
-            }
+            await pause(500);
+            const info=await post('https://api.vk.ru/method/users.get',{user_ids:h,v:'5.199',access_token:token});
+            const u=info.response?.[0],[last,first]=d.name.split(' ');
+            if(u&&!u.deactivated&&Number.isSafeInteger(u.id)&&clean(first)===clean(u.first_name)&&clean(last)===clean(u.last_name)){
+              items=items.filter(p=>p.owner_id===u.id);
+              if(items.length){error=null;console.log('STATUS',h,'confirmed_by_vk')}
+              else console.log('STATUS',h,'no_matching_posts');
+            }else console.log('STATUS',h,'identity_not_confirmed');
           }
           break;
         }

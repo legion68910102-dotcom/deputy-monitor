@@ -66,7 +66,18 @@ jobs:
         if: steps.session.outputs.name != ''
         env:
           VK_TOKEN: ${{ secrets.VK_TOKEN }}
-        run: node scripts/vk-user-check.mjs check
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          from collect_vk import api_wall_get
+          import os,time
+          for h in ('aabulatov','anisimova_svetlanaa','burovaen','a.a.boikov'):
+              try:
+                  r=api_wall_get(h,os.environ['VK_TOKEN'].strip())
+                  print('VERIFY public',h,r.get('error',{}).get('error_code'),len(r.get('response',{}).get('items',[])))
+              except Exception: print('VERIFY network')
+              time.sleep(.6)
+          PY
+          node scripts/vk-user-check.mjs check
       - name: Clear temporary access
         if: always()
         run: rm -f "$RUNNER_TEMP/vk-user-access"

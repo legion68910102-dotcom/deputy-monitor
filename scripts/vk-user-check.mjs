@@ -81,7 +81,7 @@ async function check() {
     } catch {
       result = 'Ответ не получен';
     }
-    console.log('VK probe #' + (report.length - 4) + ' ' + (result.startsWith('Получено') ? 'OK' : result));
+    console.log('VK probe #' + (report.length - 4) + ' ' + (result === 'Получено записей: 0' ? 'EMPTY' : result.startsWith('Получено') ? 'OK' : result));
     report.push('| ' + name + ' | ' + result + ' |');
     await pause(500);
   }

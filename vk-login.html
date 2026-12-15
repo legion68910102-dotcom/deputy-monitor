@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://id.vk.ru; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Подключение VK ID · Цифровой профиль депутата ЮАО</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#172841;font:17px/1.5 system-ui,sans-serif}
+main{width:min(92%,510px);margin:8vh auto;background:white;border:1px solid #dde5ef;border-radius:22px;padding:clamp(20px,5vw,36px)}
+header{font-weight:600;font-size:14px;color:#526682}
+h1{font-size:27px;line-height:1.2;margin:20px 0}
+button,a{display:block;text-align:center;padding:13px 10px;border-radius:12px;width:100%;margin:12px 0;font:inherit;font-weight:600}
+button{color:white;background:#0669d3;border:0;cursor:pointer}
+a{color:#14539c;background:#eef5ff;text-decoration:none}
+[hidden]{display:none}
+small{display:block;color:#54637b}
+code{overflow-wrap:anywhere}
+</style>
+<script defer src="./vk-login.js"></script>
+</head>
+<body>
+<main>
+<header>Цифровой профиль депутата ЮАО</header>
+<h1>Подключение VK ID</h1>
+<p id="status" role="status">Для владельца мониторинга. Войдите в свой аккаунт ВК, чтобы проверить стены, недоступные при обычном сборе.</p>
+<button id="login">Войти через VK ID</button>
+<section id="setup" hidden>
+<p>Скопируйте данные и сохраните их в GitHub как секрет Actions с именем <code>VK_USER_SESSION</code>. Если он уже существует, обновите его. Действующий <code>VK_TOKEN</code> оставьте как есть.</p>
+<button id="copy">Скопировать данные подключения</button>
+<small>В буфере обмена будет ключ доступа. Вставляйте его только в поле Secret на GitHub. После сохранения очистите буфер, скопировав обычный текст.</small>
+<a href="https://github.com/legion68910102-dotcom/deputy-monitor/settings/secrets/actions/new" target="_blank" rel="noopener noreferrer">Создать секрет в GitHub</a>
+<a href="https://github.com/legion68910102-dotcom/deputy-monitor/actions/workflows/vk-user-check.yml" target="_blank" rel="noopener noreferrer">Проверить подключение в Actions</a>
+</section>
+<a href="./">Вернуться к мониторингу</a>
+</main>
+</body>
+</html>

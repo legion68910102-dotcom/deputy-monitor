@@ -1,0 +1,70 @@
+name: VK ID — проверка доступности стен
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 8,20 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'vk-login.html'
+      - 'vk-login.js'
+      - 'scripts/vk-user-check.mjs'
+      - '.github/workflows/vk-user-check.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: vk-user-session
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate scripts
+        run: |
+          node --check vk-login.js
+          node --check scripts/vk-user-check.mjs
+      - name: Find the latest encrypted session
+        id: session
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VK_USER_SESSION: ${{ secrets.VK_USER_SESSION }}
+        run: |
+          if [ -z "$VK_USER_SESSION" ]; then
+            echo "Сначала войдите на странице vk-login.html и сохраните VK_USER_SESSION." >> "$GITHUB_STEP_SUMMARY"
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
+            exit 0
+          fi
+          node scripts/vk-user-check.mjs locate
+      - uses: actions/download-artifact@v4
+        if: steps.session.outputs.run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.session.outputs.run }}
+          name: ${{ steps.session.outputs.name }}
+          path: previous
+      - name: Refresh VK ID credentials
+        if: steps.session.outputs.name != ''
+        env:
+          VK_USER_SESSION: ${{ secrets.VK_USER_SESSION }}
+          PREVIOUS_RUN: ${{ steps.session.outputs.run }}
+        run: node scripts/vk-user-check.mjs renew
+      - uses: actions/upload-artifact@v4
+        if: steps.session.outputs.name != ''
+        with:
+          name: ${{ steps.session.outputs.name }}
+          path: session.bin
+          if-no-files-found: error
+          retention-days: 7
+      - name: Check walls with error 15 and the control profile
+        if: steps.session.outputs.name != ''
+        run: node scripts/vk-user-check.mjs check
+      - name: Clear temporary access
+        if: always()
+        run: rm -f "$RUNNER_TEMP/vk-user-access"

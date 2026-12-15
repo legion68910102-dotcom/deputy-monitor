@@ -13,6 +13,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Verify published encrypted archive
+        run: |
+          set -eu
+          for file in owner-vk-*.dat; do
+            for attempt in 1 2 3 4; do
+              if curl -fsSL --max-time 35 "https://legion68910102-dotcom.github.io/deputy-monitor/$file?v=$GITHUB_RUN_ID-$attempt" -o /tmp/published.dat && cmp -s "$file" /tmp/published.dat; then break; fi
+              sleep 10
+            done
+            cmp "$file" /tmp/published.dat
+            echo "STATUS Published archive identical"
+          done
       - run: |
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps webkit
@@ -32,11 +43,16 @@ jobs:
           await page.goto(root+'vk-login.html');
           await page.locator('#login').waitFor({state:'attached'});
           assert.equal(await page.locator('#login').isVisible(),false);
+          await page.goto(root+'owner.html');
+          await page.getByText('Код 01.',{exact:false}).waitFor();
           const key=await page.evaluate(async()=>Array.from((await monitorDevice(true)).bytes));
+          await page.route('**/owner-vk-*.dat*',r=>r.fulfill({status:404}));
+          await page.goto(root+'owner.html');
+          await page.getByText('Код 02.',{exact:false}).waitFor();
           const snapshot={generated_at:new Date().toISOString(),aliases:{},posts:[{profile:'repkinae',url:'https://vk.com/wall123_456',date:'2026-12-01',text:'TEST'}],profiles:{repkinae:{status:'success',checked_at:new Date().toISOString()}}};
           const {randomBytes}=await import('node:crypto');
           snapshot.fixture=randomBytes(6000000).toString('base64');
-          await page.route('**/owner-vk-*.dat',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
+          await page.route('**/owner-vk-*.dat*',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
           await page.goto(root+'owner.html',{waitUntil:'domcontentloaded'});
           try{
             await page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456')&&monitor?.profiles?.repkinae?.status==='success',null,{timeout:45000});

@@ -1,5 +1,5 @@
 'use strict';
-let stage='ключ браузера';
+let stage='ключ браузера', sourceError='';
 async function decryptSnapshot(bytes,data){
  stage='расшифровка';
  const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
@@ -37,11 +37,16 @@ async function openOwner(){
  for(const base of ['./','https://raw.githubusercontent.com/legion68910102-dotcom/deputy-monitor/main/']){
    try{
      stage='загрузка архива';
-     const res=await get(base+file,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
+     const res=await get(base+file+'?v='+Math.floor(Date.now()/300000),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
      if(!res.ok){if(res.status===404)missing++;throw Error('HTTP '+res.status)}
      snapshot=await decryptSnapshot(device.bytes,await res.arrayBuffer());
      break;
-   }catch(e){if(base!=='./')throw missing===2?Error('pending'):e}
+   }catch(e){
+     if(stage!=='загрузка архива')throw e;
+     const code=/^HTTP \d+$/.test(e.message)?e.message:e.name;
+     if(base==='./')sourceError=code;
+     else throw missing===2?Error('pending'):e;
+   }
  }
  stage='открытие интерфейса';
  if(location.hash==='#review'){
@@ -89,5 +94,5 @@ async function openOwner(){
 }
 if(typeof window!=='undefined')openOwner().catch(e=>{
  const el=document.getElementById('info');
- if(el)el.textContent=e.message==='device'?'Откройте страницу в том браузере, где подключали VK ID. Если ключа ещё нет, подключите устройство.':e.message==='pending'?'Для этого браузера ещё нет данных. Проверьте обновление секрета и завершение сбора в GitHub Actions.':'Не удалось открыть данные. Этап — '+stage+' ('+(/^HTTP \d+$/.test(e.message)?e.message:e.name)+'). Повторите загрузку. Не очищайте данные браузера.';
+ if(el)el.textContent=e.message==='device'?'Код 01. В этом браузере нет ключа просмотра. Сохранённые публикации остаются в архиве.':e.message==='pending'?'Код 02. По ключу этого браузера архив не найден на обоих серверах. Не очищайте данные браузера.':'Не удалось открыть данные. Этап — '+stage+' ('+(sourceError&&stage==='загрузка архива'?sourceError+' / ':'')+(/^HTTP \d+$/.test(e.message)?e.message:e.name)+'). Повторите загрузку. Не очищайте данные браузера.';
 });

@@ -149,7 +149,7 @@ async function check(){
   }
   const leads={...prev.leads};
   const verified={...prev.verified};
-  const refs={sitnikov_danilovskiy:['publicdanilovskiymo','upravadan'],korshunovane:['upravanz','nagatino_eto_mi'],sovchinnikova79:['publicorehovouznoe']};
+  const refs={sitnikov_danilovskiy:['publicdanilovskiymo','upravadan'],korshunovane:['upravanz','nagatino_eto_mi','gboy_school_463'],sovchinnikova79:['publicorehovouznoe']};
   const archive=JSON.parse(readFileSync('vk-posts.json')).posts.concat(prev.posts);
   for(const d of roster.filter(x=>refs[x.handle])){
     const h=d.handle;
@@ -159,6 +159,9 @@ async function check(){
     function scan(p,source){
       const t=clean(p.text||'');
       if(!t.includes(last.slice(0,-1)))return;
+      for(const m of t.matchAll(/vk\.(?:ru|com)\/(?:id|wall)(\d+)/g))ids.add(Number(m[1]));
+      if(p.signer_id>0)ids.add(p.signer_id);
+      for(const c of p.copy_history||[])if(c.owner_id>0)ids.add(c.owner_id);
       for(const m of t.matchAll(/\[id(\d+)\|([^\]]+)\]/g)){
         if(!m[2].includes(last.slice(0,-1)))continue;
         const id=Number(m[1]);ids.add(id);
@@ -172,18 +175,24 @@ async function check(){
     for(const p of archive)scan(p,roster.some(r=>r.handle===p.profile&&r.district===d.district)?p.profile:null);
     try{
       for(const domain of refs[h]){
-        for(let i=0;i<6;i++){
+        for(let i=0;i<(retry?12:3);i++){
           await pause(500);
           const r=await post('https://api.vk.ru/method/wall.get',{domain,offset:i*100,count:100,v:'5.199',access_token:token});
           if(!r.response?.items){console.log('SOURCE',domain,Number(r.error?.error_code));break}
-          for(const p of r.response.items)scan(p,domain);
+          for(const p of r.response.items){
+            scan(p,domain);
+            for(const c of p.copy_history||[])scan(c,domain);
+            if(p.signer_id>0)ids.add(p.signer_id);
+            for(const c of p.copy_history||[])if(c.owner_id>0)ids.add(c.owner_id);
+          }
           if(r.response.items.length<100)break;
         }
       }
       if(ids.size){
         await pause(500);
         const r=await post('https://api.vk.ru/method/users.get',{user_ids:[...ids].slice(0,200).join(','),fields:'bdate',v:'5.199',access_token:token});
-        const found=(r.response||[]).filter(u=>!u.deactivated&&clean(u.first_name)===first&&clean(u.last_name)===last);
+        for(const u of r.response||[])if(!u.deactivated&&clean(u.last_name)===last)console.log('MATCH',h,'surname',clean(u.first_name)===first, String(u.bdate||'').split('.').map(Number).reverse().join('-')===d.birth_date.split('-').map(Number).join('-'));
+        const found=(r.response||[]).filter(u=>!u.deactivated&&(clean(u.first_name)===first||(first==='наталья'&&['наташа','наталия'].includes(clean(u.first_name)))||(first==='иван'&&clean(u.first_name)==='ваня'))&&clean(u.last_name)===last);
         leads[h]=found.map(u=>u.id);
         for(const u of found){
           const [dd,mm,yy]=String(u.bdate||'').split('.').map(Number);

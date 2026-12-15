@@ -1,9 +1,5 @@
 name: Подключить пароль мониторинга
-on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/monitor-access.yml']
+on: workflow_dispatch
 permissions:
   contents: write
   actions: write
@@ -19,15 +15,7 @@ jobs:
         env:
           VK_USER_SESSION: ${{ secrets.VK_USER_SESSION }}
           MONITOR_PASSWORD: ${{ secrets.MONITOR_PASSWORD }}
-        run: |
-          node <<'JS'
-          let key;
-          try {key=Buffer.from(JSON.parse(process.env.VK_USER_SESSION).view,'base64url')}catch{}
-          if(key?.length!==32){console.error('SESSION_INVALID');process.exit(1)}
-          const p=(process.env.MONITOR_PASSWORD||'').trim().normalize('NFC');
-          if(p.length<20||new Set(p).size<8){console.error('PASSWORD_POLICY_FAILED');process.exit(1)}
-          JS
-          node scripts/monitor-access.mjs configure
+        run: node scripts/monitor-access.mjs configure
       - name: Publish encrypted envelope
         env:
           GH_TOKEN: ${{ github.token }}

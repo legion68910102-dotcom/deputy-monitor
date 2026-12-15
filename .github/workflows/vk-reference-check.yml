@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   mobile:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,8 @@ jobs:
           done
       - run: |
           npm install --no-save --no-package-lock playwright
+          sudo mkdir -p /tmp/unused-sources
+          sudo find /etc/apt/sources.list.d -type f -exec grep -ql packages.microsoft.com {} \; -exec mv {} /tmp/unused-sources/ \;
           npx playwright install --with-deps webkit
       - run: |
           mkdir -p /tmp/mobile
@@ -37,7 +39,7 @@ jobs:
           import {encodeArchive} from './scripts/vk-user-check.mjs';
           import assert from 'node:assert/strict';
           const browser=await webkit.launch();
-          const page=await browser.newPage({...devices['iPhone 13']});
+          let page=await browser.newPage({...devices['iPhone 13']});
           const root='http://127.0.0.1:8765/deputy-monitor/';
           page.on('pageerror',err=>console.log('STATUS',err.message.slice(0,100)));
           await page.goto(root+'vk-login.html');
@@ -57,6 +59,9 @@ jobs:
           try{
             const ready=()=>page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456'),null,{timeout:45000});
             await ready();
+            await page.close();
+            page=await browser.newPage();
+            await page.route('**/owner-vk-*.dat*',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
             const {wrap}=await import('./scripts/monitor-access.mjs');
             const pass=randomBytes(24).toString('hex');
             const envelope=wrap(Buffer.from(key),pass);

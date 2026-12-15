@@ -155,13 +155,14 @@ async function check(){
     const h=d.handle;
     if(verified[h]){aliases[h]=verified[h];continue}
     const [last,first]=d.name.split(' ').map(clean);
-    if(h==='korshunovane'){
+    if(h==='korshunovane'||h==='sitnikov_danilovskiy'){
+      const address=h==='korshunovane'?'nekorshunova':'sitnikov_ivan1';
       await pause(500);
-      const r=await post('https://api.vk.ru/method/users.get',{user_ids:'nekorshunova',fields:'screen_name,bdate',v:'5.199',access_token:token});
+      const r=await post('https://api.vk.ru/method/users.get',{user_ids:address,fields:'screen_name,bdate',v:'5.199',access_token:token});
       const u=r.response?.[0];
       const [dd,mm,yy]=String(u?.bdate||'').split('.').map(Number);
       const [y,m,b]=d.birth_date.split('-').map(Number);
-      const match=u&&!u.deactivated&&Number.isSafeInteger(u.id)&&u.id>0&&clean(u.screen_name)==='nekorshunova'&&clean(u.last_name)===last&&[first,'наталия','наташа'].includes(clean(u.first_name))&&(!dd||(dd===b&&mm===m&&(!yy||yy===y)));
+      const match=u&&!u.deactivated&&Number.isSafeInteger(u.id)&&u.id>0&&clean(u.screen_name)===address&&clean(u.last_name)===last&&(first==='иван'?[first,'ваня']:[first,'наталия','наташа']).includes(clean(u.first_name))&&(!dd||(dd===b&&mm===m&&(!yy||yy===y)));
       console.log('MATCH',h,match?'verified_link':u?'check_identity':'not_resolved');
       if(match){verified[h]=aliases[h]=u.id;delete leads[h];continue}
     }
@@ -258,6 +259,7 @@ async function check(){
     if(fatal||failures>=5)break;
   }
   const fresh=normalize(batch);
+  console.log('STATUS sitnikov eligible',fresh.filter(p=>p.profile==='sitnikov_danilovskiy').length);
   console.log('STATUS korshunovane eligible',fresh.filter(p=>p.profile==='korshunovane').length);
   const index=new Map(prev.posts.map(p=>[p.profile+'|'+p.url,p]));
   for(const p of fresh){

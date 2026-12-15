@@ -38,7 +38,7 @@ jobs:
           await page.goto(root+'owner.html',{waitUntil:'domcontentloaded'});
           try{
             await page.waitForFunction(()=>typeof apiRows!=='undefined'&&apiRows.some(p=>p.url==='https://vk.com/wall123_456')&&monitor?.profiles?.repkinae?.status==='success',null,{timeout:45000});
-            assert.equal(await page.title(), 'Цифровой профиль депутата — ЮАО · аналитика');
+            await page.waitForFunction(()=>document.title==='Цифровой профиль депутата — ЮАО · аналитика');
             console.log('STATUS Mobile overlay OK');
           }finally{console.log('STATUS',await page.title(),(await page.locator('body').innerText()).slice(0,120));await browser.close()}
           JS

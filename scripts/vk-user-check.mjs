@@ -135,11 +135,27 @@ async function check(){
     if(id&&!known.has(p.profile))known.set(p.profile,id);
   }
   const now=new Date().toISOString();
-  const profiles={},batch={};
+  const retry=process.env.GITHUB_EVENT_NAME==='push'&&Date.now()-Date.parse(prev.generated_at)<3600000&&roster.every(d=>prev.profiles[d.handle]);
+  const profiles=retry?{...prev.profiles}:{},batch={};
+  const clean=x=>String(x).toLowerCase().replaceAll('ё','е');
+  async function identity(d,id,lead){
+    await pause(500);
+    const r=await post('https://api.vk.ru/method/users.get',{user_ids:lead?id:d.handle,fields:'screen_name,bdate',v:'5.199',access_token:token});
+    const u=r.response?.[0], [last,first]=d.name.split(' ');
+    if(!u||u.deactivated||id!==u.id||clean(first)!==clean(u.first_name)||clean(last)!==clean(u.last_name))return false;
+    if(!lead)return true;
+    const [day,month,year]=String(u.bdate||'').split('.').map(Number);
+    return !!year&&d.birth_date===[year,String(month).padStart(2,'0'),String(day).padStart(2,'0')].join('-');
+  }
+  for(const d of roster){
+    const hits=prev.leads?.[d.handle]||[];
+    if(hits.length===1&&Number.isSafeInteger(hits[0])&&await identity(d,hits[0],true))aliases[d.handle]=hits[0];
+  }
   if(roster.length!==new Set(roster.map(d=>d.handle)).size||roster.length<1)throw Error('Invalid roster');
   let fatal=false,failures=0;
   for(const d of roster.sort((a,b)=>Number(status[a.handle]?.status==='success')-Number(status[b.handle]?.status==='success'))){
     const h=d.handle;
+    if(retry&&profiles[h]?.status==='success')continue;
     let items=[],error='network';
     for(let i=0;i<2;i++){
       await pause(i?2000:480);
@@ -149,6 +165,13 @@ async function check(){
           items=r.response.items;
           const expected=aliases[h]||known.get(h)||items[0]?.owner_id;
           error=!items.length?'empty':(!Number.isSafeInteger(expected)||items.some(p=>p.owner_id!==expected))?'owner_mismatch':null;
+          if(error==='owner_mismatch'&&!aliases[h]){
+            const uid=items[0]?.owner_id;
+            if(Number.isSafeInteger(uid)&&uid>0&&items.every(p=>p.owner_id===uid)&&await identity(d,uid,false)){
+              error=null;
+              console.log('STATUS',h,'confirmed_by_vk');
+            }
+          }
           break;
         }
         const code=Number(r.error?.error_code);
@@ -175,8 +198,8 @@ async function check(){
   const count=Object.keys(profiles).length;
   console.log('COVERAGE',count,ok,roster.length);
   if(!ok||fatal||count!==roster.length)throw Error('Incomplete collection');
-  const leads=await districtLeads(roster,profiles,batch,token);
-  const snapshot={generated_at:now,profiles,posts:[...index.values()],aliases,leads};
+  const leads=retry?prev.leads:await districtLeads(roster,profiles,batch,token);
+  const snapshot={generated_at:retry?prev.generated_at:now,profiles,posts:[...index.values()],aliases,leads};
   const bytes=encodeArchive(key,snapshot);
   if(decodeArchive(key,bytes).posts.length!==index.size)throw Error('Archive check failed');
   writeFileSync(out,bytes);

@@ -155,6 +155,17 @@ async function check(){
     const h=d.handle;
     if(verified[h]){aliases[h]=verified[h];continue}
     const [last,first]=d.name.split(' ').map(clean);
+    if(h==='korshunovane'){
+      await pause(500);
+      const r=await post('https://api.vk.ru/method/users.get',{user_ids:'nekorshunova',fields:'screen_name,bdate',v:'5.199',access_token:token});
+      const u=r.response?.[0];
+      const [dd,mm,yy]=String(u?.bdate||'').split('.').map(Number);
+      const [y,m,b]=d.birth_date.split('-').map(Number);
+      const match=u&&!u.deactivated&&Number.isSafeInteger(u.id)&&u.id>0&&clean(u.screen_name)==='nekorshunova'&&clean(u.last_name)===last&&[first,'наталия','наташа'].includes(clean(u.first_name))&&(!dd||(dd===b&&mm===m&&(!yy||yy===y)));
+      console.log('MATCH',h,match?'verified_link':u?'check_identity':'not_resolved');
+      if(match){verified[h]=aliases[h]=u.id;delete leads[h];continue}
+    }
+    if(retry&&h==='sitnikov_danilovskiy')continue;
     const ids=new Set(leads[h]||[]),evidence=new Map();
     function scan(p,source){
       const t=clean(p.text||'');
@@ -247,6 +258,7 @@ async function check(){
     if(fatal||failures>=5)break;
   }
   const fresh=normalize(batch);
+  console.log('STATUS korshunovane eligible',fresh.filter(p=>p.profile==='korshunovane').length);
   const index=new Map(prev.posts.map(p=>[p.profile+'|'+p.url,p]));
   for(const p of fresh){
     const id=p.profile+'|'+p.url;

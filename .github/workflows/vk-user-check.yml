@@ -64,6 +64,8 @@ jobs:
           retention-days: 7
       - name: Check walls with error 15 and the control profile
         if: steps.session.outputs.name != ''
+        env:
+          VK_TOKEN: ${{ secrets.VK_TOKEN }}
         run: node scripts/vk-user-check.mjs check
       - name: Clear temporary access
         if: always()

@@ -135,7 +135,7 @@ async function check(){
     if(id&&!known.has(p.profile))known.set(p.profile,id);
   }
   const now=new Date().toISOString();
-  const retry=process.env.GITHUB_EVENT_NAME==='push'&&Date.now()-Date.parse(prev.generated_at)<3600000&&roster.every(d=>prev.profiles[d.handle]);
+  const retry=process.env.GITHUB_EVENT_NAME==='push'&&Date.now()-Date.parse(prev.generated_at)<21600000&&roster.every(d=>prev.profiles[d.handle]);
   const profiles=retry?{...prev.profiles}:{},batch={};
   const clean=x=>String(x).toLowerCase().replaceAll('ё','е');
   async function identity(d,id,lead){
@@ -147,8 +147,56 @@ async function check(){
     const [day,month,year]=String(u.bdate||'').split('.').map(Number);
     return !!year&&d.birth_date===[year,String(month).padStart(2,'0'),String(day).padStart(2,'0')].join('-');
   }
-  for(const d of roster){
-    const hits=prev.leads?.[d.handle]||[];
+  const leads={...prev.leads};
+  const verified={...prev.verified};
+  const refs={sitnikov_danilovskiy:['publicdanilovskiymo','upravadan'],korshunovane:['upravanz','nagatino_eto_mi'],sovchinnikova79:['publicorehovouznoe']};
+  const archive=JSON.parse(readFileSync('vk-posts.json')).posts.concat(prev.posts);
+  for(const d of roster.filter(x=>refs[x.handle])){
+    const h=d.handle;
+    if(verified[h]){aliases[h]=verified[h];continue}
+    const [last,first]=d.name.split(' ').map(clean);
+    const ids=new Set(leads[h]||[]),evidence=new Map();
+    function scan(p,source){
+      const t=clean(p.text||'');
+      if(!t.includes(last.slice(0,-1)))return;
+      for(const m of t.matchAll(/\[id(\d+)\|([^\]]+)\]/g)){
+        if(!m[2].includes(last.slice(0,-1)))continue;
+        const id=Number(m[1]);ids.add(id);
+        if(/депутат/.test(t)&&source){
+          if(!evidence.has(id))evidence.set(id,new Set());
+          evidence.get(id).add(source);
+        }
+      }
+      if(p.repost_source_url?.match(/wall(\d+)_/))ids.add(Number(p.repost_source_url.match(/wall(\d+)_/)[1]));
+    }
+    for(const p of archive)scan(p,roster.some(r=>r.handle===p.profile&&r.district===d.district)?p.profile:null);
+    try{
+      for(const domain of refs[h]){
+        for(let i=0;i<6;i++){
+          await pause(500);
+          const r=await post('https://api.vk.ru/method/wall.get',{domain,offset:i*100,count:100,v:'5.199',access_token:token});
+          if(!r.response?.items){console.log('SOURCE',domain,Number(r.error?.error_code));break}
+          for(const p of r.response.items)scan(p,domain);
+          if(r.response.items.length<100)break;
+        }
+      }
+      if(ids.size){
+        await pause(500);
+        const r=await post('https://api.vk.ru/method/users.get',{user_ids:[...ids].slice(0,200).join(','),fields:'bdate',v:'5.199',access_token:token});
+        const found=(r.response||[]).filter(u=>!u.deactivated&&clean(u.first_name)===first&&clean(u.last_name)===last);
+        leads[h]=found.map(u=>u.id);
+        for(const u of found){
+          const [dd,mm,yy]=String(u.bdate||'').split('.').map(Number);
+          const [y,m,b]=d.birth_date.split('-').map(Number);
+          const match=dd===b&&mm===m&&(!yy||yy===y);
+          const sources=evidence.get(u.id)?.size||0;
+          console.log('MATCH',h,match?'date_match':dd?'conflict':'unknown',sources);
+          if(found.length===1&&match&&(yy===y||sources>=1))verified[h]=aliases[h]=u.id;
+        }
+      }
+      console.log('LEADS',h,ids.size,leads[h]?.length||0);
+    }catch{console.log('STATUS',h,'lookup_incomplete')}
+    const hits=leads[h]||[];
     if(hits.length===1&&Number.isSafeInteger(hits[0])&&await identity(d,hits[0],true))aliases[d.handle]=hits[0];
   }
   if(roster.length!==new Set(roster.map(d=>d.handle)).size||roster.length<1)throw Error('Invalid roster');
@@ -201,8 +249,8 @@ async function check(){
   const count=Object.keys(profiles).length;
   console.log('COVERAGE',count,ok,roster.length);
   if(!ok||fatal||count!==roster.length)throw Error('Incomplete collection');
-  const leads=retry?prev.leads:await districtLeads(roster,profiles,batch,token);
-  const snapshot={generated_at:retry?prev.generated_at:now,profiles,posts:[...index.values()],aliases,leads};
+  if(!retry)Object.assign(leads,await districtLeads(roster,profiles,batch,token));
+  const snapshot={verified,generated_at:retry?prev.generated_at:now,profiles,posts:[...index.values()],aliases,leads};
   const bytes=encodeArchive(key,snapshot);
   if(decodeArchive(key,bytes).posts.length!==index.size)throw Error('Archive check failed');
   writeFileSync(out,bytes);

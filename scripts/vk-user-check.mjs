@@ -46,14 +46,14 @@ export async function renew(device, refresh) {
 async function locate(key) {
   const id = createHash('sha256').update(key).digest('hex').slice(0, 32);
   const name = 'vk-session-' + id;
-  const response = await fetch('https://api.github.com/repos/' + repo + '/actions/artifacts?name=' + name, {
+  const response = await fetch('https://api.github.com/repos/' + repo + '/actions/artifacts?per_page=100&name=' + name, {
     headers: {Authorization: 'Bearer ' + process.env.GH_TOKEN},
     redirect: 'error', signal: AbortSignal.timeout(20000)
   });
   if (!response.ok) throw new Error('Artifact lookup failed');
   const {artifacts} = await response.json();
   const latest = artifacts.filter(a => a.name === name && !a.expired &&
-    a.workflow_run?.head_branch === 'main').sort((a, b) => b.id - a.id)[0];
+    a.workflow_run?.head_branch === 'main').sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || b.workflow_run.id - a.workflow_run.id)[0];
   appendFileSync(process.env.GITHUB_OUTPUT, 'name=' + name + '\nrun=' + (latest?.workflow_run.id ?? '') + '\n');
 }
 

@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - run: |
           npm install --no-save --no-package-lock playwright
-          npx playwright install webkit
+          npx playwright install --with-deps webkit
       - run: |
           mkdir -p /tmp/mobile
           ln -s "$PWD" /tmp/mobile/deputy-monitor

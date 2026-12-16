@@ -101,6 +101,7 @@ async function openOwner(portable){
  };
  document.write(html);
  document.close();
+ import("./invites.js?v=1").then(m=>m.addInvites(device.bytes,()=>snapshot));
  remap();
  let scheduled=false;
  new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;remap()})}}).observe(document.documentElement,{childList:true,subtree:true});

@@ -2,7 +2,7 @@ name: Mobile owner view test
 on:
   workflow_dispatch:
   push:
-    paths: ['owner.js','owner.html','vk-device.js','.github/workflows/vk-reference-check.yml']
+    paths: ['guest.js','guest.html','invites.js','owner.js','owner.html','vk-device.js','.github/workflows/vk-reference-check.yml']
 permissions:
   contents: read
 jobs:
@@ -90,6 +90,50 @@ jobs:
             await page.locator('.pill[data-health="warning"]').waitFor();
             assert.ok((await page.locator('.hero .pill').innerText()).includes('1 из 2'));
             assert.equal(downloads,2);
+            let passRow=null,bound=null,revoked=false,duration=86400000;
+            const mock=async route=>{
+              const d=route.request().postDataJSON();
+              let status=200,json={ok:true};
+              if(d.action==='issue')passRow=d;
+              if(d.action==='list')json=passRow&&!revoked?[{id:passRow.id,issued:new Date().toISOString()}]:[];
+              if(d.action==='revoke')revoked=true;
+              if(d.action==='open'){
+                if(d.id!==passRow.id||revoked||bound&&bound!==d.device)status=403;
+                else{bound=d.device;const now=Date.now();json={stamp:new Date(now),until:new Date(now+duration),payload:passRow.payload}}
+              }
+              await route.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*'}})
+            };
+            const url='https://uao-guest-24.floot.app/_api/pass';
+            await page.route(url,mock);
+            await page.locator('#dmShare').click();
+            await page.locator('[data-new]').click();
+            await page.locator('#dmPass input').waitFor();
+            const link=await page.locator('#dmPass input').inputValue();
+            assert.ok(link.startsWith(root+'guest.html#'));
+            const visit=async()=>{
+              const guest=await browser.newPage();
+              await guest.route(url,mock);
+              await guest.goto(link);
+              await guest.locator('#activate').click();
+              return guest;
+            };
+            const first=await visit();
+            await first.frameLocator('iframe').locator('.hero').waitFor();
+            assert.equal(await first.frameLocator('iframe').locator('#dmShare').count(),0);
+            const second=await visit();
+            await second.getByText(/Приглашение истекло/).waitFor();
+            await second.close();
+            duration=1500;
+            await first.reload();
+            await first.locator('#activate').click();
+            await first.locator('#app').waitFor();
+            await first.getByText(/24 часа истекли/).waitFor();
+            await first.close();
+            await page.locator('[data-list] button').click();
+            await page.getByText('Доступ отозван.').waitFor();
+            assert.ok(revoked);
+            await page.locator('[data-close]').click();
+            console.log('STATUS Guest expiry and device test OK');
             await page.getByText('Выйти',{exact:true}).first().click();
             await page.locator('input[name=pass]').waitFor();
             console.log('STATUS Mobile overlay OK');

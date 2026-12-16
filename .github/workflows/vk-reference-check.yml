@@ -105,6 +105,9 @@ jobs:
             };
             const url='https://uao-guest-24.floot.app/_api/pass';
             await page.route(url,mock);
+            delete snapshot.profiles.extra;
+            for(let i=1;i<158;i++)snapshot.profiles['fixture'+i]={status:'success',checked_at:snapshot.generated_at,posts_count:4};
+            await page.evaluate(()=>refreshMonitor({manual:true}));
             await page.locator('#dmShare').click();
             await page.locator('[data-new]').click();
             await page.locator('#dmPass input').waitFor();
@@ -120,6 +123,16 @@ jobs:
             const first=await visit();
             await first.frameLocator('iframe').locator('.hero').waitFor();
             assert.equal(await first.frameLocator('iframe').locator('#dmShare').count(),0);
+            const ui=first.frameLocator('iframe');
+            await ui.locator('.hero .pill[data-health="ok"]').waitFor({timeout:60000});
+            assert.match(await ui.locator('.hero .pill').textContent(),/158 из 158/);
+            assert.equal(await ui.locator('#api-count').textContent(),'158');
+            assert.match(await ui.locator('#vk-sync-details').textContent(),/158 из 158/);
+            const view=first.frames().find(f=>f.parentFrame());
+            await view.evaluate(()=>refreshMonitor({manual:true}));
+            assert.equal(await ui.locator('#api-count').textContent(),'158');
+            assert.equal(await view.evaluate(()=>monitor.profiles.fixture157.posts_count),4);
+            console.log('STATUS Guest snapshot 158/158 on initial load and refresh');
             const second=await visit();
             await second.getByText(/Приглашение истекло/).waitFor();
             await second.close();

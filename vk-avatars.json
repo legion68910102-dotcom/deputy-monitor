@@ -1,797 +1,955 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T08:12:17.282077+00:00",
+  "generated_at": "2026-12-17T08:11:21.944739+00:00",
   "roster_size": 158,
   "profiles": {
     "ilyasov_kn": {
       "status": "success",
       "photo": "https://sun1-84.userapi.com/s/v1/ig2/g5pTcP9YJGEqXzrTqMWqFjkIX58AqRfDjKJ1ll2lPhKoN43dD5wXA6jskq1lBVG9NfnA6CgLWadHxLR1A4Y738no.jpg?quality=95&crop=199,0,1024,1024&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&ava=1&cs=200x200",
-      "source": "https://vk.com/ilyasov_kn"
+      "source": "https://vk.com/ilyasov_kn",
+      "error": "ValueError"
     },
     "molchanovpavel": {
       "status": "success",
       "photo": "https://sun1-25.userapi.com/s/v1/ig2/A06hzO-UwCDr32ShK4u-v_q-Jqe1M76pwh_1X86pTO3-bri-CA0znfdWopQtuHiXuaKGgECJlYraqlfj2tahisOA.jpg?quality=95&crop=36,36,593,593&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540&ava=1&cs=200x200",
-      "source": "https://vk.com/molchanovpavel"
+      "source": "https://vk.com/molchanovpavel",
+      "error": "ValueError"
     },
     "elenanersesova": {
       "status": "success",
       "photo": "https://sun1-23.userapi.com/s/v1/ig2/pXDbFSVnGZjKSv7nxW0Pj7-Ye-9WEWCOTYO5MlQoYVxaFQBNLBxPApOoE2CHYc26ytahpr4rwiJeAv1JTTn_qHZL.jpg?quality=95&crop=146,417,323,323&as=32x32,48x48,72x72,108x108,160x160,240x240&ava=1&cs=200x200",
-      "source": "https://vk.com/elenanersesova"
+      "source": "https://vk.com/elenanersesova",
+      "error": "ValueError"
     },
     "ptitsynakk": {
       "status": "success",
       "photo": "https://sun9-62.userapi.com/s/v1/ig2/zAqG8wAhe_g3O4-jU7N-Ynsff_LIA6XzkfSy2J9gWGvOmmJ__hgdkJDOG1YIIu9mRMFR-g4aWhoaxq1vOHXF4jld.jpg?quality=95&crop=932,672,764,764&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&ava=1&cs=200x200",
-      "source": "https://vk.com/ptitsynakk"
+      "source": "https://vk.com/ptitsynakk",
+      "error": "ValueError"
     },
     "nata_sycheva": {
       "status": "success",
       "photo": "https://sun1-22.userapi.com/s/v1/ig2/4k08M4L9kBCYh-5pJnCerahahPk5S2J30nGUxoX9PqIn5sK7ddpVev1zwIld5f1LEsmv4gwDQBujtiaNo56mxAWH.jpg?quality=95&crop=0,0,1271,1271&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080&ava=1&cs=200x200",
-      "source": "https://vk.com/nata_sycheva"
+      "source": "https://vk.com/nata_sycheva",
+      "error": "ValueError"
     },
     "aleinikovayv": {
       "status": "success",
       "photo": "https://sun1-85.userapi.com/s/v1/ig2/VIZuY7-IkZImdeiFs_VeLOqy9mcA8WKO4W0KUwLYI8yv6L4-UDJNcWcyv82au6s0Km1vtnrI3OOnJ3vv5dO_T9ef.jpg?quality=95&crop=101,0,1222,1222&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080&ava=1&cs=200x200",
-      "source": "https://vk.com/aleinikovayv"
+      "source": "https://vk.com/aleinikovayv",
+      "error": "ValueError"
     },
     "antonovalp1": {
       "status": "success",
       "photo": "https://sun1-57.userapi.com/s/v1/ig2/SNvYUnsYiywlXQeHcHZqpdHDf22PXhm94TYDGMoaYMJWkMcZWaT2yvt8_WBTDpy-qlRnKIPaYDtfrhvl3AWK_8ZZ.jpg?quality=95&crop=384,439,1122,1122&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080&ava=1&cs=200x200",
-      "source": "https://vk.com/antonovalp1"
+      "source": "https://vk.com/antonovalp1",
+      "error": "ValueError"
     },
     "golubevaev947": {
       "status": "success",
       "photo": "https://sun1-84.userapi.com/s/v1/ig2/kk3v92vXU17ejalQmU8n9L-B5kkj-VaykoVYL4hj4qdZCecf_g-J4okusiagZjD05HPJKRhJ_y4oVPUby1OHT0jY.jpg?quality=95&crop=0,0,1224,1224&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080&ava=1&cs=200x200",
-      "source": "https://vk.com/golubevaev947"
+      "source": "https://vk.com/golubevaev947",
+      "error": "ValueError"
     },
     "kutaysovanv": {
       "status": "success",
       "photo": "https://sun1-27.userapi.com/s/v1/ig2/Pvt1oLBM3MTkZesxFdTHXfZxeVerOOGUCPmQQz03dj2DJVYllFAxSI10NHVd8P84Df4Zq9u1rbVjtt-Ril28FQQD.jpg?quality=95&crop=21,268,635,635&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540&ava=1&cs=200x200",
-      "source": "https://vk.com/kutaysovanv"
+      "source": "https://vk.com/kutaysovanv",
+      "error": "ValueError"
     },
     "rytovsergey": {
       "status": "success",
       "photo": "https://sun1-25.userapi.com/s/v1/ig2/HNjd5RH9R01eZ-Q-SLhTCV0kJv0FbMxjAswyeHgecJXkm00k4nGCm-gYn5ngWoWmI3r7ln87M7M7n-nJkhMPbF2f.jpg?quality=95&crop=227,0,1200,1200&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080&ava=1&cs=200x200",
-      "source": "https://vk.com/rytovsergey"
+      "source": "https://vk.com/rytovsergey",
+      "error": "ValueError"
     },
     "a.a.boikov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/a.a.boikov"
+      "source": "https://vk.com/a.a.boikov",
+      "error": "ValueError"
     },
     "e.aleksander88": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/e.aleksander88"
+      "source": "https://vk.com/e.aleksander88",
+      "error": "ValueError"
     },
     "iskonarev": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/iskonarev"
+      "source": "https://vk.com/iskonarev",
+      "error": "ValueError"
     },
     "elenasergeevnalelikiva": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/elenasergeevnalelikiva"
+      "source": "https://vk.com/elenasergeevnalelikiva",
+      "error": "ValueError"
     },
     "irina_terekhova1969": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/irina_terekhova1969"
+      "source": "https://vk.com/irina_terekhova1969",
+      "error": "ValueError"
     },
     "yaroslavburykh": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/yaroslavburykh"
+      "source": "https://vk.com/yaroslavburykh",
+      "error": "ValueError"
     },
     "smallraisin": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/smallraisin"
+      "source": "https://vk.com/smallraisin",
+      "error": "ValueError"
     },
     "tatyanajabina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/tatyanajabina"
+      "source": "https://vk.com/tatyanajabina",
+      "error": "ValueError"
     },
     "juliamartanova": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/juliamartanova"
+      "source": "https://vk.com/juliamartanova",
+      "error": "ValueError"
     },
     "orehov_aleksandr": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/orehov_aleksandr"
+      "source": "https://vk.com/orehov_aleksandr",
+      "error": "ValueError"
     },
     "olga_belousova1998": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/olga_belousova1998"
+      "source": "https://vk.com/olga_belousova1998",
+      "error": "ValueError"
     },
     "gontsova71": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/gontsova71"
+      "source": "https://vk.com/gontsova71",
+      "error": "ValueError"
     },
     "e.korostilenko": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/e.korostilenko"
+      "source": "https://vk.com/e.korostilenko",
+      "error": "ValueError"
     },
     "ykolova_elena_vasilevna": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/ykolova_elena_vasilevna"
+      "source": "https://vk.com/ykolova_elena_vasilevna",
+      "error": "ValueError"
     },
     "chinilina975": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/chinilina975"
+      "source": "https://vk.com/chinilina975",
+      "error": "ValueError"
     },
     "vlasenkoau": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/vlasenkoau"
+      "source": "https://vk.com/vlasenkoau",
+      "error": "ValueError"
     },
     "dmitry_volkov77": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/dmitry_volkov77"
+      "source": "https://vk.com/dmitry_volkov77",
+      "error": "ValueError"
     },
     "annavolskaya": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/annavolskaya"
+      "source": "https://vk.com/annavolskaya",
+      "error": "ValueError"
     },
     "seregin1963": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/seregin1963"
+      "source": "https://vk.com/seregin1963",
+      "error": "ValueError"
     },
     "dmitry_ark": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/dmitry_ark"
+      "source": "https://vk.com/dmitry_ark",
+      "error": "ValueError"
     },
     "kiryanova_ln": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/kiryanova_ln"
+      "source": "https://vk.com/kiryanova_ln",
+      "error": "ValueError"
     },
     "levshtanov86": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/levshtanov86"
+      "source": "https://vk.com/levshtanov86",
+      "error": "ValueError"
     },
     "ifadeeva2022": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/ifadeeva2022"
+      "source": "https://vk.com/ifadeeva2022",
+      "error": "ValueError"
     },
     "ivanov_oi10": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/ivanov_oi10"
+      "source": "https://vk.com/ivanov_oi10",
+      "error": "ValueError"
     },
     "olga_podolskay": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/olga_podolskay"
+      "source": "https://vk.com/olga_podolskay",
+      "error": "ValueError"
     },
     "sagalovskaya": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/sagalovskaya"
+      "source": "https://vk.com/sagalovskaya",
+      "error": "ValueError"
     },
     "sitnikov_danilovskiy": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/sitnikov_danilovskiy"
+      "source": "https://vk.com/sitnikov_danilovskiy",
+      "error": "ValueError"
     },
     "vgsultanov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/vgsultanov"
+      "source": "https://vk.com/vgsultanov",
+      "error": "ValueError"
     },
     "natalia.abbasova": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/natalia.abbasova"
+      "source": "https://vk.com/natalia.abbasova",
+      "error": "ValueError"
     },
     "grigorievalv": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/grigorievalv"
+      "source": "https://vk.com/grigorievalv",
+      "error": "ValueError"
     },
     "trodionova2022": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/trodionova2022"
+      "source": "https://vk.com/trodionova2022",
+      "error": "ValueError"
     },
     "graskinss": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/graskinss"
+      "source": "https://vk.com/graskinss",
+      "error": "ValueError"
     },
     "galinazaykovskaya": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/galinazaykovskaya"
+      "source": "https://vk.com/galinazaykovskaya",
+      "error": "ValueError"
     },
     "pkobtsev": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/pkobtsev"
+      "source": "https://vk.com/pkobtsev",
+      "error": "ValueError"
     },
     "ln_skorlupkina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/ln_skorlupkina"
+      "source": "https://vk.com/ln_skorlupkina",
+      "error": "ValueError"
     },
     "elena_fursova1": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/elena_fursova1"
+      "source": "https://vk.com/elena_fursova1",
+      "error": "ValueError"
     },
     "tkabanova2022": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/tkabanova2022"
+      "source": "https://vk.com/tkabanova2022",
+      "error": "ValueError"
     },
     "svetlanakostyushina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/svetlanakostyushina"
+      "source": "https://vk.com/svetlanakostyushina",
+      "error": "ValueError"
     },
     "rezkovvlad": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/rezkovvlad"
+      "source": "https://vk.com/rezkovvlad",
+      "error": "ValueError"
     },
     "yulia_sedacheva": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/yulia_sedacheva"
+      "source": "https://vk.com/yulia_sedacheva",
+      "error": "ValueError"
     },
     "elina_sherstyuk": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/elina_sherstyuk"
+      "source": "https://vk.com/elina_sherstyuk",
+      "error": "ValueError"
     },
     "anisim_svet": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/anisim_svet"
+      "source": "https://vk.com/anisim_svet",
+      "error": "ValueError"
     },
     "pushkinpp": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/pushkinpp"
+      "source": "https://vk.com/pushkinpp",
+      "error": "ValueError"
     },
     "rafalskayairina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/rafalskayairina"
+      "source": "https://vk.com/rafalskayairina",
+      "error": "ValueError"
     },
     "tikhanovaalbina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/tikhanovaalbina"
+      "source": "https://vk.com/tikhanovaalbina",
+      "error": "ValueError"
     },
     "haritonova_aliya": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/haritonova_aliya"
+      "source": "https://vk.com/haritonova_aliya",
+      "error": "ValueError"
     },
     "allavoropaeva": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/allavoropaeva"
+      "source": "https://vk.com/allavoropaeva",
+      "error": "ValueError"
     },
     "kalyaev84": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/kalyaev84"
+      "source": "https://vk.com/kalyaev84",
+      "error": "ValueError"
     },
     "ryabevaen": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/ryabevaen"
+      "source": "https://vk.com/ryabevaen",
+      "error": "ValueError"
     },
     "semenovdmitry80": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/semenovdmitry80"
+      "source": "https://vk.com/semenovdmitry80",
+      "error": "ValueError"
     },
     "elenashlyakova": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/elenashlyakova"
+      "source": "https://vk.com/elenashlyakova",
+      "error": "ValueError"
     },
     "allenov__andrey": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/allenov__andrey"
+      "source": "https://vk.com/allenov__andrey",
+      "error": "ValueError"
     },
     "andrianov001": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/andrianov001"
+      "source": "https://vk.com/andrianov001",
+      "error": "ValueError"
     },
     "nvzausaeva": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/nvzausaeva"
+      "source": "https://vk.com/nvzausaeva",
+      "error": "ValueError"
     },
     "av_kondrashov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/av_kondrashov"
+      "source": "https://vk.com/av_kondrashov",
+      "error": "ValueError"
     },
     "aleks_moskalev": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/aleks_moskalev"
+      "source": "https://vk.com/aleks_moskalev",
+      "error": "ValueError"
     },
     "andrey.abertasov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/andrey.abertasov"
+      "source": "https://vk.com/andrey.abertasov",
+      "error": "ValueError"
     },
     "vyacheslav_komaha": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/vyacheslav_komaha"
+      "source": "https://vk.com/vyacheslav_komaha",
+      "error": "ValueError"
     },
     "kondratevaekaterina88": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/kondratevaekaterina88"
+      "source": "https://vk.com/kondratevaekaterina88",
+      "error": "ValueError"
     },
     "kudinovamarina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/kudinovamarina"
+      "source": "https://vk.com/kudinovamarina",
+      "error": "ValueError"
     },
     "anatoli_viktorovich_potiomkin": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/anatoli_viktorovich_potiomkin"
+      "source": "https://vk.com/anatoli_viktorovich_potiomkin",
+      "error": "ValueError"
     },
     "deputat_kaminskiy": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/deputat_kaminskiy"
+      "source": "https://vk.com/deputat_kaminskiy",
+      "error": "ValueError"
     },
     "natalyamikhareva": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/natalyamikhareva"
+      "source": "https://vk.com/natalyamikhareva",
+      "error": "ValueError"
     },
     "safonovatatiana85": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/safonovatatiana85"
+      "source": "https://vk.com/safonovatatiana85",
+      "error": "ValueError"
     },
     "tikhomirovalexey": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/tikhomirovalexey"
+      "source": "https://vk.com/tikhomirovalexey",
+      "error": "ValueError"
     },
     "nikolskayaav": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/nikolskayaav"
+      "source": "https://vk.com/nikolskayaav",
+      "error": "ValueError"
     },
     "andrey.sezemov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/andrey.sezemov"
+      "source": "https://vk.com/andrey.sezemov",
+      "error": "ValueError"
     },
     "antonuvarov90": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/antonuvarov90"
+      "source": "https://vk.com/antonuvarov90",
+      "error": "ValueError"
     },
     "azizakabulovnachuganova": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/azizakabulovnachuganova"
+      "source": "https://vk.com/azizakabulovnachuganova",
+      "error": "ValueError"
     },
     "golovin_mikhail_sergeevich": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/golovin_mikhail_sergeevich"
+      "source": "https://vk.com/golovin_mikhail_sergeevich",
+      "error": "ValueError"
     },
     "gorbunovsi": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/gorbunovsi"
+      "source": "https://vk.com/gorbunovsi",
+      "error": "ValueError"
     },
     "korshunovane": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/korshunovane"
+      "source": "https://vk.com/korshunovane",
+      "error": "ValueError"
     },
     "kundyltatyana": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/kundyltatyana"
+      "source": "https://vk.com/kundyltatyana",
+      "error": "ValueError"
     },
     "l.ruzina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/l.ruzina"
+      "source": "https://vk.com/l.ruzina",
+      "error": "ValueError"
     },
     "balykovde": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/balykovde"
+      "source": "https://vk.com/balykovde",
+      "error": "ValueError"
     },
     "bashlykova.mari": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/bashlykova.mari"
+      "source": "https://vk.com/bashlykova.mari",
+      "error": "ValueError"
     },
     "julia_byckova": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/julia_byckova"
+      "source": "https://vk.com/julia_byckova",
+      "error": "ValueError"
     },
     "romanvinokurov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/romanvinokurov"
+      "source": "https://vk.com/romanvinokurov",
+      "error": "ValueError"
     },
     "goremykinmy": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/goremykinmy"
+      "source": "https://vk.com/goremykinmy",
+      "error": "ValueError"
     },
     "vvedenskaya_i": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/vvedenskaya_i"
+      "source": "https://vk.com/vvedenskaya_i",
+      "error": "ValueError"
     },
     "vinogradova_len": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/vinogradova_len"
+      "source": "https://vk.com/vinogradova_len",
+      "error": "ValueError"
     },
     "dkulnev": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/dkulnev"
+      "source": "https://vk.com/dkulnev",
+      "error": "ValueError"
     },
     "rygin": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/rygin"
+      "source": "https://vk.com/rygin",
+      "error": "ValueError"
     },
     "pavel_v_shutov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/pavel_v_shutov"
+      "source": "https://vk.com/pavel_v_shutov",
+      "error": "ValueError"
     },
     "kostina1920": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/kostina1920"
+      "source": "https://vk.com/kostina1920",
+      "error": "ValueError"
     },
     "viktorgorn": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/viktorgorn"
+      "source": "https://vk.com/viktorgorn",
+      "error": "ValueError"
     },
     "id666378177": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/id666378177"
+      "source": "https://vk.com/id666378177",
+      "error": "ValueError"
     },
     "o.v.tarasenko": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/o.v.tarasenko"
+      "source": "https://vk.com/o.v.tarasenko",
+      "error": "ValueError"
     },
     "tatyana_filippova20": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/tatyana_filippova20"
+      "source": "https://vk.com/tatyana_filippova20",
+      "error": "ValueError"
     },
     "dmitrieva_n_n": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/dmitrieva_n_n"
+      "source": "https://vk.com/dmitrieva_n_n",
+      "error": "ValueError"
     },
     "elena__konnova": {
       "status": "success",
       "photo": "https://sun9-39.userapi.com/s/v1/ig1/VRYq0o06ib9nVyCydZp13zkvOR76NpURqwJGBB4TJfVwLPsRaYQdg0XcRqHvZ9r3S0V5on36.jpg?quality=96&crop=0,101,1193,1193&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080&ava=1&cs=200x200",
-      "source": "https://vk.com/elena__konnova"
+      "source": "https://vk.com/elena__konnova",
+      "error": "ValueError"
     },
     "elena_laplanche": {
       "status": "success",
       "photo": "https://sun9-46.userapi.com/s/v1/ig2/O-AtAcR56hVF2S_dUxmBHNSSffScRccVQm5bWeH8cyavFWY-SsiCt7bm2-k3_81KvcQA3GLd-FAJ0o8bves6YIbo.jpg?quality=95&crop=77,87,633,633&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540&ava=1&cs=200x200",
-      "source": "https://vk.com/elena_laplanche"
+      "source": "https://vk.com/elena_laplanche",
+      "error": "ValueError"
     },
     "andreymordovin": {
       "status": "success",
       "photo": "https://sun9-84.userapi.com/s/v1/ig2/BSzu1S_kkm3WlAC_pIVae5SUCCaGOBJ3-2UwbQIq13wqJaiaw0eUeRInOFE8SbzrTtB-zzsrBmjrNswcXoMlWhfD.jpg?quality=96&crop=300,335,731,731&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&ava=1&cs=200x200",
-      "source": "https://vk.com/andreymordovin"
+      "source": "https://vk.com/andreymordovin",
+      "error": "ValueError"
     },
     "baranchikova_natalia": {
       "status": "success",
       "photo": "https://sun9-70.userapi.com/s/v1/ig2/CjPcSseX7RzfiYePrPhPFkt9pY-0gE9-XEl5Kn5b1OeySY-kYf_eNWXhFDJfanZVFE4hdAJzgwX38ClP_hy6ak6E.jpg?quality=95&crop=80,240,1370,1370&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280&ava=1&cs=200x200",
-      "source": "https://vk.com/baranchikova_natalia"
+      "source": "https://vk.com/baranchikova_natalia",
+      "error": "ValueError"
     },
     "galinadolgashova": {
       "status": "success",
       "photo": "https://sun9-67.userapi.com/s/v1/ig2/qQbN30UDwtFzFwCIIVpswmG-1ZBqIKidXHvFI0djlYU-XJPSskmU1ZCWAP9VEHKAC8prE0kcZcJiapbmz7aVJtTqsiYY9w.jpg?quality=95&crop=1,271,1919,1919&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440&ava=1&cs=200x200",
-      "source": "https://vk.com/galinadolgashova"
+      "source": "https://vk.com/galinadolgashova",
+      "error": "ValueError"
     },
     "anna_ezhkova": {
       "status": "success",
       "photo": "https://sun9-49.userapi.com/s/v1/ig2/3_6oCScJuHL532P8-5xvCUUGW8W3KdJaAJWDZpE5YmGVChiwmW9gGdXaLwuylKO-pYh9AZGm6kvh0NqX3ycctJmixPPKmQ.jpg?quality=95&crop=0,205,750,750&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&ava=1&cs=200x200",
-      "source": "https://vk.com/anna_ezhkova"
+      "source": "https://vk.com/anna_ezhkova",
+      "error": "ValueError"
     },
     "liudmila_zapl": {
       "status": "success",
       "photo": "https://sun9-6.userapi.com/s/v1/ig2/IManpOupJi1UUUqeTjtZ9L6_O-JYrkSKdcYpwdbSTk_hPgp44Llv0OBv0sKmuu5S9FDjsm3Z6z7Gj2FdJi81EXIlFhAdSA.jpg?quality=96&crop=217,216,1728,1728&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440&ava=1&cs=200x200",
-      "source": "https://vk.com/liudmila_zapl"
+      "source": "https://vk.com/liudmila_zapl",
+      "error": "ValueError"
     },
     "nadezhda_kuskova": {
       "status": "success",
       "photo": "https://sun9-70.userapi.com/s/v1/ig2/z9yFd8UsswXevQnKjRz6jDLtETraRf2RlKdpqSgb07KiDP3goCCDB2jvxY4X6Zu3U9mbeJQlgZea937GJL2inxL2KiEJ-g.jpg?quality=96&crop=20,40,200,200&as=32x32,48x48,72x72,108x108,160x160&ava=1&cs=200x200",
-      "source": "https://vk.com/nadezhda_kuskova"
+      "source": "https://vk.com/nadezhda_kuskova",
+      "error": "ValueError"
     },
     "sysoevala": {
       "status": "success",
       "photo": "https://sun9-87.userapi.com/s/v1/ig2/BgduRn0bmB7f_bXHrKXIIu_KukifCxKCmE-XLg30TEexLL8B-vmPWk1Rya5ulVueJzwcoCV7_vUWonQQXeH3yAof.jpg?quality=96&crop=79,93,416,416&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360&ava=1&cs=200x200",
-      "source": "https://vk.com/sysoevala"
+      "source": "https://vk.com/sysoevala",
+      "error": "ValueError"
     },
     "ib.glotova": {
       "status": "success",
       "photo": "https://sun9-63.userapi.com/s/v1/ig2/3jhJtMkzrqX5Cx0pd_kGDWq7WTpzJu0izWQ-umAzmDs7c2jP9FUviEZysfPJ21IYoA7_EjE-bHY-pA2v-y1Gp4yWL0zkwQ.jpg?quality=95&crop=233,317,410,410&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360&ava=1&cs=200x200",
-      "source": "https://vk.com/ib.glotova"
+      "source": "https://vk.com/ib.glotova",
+      "error": "ValueError"
     },
     "demchenkov_ml": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/demchenkov_ml"
+      "source": "https://vk.com/demchenkov_ml",
+      "error": "ValueError"
     },
     "svetlana_rodnik": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/svetlana_rodnik"
+      "source": "https://vk.com/svetlana_rodnik",
+      "error": "ValueError"
     },
     "novoselskayala": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/novoselskayala"
+      "source": "https://vk.com/novoselskayala",
+      "error": "ValueError"
     },
     "tkachip": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/tkachip"
+      "source": "https://vk.com/tkachip",
+      "error": "ValueError"
     },
     "tatiyana_donskaya": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/tatiyana_donskaya"
+      "source": "https://vk.com/tatiyana_donskaya",
+      "error": "ValueError"
     },
     "i.v.zolkina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/i.v.zolkina"
+      "source": "https://vk.com/i.v.zolkina",
+      "error": "ValueError"
     },
     "albinakomissarova2022": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/albinakomissarova2022"
+      "source": "https://vk.com/albinakomissarova2022",
+      "error": "ValueError"
     },
     "sovchinnikova79": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/sovchinnikova79"
+      "source": "https://vk.com/sovchinnikova79",
+      "error": "ValueError"
     },
     "ap.yashkin": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/ap.yashkin"
+      "source": "https://vk.com/ap.yashkin",
+      "error": "ValueError"
     },
     "aabulatov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/aabulatov"
+      "source": "https://vk.com/aabulatov",
+      "error": "ValueError"
     },
     "vidutinaov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/vidutinaov"
+      "source": "https://vk.com/vidutinaov",
+      "error": "ValueError"
     },
     "nuykinakv": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/nuykinakv"
+      "source": "https://vk.com/nuykinakv",
+      "error": "ValueError"
     },
     "elena.rubtsovanazarova": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/elena.rubtsovanazarova"
+      "source": "https://vk.com/elena.rubtsovanazarova",
+      "error": "ValueError"
     },
     "tishkovaea": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/tishkovaea"
+      "source": "https://vk.com/tishkovaea",
+      "error": "ValueError"
     },
     "gavrilinams": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/gavrilinams"
+      "source": "https://vk.com/gavrilinams",
+      "error": "ValueError"
     },
     "ekaterina.tyutyunnikova": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/ekaterina.tyutyunnikova"
+      "source": "https://vk.com/ekaterina.tyutyunnikova",
+      "error": "ValueError"
     },
     "natalia_shabasheva": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/natalia_shabasheva"
+      "source": "https://vk.com/natalia_shabasheva",
+      "error": "ValueError"
     },
     "shmakova_os": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/shmakova_os"
+      "source": "https://vk.com/shmakova_os",
+      "error": "ValueError"
     },
     "abramovaei_chs": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/abramovaei_chs"
+      "source": "https://vk.com/abramovaei_chs",
+      "error": "ValueError"
     },
     "antongorbachev": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/antongorbachev"
+      "source": "https://vk.com/antongorbachev",
+      "error": "ValueError"
     },
     "petr.kurapov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/petr.kurapov"
+      "source": "https://vk.com/petr.kurapov",
+      "error": "ValueError"
     },
     "i_v_morozova": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/i_v_morozova"
+      "source": "https://vk.com/i_v_morozova",
+      "error": "ValueError"
     },
     "smirnovvalerii": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/smirnovvalerii"
+      "source": "https://vk.com/smirnovvalerii",
+      "error": "ValueError"
     },
     "andreevasvetlanaaleksandrovna": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/andreevasvetlanaaleksandrovna"
+      "source": "https://vk.com/andreevasvetlanaaleksandrovna",
+      "error": "ValueError"
     },
     "lukoyanov_chs": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/lukoyanov_chs"
+      "source": "https://vk.com/lukoyanov_chs",
+      "error": "ValueError"
     },
     "maxsimmorozov": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/maxsimmorozov"
+      "source": "https://vk.com/maxsimmorozov",
+      "error": "ValueError"
     },
     "riakhmiatullina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/riakhmiatullina"
+      "source": "https://vk.com/riakhmiatullina",
+      "error": "ValueError"
     },
     "tozikam": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/tozikam"
+      "source": "https://vk.com/tozikam",
+      "error": "ValueError"
     },
     "bogdan.konoshenko": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/bogdan.konoshenko"
+      "source": "https://vk.com/bogdan.konoshenko",
+      "error": "ValueError"
     },
     "eilarionova_556": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/eilarionova_556"
+      "source": "https://vk.com/eilarionova_556",
+      "error": "ValueError"
     },
     "polozovs": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/polozovs"
+      "source": "https://vk.com/polozovs",
+      "error": "ValueError"
     },
     "i_rodina": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/i_rodina"
+      "source": "https://vk.com/i_rodina",
+      "error": "ValueError"
     },
     "smitsb": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/smitsb"
+      "source": "https://vk.com/smitsb",
+      "error": "ValueError"
     },
     "vasiliy_meleshin": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/vasiliy_meleshin"
+      "source": "https://vk.com/vasiliy_meleshin",
+      "error": "ValueError"
     },
     "mironovdp": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/mironovdp"
+      "source": "https://vk.com/mironovdp",
+      "error": "ValueError"
     },
     "repkinae": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/repkinae"
+      "source": "https://vk.com/repkinae",
+      "error": "ValueError"
     },
     "rybakovaev_1582": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/rybakovaev_1582"
+      "source": "https://vk.com/rybakovaev_1582",
+      "error": "ValueError"
     },
     "n_shindryayeva": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/n_shindryayeva"
+      "source": "https://vk.com/n_shindryayeva",
+      "error": "ValueError"
     },
     "ms_zotova": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/ms_zotova"
+      "source": "https://vk.com/ms_zotova",
+      "error": "ValueError"
     },
     "sergey_kashlev": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/sergey_kashlev"
+      "source": "https://vk.com/sergey_kashlev",
+      "error": "ValueError"
     },
     "ikurash1": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/ikurash1"
+      "source": "https://vk.com/ikurash1",
+      "error": "ValueError"
     },
     "alexandr_novikov_chu": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/alexandr_novikov_chu"
+      "source": "https://vk.com/alexandr_novikov_chu",
+      "error": "ValueError"
     },
     "n.ptushkina56": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/n.ptushkina56"
+      "source": "https://vk.com/n.ptushkina56",
+      "error": "ValueError"
     },
     "bordovskaya_og": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/bordovskaya_og"
+      "source": "https://vk.com/bordovskaya_og",
+      "error": "ValueError"
     },
     "gunina_ea": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/gunina_ea"
+      "source": "https://vk.com/gunina_ea",
+      "error": "ValueError"
     },
     "nleonovannnn": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/nleonovannnn"
+      "source": "https://vk.com/nleonovannnn",
+      "error": "ValueError"
     },
     "markova_tat_vl": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/markova_tat_vl"
+      "source": "https://vk.com/markova_tat_vl",
+      "error": "ValueError"
     },
     "smirnovaev1": {
-      "status": "unavailable",
+      "status": "api_error",
       "photo": null,
-      "source": "https://vk.com/smirnovaev1"
+      "source": "https://vk.com/smirnovaev1",
+      "error": "ValueError"
     }
   }
 }

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T07:54:49.956654+00:00",
+  "generated_at": "2026-12-21T08:28:37.880958+00:00",
   "source": "Official council websites via GitHub Actions",
   "districts": {
     "Бирюлёво Восточное": {
       "source": "https://mrbv.ru/sovet/",
-      "checked_at": "2026-12-20T07:54:49.956669+00:00",
+      "checked_at": "2026-12-21T08:28:37.880975+00:00",
       "status": "stale",
       "candidates": [
         {
@@ -117,7 +117,7 @@
     },
     "Бирюлёво Западное": {
       "source": "https://www.m-bz.ru/",
-      "checked_at": "2026-12-20T07:55:00.215353+00:00",
+      "checked_at": "2026-12-21T08:28:48.140353+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -126,7 +126,7 @@
     },
     "Братеево": {
       "source": "https://mun-brateevo.ru/",
-      "checked_at": "2026-12-20T07:55:01.366975+00:00",
+      "checked_at": "2026-12-21T08:28:49.370042+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -135,7 +135,7 @@
     },
     "Даниловский": {
       "source": "https://danilovskoe.org/index.php/council-of-deputies",
-      "checked_at": "2026-12-20T07:55:02.036236+00:00",
+      "checked_at": "2026-12-21T08:28:50.023442+00:00",
       "status": "names_only",
       "candidates": [],
       "roster": [
@@ -192,7 +192,7 @@
     },
     "Донской": {
       "source": "https://mo-donskoy.ru/",
-      "checked_at": "2026-12-20T07:55:10.257737+00:00",
+      "checked_at": "2026-12-21T08:28:53.648344+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -201,7 +201,7 @@
     },
     "Зябликово": {
       "source": "https://mos-zyablikovo.ru/sovet-deputatov/",
-      "checked_at": "2026-12-20T07:55:11.034258+00:00",
+      "checked_at": "2026-12-21T08:28:54.491235+00:00",
       "status": "ok",
       "candidates": [
         {
@@ -311,7 +311,7 @@
     },
     "Москворечье-Сабурово": {
       "source": "https://mos-saburovo.ru/",
-      "checked_at": "2026-12-20T07:55:12.015401+00:00",
+      "checked_at": "2026-12-21T08:28:55.413514+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -320,7 +320,7 @@
     },
     "Нагатино-Садовники": {
       "source": "https://sovet.n-sadovniki.ru/",
-      "checked_at": "2026-12-20T07:55:12.727182+00:00",
+      "checked_at": "2026-12-21T08:28:56.082224+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -329,7 +329,7 @@
     },
     "Нагатинский Затон": {
       "source": "https://nzaton.ru/",
-      "checked_at": "2026-12-20T07:55:13.383732+00:00",
+      "checked_at": "2026-12-21T08:28:56.717217+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -338,7 +338,7 @@
     },
     "Нагорный": {
       "source": "https://monagornoe.ru/",
-      "checked_at": "2026-12-20T07:55:14.179312+00:00",
+      "checked_at": "2026-12-21T08:28:57.527236+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -347,7 +347,7 @@
     },
     "Орехово-Борисово Северное": {
       "source": "https://mo-obs.ru/",
-      "checked_at": "2026-12-20T07:55:14.969947+00:00",
+      "checked_at": "2026-12-21T08:28:58.188872+00:00",
       "status": "ok",
       "candidates": [
         {
@@ -457,7 +457,7 @@
     },
     "Орехово-Борисово Южное": {
       "source": "https://mo-obu.ru/",
-      "checked_at": "2026-12-20T07:55:20.258027+00:00",
+      "checked_at": "2026-12-21T08:29:03.933952+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -465,7 +465,7 @@
     },
     "Царицыно": {
       "source": "https://mcaricino.ru/",
-      "checked_at": "2026-12-20T07:55:24.128750+00:00",
+      "checked_at": "2026-12-21T08:29:07.775573+00:00",
       "status": "no_candidates",
       "candidates": [],
       "roster": [],
@@ -473,7 +473,7 @@
     },
     "Чертаново Северное": {
       "source": "https://ch-sever.ru/",
-      "checked_at": "2026-12-20T07:55:27.796133+00:00",
+      "checked_at": "2026-12-21T08:29:12.192716+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -482,7 +482,7 @@
     },
     "Чертаново Центральное": {
       "source": "https://chertanovocentr.ru/",
-      "checked_at": "2026-12-20T07:55:28.538680+00:00",
+      "checked_at": "2026-12-21T08:29:12.834516+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],
@@ -491,7 +491,7 @@
     },
     "Чертаново Южное": {
       "source": "https://vmo-chu.ru/",
-      "checked_at": "2026-12-20T07:55:29.187028+00:00",
+      "checked_at": "2026-12-21T08:29:13.539862+00:00",
       "status": "unavailable",
       "candidates": [],
       "roster": [],

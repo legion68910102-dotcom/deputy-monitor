@@ -53,8 +53,10 @@ async function openOwner(confirmed){
    }
  }
  }
- await readArchive();
- stage='открытие интерфейса';
+ const background=device.direct&&location.hash!=='#review';
+ const ready=background?readArchive().catch(()=>{window.dmArchiveFailed=true}):null;
+ if(!background)await readArchive();
+ if(!background)stage='открытие интерфейса';
  if(location.hash==='#review'){
    const roster=await (await get('./deputies.json')).json();
    const el=document.getElementById('info');
@@ -75,11 +77,12 @@ async function openOwner(confirmed){
  }
  const page=await get('./index.html?v=release1',{cache:'no-cache',signal:AbortSignal.timeout(20000)});
  if(!page.ok)throw Error('html');
- const html=(await page.text()).replace('monitor-live.js?v=1','monitor-live.js?v=14').replace('async function dmWriteSnapshot(data){','async function dmWriteSnapshot(data){return;').replace('async function dmReadSnapshot(){','async function dmReadSnapshot(){return null;').replaceAll('dm_vk_posts','dm_owner_volatile').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(j.posts))','void 0').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(data.posts))','void 0');
+ const html=(await page.text()).replace('</head>','<style>#vk-sync-banner[data-state="loading"]{display:none!important}</style></head>').replace('monitor-live.js?v=1','monitor-live.js?v=14').replace('async function dmWriteSnapshot(data){','async function dmWriteSnapshot(data){return;').replace('async function dmReadSnapshot(){','async function dmReadSnapshot(){return null;').replaceAll('dm_vk_posts','dm_owner_volatile').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(j.posts))','void 0').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(data.posts))','void 0');
  document.open();
  let loaded=Date.now(),firstLoad=true;
  window.dmRefreshArchive=async manual=>{
    if(firstLoad){firstLoad=false;return}
+   await ready;
    if(!manual&&Date.now()-loaded<60000)return;
    try{await readArchive();loaded=Date.now();window.dmArchiveFailed=false}
    catch{window.dmArchiveFailed=true}
@@ -88,6 +91,8 @@ async function openOwner(confirmed){
    const u=new URL(arg.url||arg,location.href);
    const response=await get(arg,opts);
    if(!response.ok||u.origin!==location.origin||!/^\/deputy-monitor\/(vk-posts|monitor-status)\.json$/.test(u.pathname))return response;
+   await ready;
+   if(!snapshot)throw Error("Архив не загружен. Повторите обновление.");
    const data=mergeOwner(await response.json(),snapshot,u.pathname.endsWith('monitor-status.json'));
    response.json=async()=>data;return response;
  };
@@ -95,14 +100,14 @@ async function openOwner(confirmed){
    for(const a of document.querySelectorAll('a[href]')){
      const url=new URL(a.href,location.href);
      if(!['vk.com','vk.ru'].includes(url.hostname))continue;
-     const id=snapshot.aliases[url.pathname.slice(1)];
+     const id=snapshot?.aliases?.[url.pathname.slice(1)];
      if(Number.isSafeInteger(id))a.href='https://vk.ru/id'+id;
    }
  };
  document.write(device.direct?html.replace('<link rel="manifest" href="./monitor.webmanifest">',''):html);
  document.close();
  if(!device.direct)import("./invites.js?v=1").then(m=>m.addInvites(device.bytes,()=>snapshot));
- remap();
+ if(ready)ready.then(remap);else remap();
  let scheduled=false;
  new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;remap()})}}).observe(document.documentElement,{childList:true,subtree:true});
 }
@@ -161,7 +166,7 @@ if(typeof window!=='undefined'&&window.top===window.self){
    return;
   }
   const info=document.getElementById('info');
-  if(info)info.textContent='Не удалось открыть архив. Этап — '+stage+'. Обновите страницу или откройте общедоступную версию.';
+  if(info)info.textContent='Не удалось открыть архив. Этап — '+stage+'. Обновите страницу.';
  });
 })();
 }

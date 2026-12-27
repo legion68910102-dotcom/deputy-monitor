@@ -178,8 +178,16 @@ jobs:
             const {pack}=await import('./scripts/report-pack.mjs');
             const point=Buffer.concat([Buffer.of(4),Buffer.from(fixture.x,'base64url'),Buffer.from(fixture.y,'base64url')]);
             const report=pack(point,snapshot);
-            await page.route('**/monitor-report.dat*',r=>r.fulfill({body:report}));
-            await page.goto(root+'access.html#personal='+fixture.d);
+            let release;
+            const gate=new Promise(resolve=>{release=resolve});
+            await page.route('**/monitor-report.dat*',async r=>{await gate;await r.fulfill({body:report})});
+            await page.goto(root+'access.html#personal='+fixture.d,{waitUntil:'domcontentloaded'});
+            await page.locator('#vk-sync-banner').waitFor({state:'attached',timeout:20000});
+            assert.equal(await page.locator('#vk-sync-banner').isVisible(),false);
+            assert.equal(await page.locator('.hero h1').isVisible(),true);
+            assert.equal(await page.getByText('Открыть общедоступную версию').count(),0);
+            console.log('STATUS Dashboard visible before archive');
+            release();
             await page.locator('.pill[data-health="ok"]').waitFor({timeout:60000});
             assert.equal(await page.locator('#api-count').textContent(),'158');
             assert.equal(await page.locator('#prepare').count(),0);

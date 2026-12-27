@@ -39,7 +39,7 @@ async function openOwner(confirmed){
  for(const base of ['./','https://raw.githubusercontent.com/legion68910102-dotcom/deputy-monitor/main/']){
    try{
      stage='загрузка архива';
-     const res=await get(base+file+'?v='+Math.floor(Date.now()/300000),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
+     const res=await get(base+file+'?rev=16&v='+Math.floor(Date.now()/300000),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
      if(!res.ok){if(res.status===404)missing++;throw Error('HTTP '+res.status)}
      const next=device.direct?await readDirect(device.direct,await res.arrayBuffer()):await decryptSnapshot(device.bytes,await res.arrayBuffer());
      if(!next.profiles||!Array.isArray(next.posts)||!Number.isFinite(Date.parse(next.generated_at))||snapshot&&Date.parse(next.generated_at)<Date.parse(snapshot.generated_at))throw Error('archive');
@@ -84,7 +84,7 @@ async function openOwner(confirmed){
    if(firstLoad){firstLoad=false;return}
    await ready;
    if(!manual&&Date.now()-loaded<60000)return;
-   try{await readArchive();loaded=Date.now();window.dmArchiveFailed=false}
+   try{await readArchive();if(device.direct)mountInvites();loaded=Date.now();window.dmArchiveFailed=false}
    catch{window.dmArchiveFailed=true}
  };
  window.fetch=async (arg,opts)=>{
@@ -106,7 +106,11 @@ async function openOwner(confirmed){
  };
  document.write(device.direct?html.replace('<link rel="manifest" href="./monitor.webmanifest">',''):html);
  document.close();
- if(!device.direct)import("./invites.js?v=1").then(m=>m.addInvites(device.bytes,()=>snapshot));
+ const mountInvites=()=>{
+  if(device.direct&&!/^[a-f0-9]{64}$/.test(snapshot?.inviteAuth||''))return;
+  import("./invites.js?v=2").then(m=>m.addInvites(device.bytes,()=>snapshot,device.direct?snapshot.inviteAuth:null));
+ };
+ if(ready)ready.then(mountInvites);else mountInvites();
  if(ready)ready.then(remap);else remap();
  let scheduled=false;
  new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;remap()})}}).observe(document.documentElement,{childList:true,subtree:true});

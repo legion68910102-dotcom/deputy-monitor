@@ -9,7 +9,7 @@ async function request(data){
  return r.json();
 }
 const fmt=t=>new Date(t).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',dateStyle:'short',timeStyle:'short'})+' МСК';
-export function addInvites(bytes,read){
+export function addInvites(bytes,read,inviteAuth){
  const hero=document.querySelector('.hero');
  if(!hero||document.querySelector('#dmShare'))return;
  const issue=document.createElement('button');issue.id='dmShare';issue.type='button';
@@ -19,7 +19,7 @@ export function addInvites(bytes,read){
  box.innerHTML='<style>#dmPass::backdrop{background:#101b337d}#dmPass button{padding:10px 12px;border:0;border-radius:10px;font:600 14px system-ui;color:#194da4;background:#ecf2ff;cursor:pointer}#dmPass p{color:#40516d;margin:12px 0}#dmPass input{width:100%;box-sizing:border-box;font-size:16px;margin:10px 0;padding:8px}#dmPass summary{cursor:pointer}</style><button style="float:right" data-close>Закрыть</button><strong style="font-size:19px">Гостевой доступ</strong><p>Открытые публикации и сводка на момент приглашения. Активировать ссылку можно в течение суток. После входа — 24 часа просмотра в одном браузере.</p><button data-new style="background:#275bc9;color:white">Создать приглашение</button><div hidden data-link><input readonly aria-label="Гостевая ссылка"><button data-copy>Скопировать</button> <button data-send>Отправить</button></div><p role="status"></p><details open><summary>Действующие приглашения</summary><div data-list style="max-height:28vh;overflow:auto"></div></details>';
  box.id='dmPass';document.body.append(box);
  const q=s=>box.querySelector(s),msg=q('[role=status]'),field=q('input'),panel=q('[data-link]');
- const auth=digest(new Uint8Array([...utf('dm-guest-issuer-v1'),...bytes])).then(hex);
+ const auth=inviteAuth||digest(new Uint8Array([...utf('dm-guest-issuer-v1'),...bytes])).then(hex);
  const send=async data=>request({...data,auth:await auth});
  const warn=()=>msg.textContent='Не удалось связаться с сервером приглашений. Повторите попытку.';
  async function list(){

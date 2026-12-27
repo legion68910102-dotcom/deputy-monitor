@@ -177,7 +177,7 @@ jobs:
             const fixture=generateKeyPairSync('ec',{namedCurve:'prime256v1'}).privateKey.export({format:'jwk'});
             const {pack}=await import('./scripts/report-pack.mjs');
             const point=Buffer.concat([Buffer.of(4),Buffer.from(fixture.x,'base64url'),Buffer.from(fixture.y,'base64url')]);
-            const report=pack(point,snapshot);
+            const report=pack(point,{...snapshot,inviteAuth:'b'.repeat(64)});
             let release;
             const gate=new Promise(resolve=>{release=resolve});
             await page.route('**/monitor-report.dat*',async r=>{await gate;await r.fulfill({body:report})});
@@ -191,6 +191,15 @@ jobs:
             await page.locator('.pill[data-health="ok"]').waitFor({timeout:60000});
             assert.equal(await page.locator('#api-count').textContent(),'158');
             assert.equal(await page.locator('#prepare').count(),0);
+            await page.route(url,mock);
+            passRow=null;revoked=false;bound=null;duration=86400000;
+            await page.locator('#dmShare').click();
+            await page.locator('[data-new]').click();
+            await page.locator('#dmPass input').waitFor();
+            const shortLink=await page.locator('#dmPass input').inputValue();
+            assert.ok(shortLink.startsWith(root+'guest.html#')&&!shortLink.includes(fixture.d));
+            assert.equal(passRow.auth,'b'.repeat(64));
+            console.log('STATUS Personal invites OK');
             console.log('STATUS Fresh browser report 158/158');
             assert.equal(await page.locator('link[rel="manifest"]').count(),0);
             await page.close();
@@ -204,6 +213,7 @@ jobs:
             await page.goto(root+'access.html');
             await page.locator('.pill[data-health="ok"]').waitFor({timeout:60000});
             assert.equal(await page.locator('#api-count').textContent(),'158');
+            await page.locator('#dmShare').waitFor();
             console.log('STATUS Home relaunch 158/158');
             console.log('STATUS Mobile overlay OK');
           }finally{console.log('STATUS',await page.title(),(await page.locator('body').innerText()).slice(0,120));await browser.close()}

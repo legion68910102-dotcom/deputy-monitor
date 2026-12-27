@@ -9,4 +9,5 @@ const {generated_at,profiles,posts,aliases}=decodeArchive(key,readFileSync(file)
 if(!generated_at||!Array.isArray(posts)||Object.keys(profiles).length<158)throw Error('Missing report');
 const rows=Object.values(profiles);
 console.log('REPORT',generated_at,rows.length,rows.filter(p=>p.status==='success').length);
-writeFileSync('monitor-report.dat',pack(point,{generated_at,profiles,posts,aliases}));
+const inviteAuth=createHash('sha256').update('dm-guest-issuer-v1').update(key).digest('hex');
+writeFileSync('monitor-report.dat',pack(point,{generated_at,profiles,posts,aliases,inviteAuth}));

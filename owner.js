@@ -141,7 +141,7 @@ function restoreHome(){
   const value=input.value.trim();
   try{
    const url=new URL(value);
-   if(url.origin===location.origin&&url.pathname.endsWith('/deputy-monitor/access.html')&&/^#personal=[\\w-]{43}$/.test(url.hash)){
+   if(url.origin===location.origin&&url.pathname.endsWith('/deputy-monitor/access.html')&&/^#personal=[A-Za-z0-9_-]{43}$/.test(url.hash)){
     input.value='';location.replace('./access.html?v=14'+url.hash);return;
    }
   }catch{}

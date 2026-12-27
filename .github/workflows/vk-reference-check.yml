@@ -46,13 +46,13 @@ jobs:
           await page.locator('#login').waitFor({state:'attached'});
           assert.equal(await page.locator('#login').isVisible(),false);
           await page.goto(root+'owner.html');
-          await page.waitForURL('**/?view=public');
+          await page.locator('#prepare').waitFor();
           assert.equal(await page.locator('input[type=password]').count(),0);
           await page.goto(root+'vk-login.html');
           const key=await page.evaluate(async()=>Array.from((await monitorDevice(true)).bytes));
           await page.route('**/owner-vk-*.dat*',r=>r.fulfill({status:404}));
           await page.goto(root+'owner.html');
-          await page.waitForURL('**/?view=public');
+          await page.locator('#prepare').waitFor();
           const snapshot={generated_at:new Date().toISOString(),aliases:{},posts:[{profile:'repkinae',url:'https://vk.com/wall123_456',date:'2026-12-01',text:'TEST'}],profiles:{repkinae:{status:'success',checked_at:new Date().toISOString()}}};
           const {randomBytes}=await import('node:crypto');
           snapshot.fixture=randomBytes(6000000).toString('base64');
@@ -140,6 +140,24 @@ jobs:
             console.log('STATUS Guest expiry and device test OK');
             await page.getByText('Открытая версия',{exact:true}).first().click();
             await page.waitForURL('**/?view=public');
+            await page.close();
+            page=await browser.newPage({...devices['iPhone 13']});
+            await page.goto(root+'access.html');
+            await page.locator('#prepare').click();
+            await page.locator('#code').waitFor();
+            const {bind}=await import('./scripts/pair-browser.mjs');
+            const permit=bind(await page.locator('#code').inputValue(),Buffer.from(key));
+            await page.route('**/paired/'+permit.id+'.json*',r=>r.fulfill({json:{wrapped:permit.wrapped}}));
+            const {createHash}=await import('node:crypto');
+            const filename=createHash('sha256').update(Buffer.from(key)).digest('hex').slice(0,24);
+            await page.route('**/owner-vk-'+filename+'.dat*',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));
+            await page.locator('#check').click();
+            await page.locator('.pill[data-health="ok"]').waitFor({timeout:60000});
+            assert.equal(await page.locator('#api-count').textContent(),'158');
+            await page.reload({waitUntil:'domcontentloaded'});
+            await page.locator('.pill[data-health="ok"]').waitFor({timeout:60000});
+            assert.equal(await page.locator('#api-count').textContent(),'158');
+            console.log('STATUS Paired browser automatic entry 158/158');
             console.log('STATUS Mobile overlay OK');
           }finally{console.log('STATUS',await page.title(),(await page.locator('body').innerText()).slice(0,120));await browser.close()}
           JS

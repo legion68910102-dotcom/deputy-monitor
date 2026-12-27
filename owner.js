@@ -30,7 +30,7 @@ function mergeOwner(data,snapshot,isStatus){
 }
 async function openOwner(){
  if(window.top!==window.self)throw Error('device');
- const device=await monitorDevice();
+ const device=await pairedMonitor()||await monitorDevice();
  const get=window.fetch.bind(window);
  const file='owner-vk-'+device.id+'.dat';
  let snapshot;
@@ -109,9 +109,9 @@ async function openOwner(){
 
 
 if(typeof window!=='undefined'&&window.top===window.self){
- openOwner().catch(e=>{
+ openOwner().catch(async e=>{
   if(e.message==='device'||e.message==='pending'||stage==='ключ браузера'){
-   location.replace('./?view=public');
+   await offerPair();
    return;
   }
   const info=document.getElementById('info');

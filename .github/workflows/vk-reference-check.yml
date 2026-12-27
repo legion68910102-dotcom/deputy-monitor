@@ -147,7 +147,12 @@ jobs:
             await page.locator('#code').waitFor();
             const {bind}=await import('./scripts/pair-browser.mjs');
             const permit=bind(await page.locator('#code').inputValue(),Buffer.from(key));
-            await page.route('**/paired/'+permit.id+'.json*',r=>r.fulfill({json:{wrapped:permit.wrapped}}));
+            const pattern='**/paired/'+permit.id+'.json*';
+            await page.route(pattern,r=>r.fulfill({status:404,body:''}));
+            await page.locator('#check').click();
+            await page.locator('#feedback').filter({hasText:'не найдено'}).waitFor();
+            await page.unroute(pattern);
+            await page.route(pattern,r=>r.fulfill({json:{wrapped:permit.wrapped}}));
             const {createHash}=await import('node:crypto');
             const filename=createHash('sha256').update(Buffer.from(key)).digest('hex').slice(0,24);
             await page.route('**/owner-vk-'+filename+'.dat*',r=>r.fulfill({body:encodeArchive(Buffer.from(key),snapshot)}));

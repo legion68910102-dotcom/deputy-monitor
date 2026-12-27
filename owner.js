@@ -28,9 +28,9 @@ function mergeOwner(data,snapshot,isStatus){
  data.vk_api_last_run={roster_size:rows.length,selected_profiles:rows.length,attempted_profiles:rows.length,successful_profiles:success,failed_profiles:rows.length-success,unattempted_profiles:0,stopped_reason:null,dry_run:false};
  return data;
 }
-async function openOwner(){
+async function openOwner(confirmed){
  if(window.top!==window.self)throw Error('device');
- const device=await pairedMonitor()||await monitorDevice();
+ const device=confirmed||await pairedMonitor()||await monitorDevice();
  const get=window.fetch.bind(window);
  const file='owner-vk-'+device.id+'.dat';
  let snapshot;
@@ -73,7 +73,7 @@ async function openOwner(){
    }
    return;
  }
- const page=await get('./index.html?v=release1',{cache:'no-cache'});
+ const page=await get('./index.html?v=release1',{cache:'no-cache',signal:AbortSignal.timeout(20000)});
  if(!page.ok)throw Error('html');
  const html=(await page.text()).replace('monitor-live.js?v=1','monitor-live.js?v=2').replace('async function dmWriteSnapshot(data){','async function dmWriteSnapshot(data){return;').replace('async function dmReadSnapshot(){','async function dmReadSnapshot(){return null;').replaceAll('dm_vk_posts','dm_owner_volatile').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(j.posts))','void 0').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(data.posts))','void 0');
  document.open();

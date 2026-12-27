@@ -21,18 +21,21 @@ async function pairingRecord(create=false){
 async function pairingId(bytes){
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).slice(0,12).map(v=>v.toString(16).padStart(2,'0')).join('');
 }
-async function pairedMonitor(){
+async function pairedMonitor(strict=false){
+ let missing=0,invalid=false;
  const record=await pairingRecord();
  if(!record)return null;
  for(const base of ['./','https://raw.githubusercontent.com/legion68910102-dotcom/deputy-monitor/main/']){
   try{
    const r=await fetch(base+'paired/'+record.id+'.json?t='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
+   if(r.status===404)missing++;
    if(!r.ok)continue;
    const encrypted=Uint8Array.from(atob((await r.json()).wrapped),c=>c.charCodeAt(0));
-   const bytes=new Uint8Array(await crypto.subtle.decrypt({name:'RSA-OAEP'},record.pair.privateKey,encrypted));
+   invalid=true;const bytes=new Uint8Array(await crypto.subtle.decrypt({name:'RSA-OAEP'},record.pair.privateKey,encrypted));
    if(bytes.length===32)return {bytes,id:await pairingId(bytes)};
   }catch{}
  }
+ if(strict)throw Error(invalid?'invalid':missing===2?'missing':'network');
  return null;
 }
 async function offerPair(){
@@ -48,10 +51,26 @@ async function offerPair(){
     try{await navigator.clipboard.writeText(r.code);byId('copy').textContent='Код скопирован'}catch{byId('code').select()}
    };
    byId('check').onclick=async()=>{
-    byId('check').disabled=true;
-    if(await pairedMonitor())location.reload();
-    else{byId('check').disabled=false;info.textContent='Подтверждение пока не получено. Дождитесь завершения запуска в GitHub и повторите проверку.'}
+    const btn=byId('check'),out=byId('feedback');
+    btn.disabled=true;btn.textContent='Проверяем подключение…';
+    out.textContent='Запрашиваем подтверждение браузера…';
+    let timer;
+    try{
+     const device=await Promise.race([pairedMonitor(true),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('network')),24000)})]);
+     if(!device)throw Error('absent');
+     btn.textContent='Открываем мониторинг…';
+     out.textContent='Браузер подтверждён. Загружаем архив…';
+     await openOwner(device);
+    }catch(e){
+     out.textContent=({invalid:'Браузер не смог прочитать подтверждение.',missing:'Подтверждение для этого браузера пока не найдено. Проверьте, где копировали код.',network:'Нет ответа от сервера. Повторите проверку.',absent:'Ключ не найден. Вернитесь в браузер, где копировали код.',pending:'Подключение подтверждено, но архив пока недоступен.'})[e.message]||'Ошибка на этапе «'+stage+'». Повторите проверку.';
+     out.scrollIntoView({block:'nearest'});
+    }finally{clearTimeout(timer);btn.disabled=false;btn.textContent='Проверить подключение'}
    };
-  }catch{info.textContent='Не удалось сохранить ключ. Откройте ссылку в обычной вкладке Safari.';byId('prepare').disabled=false}
+   byId('check').scrollIntoView({block:'nearest'});
+  }catch{info.textContent='Не удалось сохранить ключ. Откройте ссылку в обычной вкладке браузера.';byId('prepare').disabled=false}
+ }
+ if(await pairingRecord().catch(()=>null)){
+  byId('prepare').click();
+  info.textContent='Код браузера сохранён. Если запуск GitHub завершился, нажмите «Проверить подключение».';
  }
 }

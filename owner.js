@@ -32,7 +32,7 @@ async function openOwner(confirmed){
  if(window.top!==window.self)throw Error('device');
  const device=confirmed||await pairedMonitor()||await monitorDevice();
  const get=window.fetch.bind(window);
- const file='owner-vk-'+device.id+'.dat';
+ const file=device.direct?'monitor-report.dat':'owner-vk-'+device.id+'.dat';
  let snapshot;
  async function readArchive(){
  let missing=0;
@@ -41,7 +41,7 @@ async function openOwner(confirmed){
      stage='загрузка архива';
      const res=await get(base+file+'?v='+Math.floor(Date.now()/300000),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
      if(!res.ok){if(res.status===404)missing++;throw Error('HTTP '+res.status)}
-     const next=await decryptSnapshot(device.bytes,await res.arrayBuffer());
+     const next=device.direct?await readDirect(device.direct,await res.arrayBuffer()):await decryptSnapshot(device.bytes,await res.arrayBuffer());
      if(!next.profiles||!Array.isArray(next.posts)||!Number.isFinite(Date.parse(next.generated_at))||snapshot&&Date.parse(next.generated_at)<Date.parse(snapshot.generated_at))throw Error('archive');
      snapshot=next;
      return;
@@ -101,15 +101,29 @@ async function openOwner(confirmed){
  };
  document.write(html);
  document.close();
- import("./invites.js?v=1").then(m=>m.addInvites(device.bytes,()=>snapshot));
+ if(!device.direct)import("./invites.js?v=1").then(m=>m.addInvites(device.bytes,()=>snapshot));
  remap();
  let scheduled=false;
  new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;remap()})}}).observe(document.documentElement,{childList:true,subtree:true});
 }
 
 
+async function readDirect(d,buffer){
+ const bytes=new Uint8Array(buffer);
+ const b64=a=>btoa(String.fromCharCode(...a)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ const options={name:'ECDH',namedCurve:'P-256'};
+ const local=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:b64(bytes.slice(1,33)),y:b64(bytes.slice(33,65)),d},options,false,['deriveBits']);
+ const peer=await crypto.subtle.importKey('raw',bytes.slice(65,130),options,false,[]);
+ const shared=await crypto.subtle.deriveBits({name:'ECDH',public:peer},local,256);
+ return decryptSnapshot(new Uint8Array(await crypto.subtle.digest('SHA-256',shared)),buffer.slice(130));
+}
 if(typeof window!=='undefined'&&window.top===window.self){
- openOwner().catch(async e=>{
+ const direct=location.hash.match(/^#personal=([\w-]{43})$/)?.[1];
+ openOwner(direct?{direct}:null).catch(async e=>{
+  if(direct){
+   document.getElementById('info').textContent='Личный отчёт недоступен. Этап — '+stage+'. Проверьте, что ссылка открыта полностью.';
+   return;
+  }
   if(e.message==='device'||e.message==='pending'||stage==='ключ браузера'){
    await offerPair();
    return;

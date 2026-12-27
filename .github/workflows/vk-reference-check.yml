@@ -171,6 +171,19 @@ jobs:
             await page.locator('.pill[data-health="ok"]').waitFor({timeout:60000});
             assert.equal(await page.locator('#api-count').textContent(),'158');
             console.log('STATUS Paired browser automatic entry 158/158');
+            await page.close();
+            page=await browser.newPage({...devices['iPhone 13']});
+            const {generateKeyPairSync}=await import('node:crypto');
+            const fixture=generateKeyPairSync('ec',{namedCurve:'prime256v1'}).privateKey.export({format:'jwk'});
+            const {pack}=await import('./scripts/report-pack.mjs');
+            const point=Buffer.concat([Buffer.of(4),Buffer.from(fixture.x,'base64url'),Buffer.from(fixture.y,'base64url')]);
+            const report=pack(point,snapshot);
+            await page.route('**/monitor-report.dat*',r=>r.fulfill({body:report}));
+            await page.goto(root+'access.html#personal='+fixture.d);
+            await page.locator('.pill[data-health="ok"]').waitFor({timeout:60000});
+            assert.equal(await page.locator('#api-count').textContent(),'158');
+            assert.equal(await page.locator('#prepare').count(),0);
+            console.log('STATUS Fresh browser report 158/158');
             console.log('STATUS Mobile overlay OK');
           }finally{console.log('STATUS',await page.title(),(await page.locator('body').innerText()).slice(0,120));await browser.close()}
           JS

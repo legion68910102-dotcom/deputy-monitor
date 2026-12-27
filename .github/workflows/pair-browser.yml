@@ -28,7 +28,21 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- paired/*.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const approvals={};
+          for(const file of fs.readdirSync('paired')){
+            if(!/^[a-f0-9]{24}\.json$/.test(file))continue;
+            const {wrapped}=JSON.parse(fs.readFileSync('paired/'+file));
+            if(!/^[A-Za-z0-9+/]{512}$/.test(wrapped))throw Error('Incorrect format');
+            approvals[file.slice(0,-5)]=wrapped;
+          }
+          const path='pair-browser.js';
+          fs.writeFileSync(path,fs.readFileSync(path,'utf8').replace(/^const approvals=.*;$/m,'const approvals='+JSON.stringify(approvals)+';'));
+          JS
+          node --check pair-browser.js
+          git add -- paired/*.json pair-browser.js
+          if git diff --cached --quiet; then exit 0; fi
           git commit -m "Approve owner browser"
           gh auth setup-git
           git push origin HEAD:main

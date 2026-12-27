@@ -1,0 +1,39 @@
+name: Refresh encrypted personal monitor
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/monitor-report.mjs','.github/workflows/monitor-report.yml']
+  workflow_run:
+    workflows: ['VK ID — сбор по всему списку']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+concurrency: monitor-report
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Encrypt dashboard snapshot for personal link
+        env:
+          VK_USER_SESSION: ${{ secrets.VK_USER_SESSION }}
+        run: node scripts/monitor-report.mjs
+      - name: Publish encrypted report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- monitor-report.dat
+          git commit -m "Refresh encrypted dashboard" -- monitor-report.dat
+          gh auth setup-git
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

@@ -1,0 +1,12 @@
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {decodeArchive} from './vk-user-check.mjs';
+import {pack} from './report-pack.mjs';
+const point=Buffer.concat([Buffer.of(4),Buffer.from('_gGaGhJllvCZ3sKdI-8PXRxZRxkzEV6kaat1BVTAM98','base64url'),Buffer.from('YTz0AAO17lm2oGdiJrdvvIQ38A7-gbQeQRf9nR_XWkI','base64url')]);
+const key=Buffer.from(JSON.parse(process.env.VK_USER_SESSION).view,'base64url');
+const file='owner-vk-'+createHash('sha256').update(key).digest('hex').slice(0,24)+'.dat';
+const {generated_at,profiles,posts,aliases}=decodeArchive(key,readFileSync(file));
+if(!generated_at||!Array.isArray(posts)||Object.keys(profiles).length<158)throw Error('Missing report');
+const rows=Object.values(profiles);
+console.log('REPORT',generated_at,rows.length,rows.filter(p=>p.status==='success').length);
+writeFileSync('monitor-report.dat',pack(point,{generated_at,profiles,posts,aliases}));

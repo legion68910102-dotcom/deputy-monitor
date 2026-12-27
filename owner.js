@@ -75,7 +75,7 @@ async function openOwner(confirmed){
  }
  const page=await get('./index.html?v=release1',{cache:'no-cache',signal:AbortSignal.timeout(20000)});
  if(!page.ok)throw Error('html');
- const html=(await page.text()).replace('monitor-live.js?v=1','monitor-live.js?v=2').replace('async function dmWriteSnapshot(data){','async function dmWriteSnapshot(data){return;').replace('async function dmReadSnapshot(){','async function dmReadSnapshot(){return null;').replaceAll('dm_vk_posts','dm_owner_volatile').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(j.posts))','void 0').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(data.posts))','void 0');
+ const html=(await page.text()).replace('monitor-live.js?v=1','monitor-live.js?v=14').replace('async function dmWriteSnapshot(data){','async function dmWriteSnapshot(data){return;').replace('async function dmReadSnapshot(){','async function dmReadSnapshot(){return null;').replaceAll('dm_vk_posts','dm_owner_volatile').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(j.posts))','void 0').replaceAll('sessionStorage.setItem("dm_owner_volatile",JSON.stringify(data.posts))','void 0');
  document.open();
  let loaded=Date.now(),firstLoad=true;
  window.dmRefreshArchive=async manual=>{
@@ -99,7 +99,7 @@ async function openOwner(confirmed){
      if(Number.isSafeInteger(id))a.href='https://vk.ru/id'+id;
    }
  };
- document.write(html);
+ document.write(device.direct?html.replace('<link rel="manifest" href="./monitor.webmanifest">',''):html);
  document.close();
  if(!device.direct)import("./invites.js?v=1").then(m=>m.addInvites(device.bytes,()=>snapshot));
  remap();
@@ -112,23 +112,56 @@ async function readDirect(d,buffer){
  const bytes=new Uint8Array(buffer);
  const b64=a=>btoa(String.fromCharCode(...a)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
  const options={name:'ECDH',namedCurve:'P-256'};
- const local=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:b64(bytes.slice(1,33)),y:b64(bytes.slice(33,65)),d},options,false,['deriveBits']);
+ const local=typeof d==='string'?await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:b64(bytes.slice(1,33)),y:b64(bytes.slice(33,65)),d},options,false,['deriveBits']):d;
  const peer=await crypto.subtle.importKey('raw',bytes.slice(65,130),options,false,[]);
  const shared=await crypto.subtle.deriveBits({name:'ECDH',public:peer},local,256);
- return decryptSnapshot(new Uint8Array(await crypto.subtle.digest('SHA-256',shared)),buffer.slice(130));
+ const result=await decryptSnapshot(new Uint8Array(await crypto.subtle.digest('SHA-256',shared)),buffer.slice(130));
+ if(typeof d==='string'&&standalone()&&result.profiles)await installedKey(local).catch(()=>{});
+ return result;
+}
+function standalone(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}
+async function installedKey(key){
+ return new Promise((ok,no)=>{
+  const req=indexedDB.open('dm-home-v1',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('local');
+  req.onerror=req.onblocked=()=>no(Error('storage'));
+  req.onsuccess=()=>{
+   const db=req.result,tx=db.transaction('local',key?'readwrite':'readonly'),store=tx.objectStore('local');
+   const op=key?store.put(key,'report'):store.get('report');
+   tx.oncomplete=()=>ok(op.result);tx.onabort=()=>no(Error('storage'));db.close()
+  }
+ })
+}
+function restoreHome(){
+ const info=document.getElementById('info');
+ info.textContent='Старый ярлык сохранил неполный адрес. Вставьте личную ссылку на мониторинг один раз.';
+ const input=document.createElement('input');
+ input.type='password';input.autocomplete='off';input.placeholder='Вставьте личную ссылку';
+ input.oninput=()=>{
+  const value=input.value.trim();
+  try{
+   const url=new URL(value);
+   if(url.origin===location.origin&&url.pathname.endsWith('/deputy-monitor/access.html')&&/^#personal=[\\w-]{43}$/.test(url.hash)){
+    input.value='';location.replace('./access.html?v=14'+url.hash);return;
+   }
+  }catch{}
+  info.textContent='Скопируйте личную ссылку целиком, включая часть после #.'
+ };
+ info.after(input)
 }
 if(typeof window!=='undefined'&&window.top===window.self){
- const direct=location.hash.match(/^#personal=([\w-]{43})$/)?.[1];
+ (async()=>{const direct=location.hash.match(/^#personal=([\w-]{43})$/)?.[1]||(standalone()?await installedKey().catch(()=>null):null);
  openOwner(direct?{direct}:null).catch(async e=>{
   if(direct){
    document.getElementById('info').textContent='Личный отчёт недоступен. Этап — '+stage+'. Проверьте, что ссылка открыта полностью.';
    return;
   }
   if(e.message==='device'||e.message==='pending'||stage==='ключ браузера'){
-   await offerPair();
+   if(standalone())restoreHome();else await offerPair();
    return;
   }
   const info=document.getElementById('info');
   if(info)info.textContent='Не удалось открыть архив. Этап — '+stage+'. Обновите страницу или откройте общедоступную версию.';
  });
+})();
 }

@@ -59,5 +59,5 @@ addEventListener('DOMContentLoaded',()=>{
  pill.after(link);
  draw();
 });
-if(secure)addEventListener('pageshow',e=>{if(e.persisted)location.replace('./access.html')});
+if(secure)addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 })();

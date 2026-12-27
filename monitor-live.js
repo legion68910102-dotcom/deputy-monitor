@@ -32,9 +32,10 @@ addEventListener('DOMContentLoaded',()=>{
  const pill=document.querySelector('.hero .pill');
  if(!pill)return;
  const link=document.createElement('a');
- link.href='./access.html';link.textContent=secure?'Выйти':'Вход по паролю';
+ link.href=secure?'./?view=public':'./access.html';link.textContent=secure?'Открытая версия':'Версия владельца';
+ if(!secure&&new URLSearchParams(location.search).get('view')==='public')return;
  link.style.cssText='display:inline-block;margin:12px 0 0 14px;color:#dce7ff;font-size:13px;padding:8px 0';
- if(secure)link.onclick=e=>{e.preventDefault();location.replace('./access.html')};
+ if(secure)link.onclick=e=>{e.preventDefault();location.replace('./?view=public')};
  pill.after(link);
  draw();
 });

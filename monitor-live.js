@@ -1,6 +1,26 @@
 (()=>{
 const secure=/\/(access|owner)\.html$/.test(location.pathname);
 let last,failed;
+if(/^\/deputy-monitor\/(index\.html)?$/.test(location.pathname)&&!location.search&&!location.hash&&window.top===window.self){
+ const script=document.createElement('script');
+ script.src='./pair-browser.js?v=3';
+ script.onload=async()=>{
+  try{
+   if(await pairedMonitor()){location.replace('./access.html');return}
+   const legacy=document.createElement('script');
+   legacy.src='./vk-device.js?v=2';
+   legacy.onload=async()=>{
+    try{
+     const d=await monitorDevice();
+     const res=await fetch('./owner-vk-'+d.id+'.dat',{method:'HEAD',cache:'no-store'});
+     if(res.ok)location.replace('./access.html');
+    }catch{}
+   };
+   document.head.append(legacy);
+  }catch{}
+ };
+ document.head.append(script);
+}
 function status(m,err,now=Date.now()){
  const run=m?.vk_api_last_run||{},total=Number(run.roster_size||m?.roster_size||Object.keys(m?.profiles||{}).length);
  const count=Number(run.successful_profiles??Object.values(m?.profiles||{}).filter(x=>x?.status==='success').length);

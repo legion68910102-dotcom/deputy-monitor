@@ -162,6 +162,10 @@ jobs:
             await page.reload({waitUntil:'domcontentloaded'});
             await page.locator('.pill[data-health="ok"]').waitFor({timeout:60000});
             assert.equal(await page.locator('#api-count').textContent(),'158');
+            await page.goto(root,{waitUntil:'domcontentloaded'});
+            await page.waitForURL('**/access.html',{timeout:30000});
+            await page.locator('.pill[data-health="ok"]').waitFor({timeout:60000});
+            assert.equal(await page.locator('#api-count').textContent(),'158');
             console.log('STATUS Paired browser automatic entry 158/158');
             console.log('STATUS Mobile overlay OK');
           }finally{console.log('STATUS',await page.title(),(await page.locator('body').innerText()).slice(0,120));await browser.close()}

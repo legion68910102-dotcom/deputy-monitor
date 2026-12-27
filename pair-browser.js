@@ -66,6 +66,9 @@ async function offerPair(){
      out.scrollIntoView({block:'nearest'});
     }finally{clearTimeout(timer);btn.disabled=false;btn.textContent='Проверить подключение'}
    };
+   document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&byId('check')&&!byId('check').disabled)byId('check').click();
+   });
    byId('check').scrollIntoView({block:'nearest'});
   }catch{info.textContent='Не удалось сохранить ключ. Откройте ссылку в обычной вкладке браузера.';byId('prepare').disabled=false}
  }

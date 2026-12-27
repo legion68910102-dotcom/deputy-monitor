@@ -3,7 +3,7 @@ const secure=/\/(access|owner)\.html$/.test(location.pathname);
 let last,failed;
 if(/^\/deputy-monitor\/(index\.html)?$/.test(location.pathname)&&!location.search&&!location.hash&&window.top===window.self){
  const script=document.createElement('script');
- script.src='./pair-browser.js?v=3';
+ script.src='./pair-browser.js?v=4';
  script.onload=async()=>{
   try{
    if(await pairedMonitor()){location.replace('./access.html');return}

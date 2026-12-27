@@ -21,18 +21,27 @@ async function pairingRecord(create=false){
 async function pairingId(bytes){
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).slice(0,12).map(v=>v.toString(16).padStart(2,'0')).join('');
 }
+const approvedBrowserId='01e68850fd2f0609fa883374';
+async function openReceipt(record,wrapped){
+ const encrypted=Uint8Array.from(atob(wrapped),c=>c.charCodeAt(0));
+ const bytes=new Uint8Array(await crypto.subtle.decrypt({name:'RSA-OAEP'},record.pair.privateKey,encrypted));
+ if(bytes.length!==32)throw Error('invalid');
+ return {bytes,id:await pairingId(bytes)};
+}
 async function pairedMonitor(strict=false){
  let missing=0,invalid=false;
  const record=await pairingRecord();
  if(!record)return null;
+ if(record.id===approvedBrowserId){
+  try{return await openReceipt(record,'jc2c7lR2x9RB2GNOY1Ob6mxlQBpMy0Q+GcT+Wrz7XEjaavvp+Of5x6l+aAdPFvV5NsG2sOo3kYOY2UwPYXLPUD04slX31EpR2a/2teCpODf5blrDbCFYdgGh3vm1FmvGQ08EpSjnnEggm7G5D3n/V3Ydp7xNrOp+sE48tpxcSRGUqRKdtgsWXVP78eb8KmS31X9xXlFG3Zs4CjGBRbhAoaniE/yiKqjoosjVBx5rtcR28sgEgmTA1trm2Vp57dG+EKuIs9zCusXZlE1BQl2Y/rGcjaIj6cZfeI/oEQxg3vrOQtJ24qoQDElcT3ZyUsQyfgbGxdc5bPC1gLSB5ZAKqeyQ1AtudzTzAd1sMuND1hgU5oP3p5MVyTXqAOeCHiYRIoU3JNXBa0TeZY0bX1puYEiHP/MqNFNr9t3JMw+Tm4TQOmYTQtySJOVGJM7/jVrVpSAh3HFYZwoDaDmiMNLQzGdUPA+PeqpYow6reU+h5WVOZwQG7UdUasfRSVcqaAAl')}catch{invalid=true}
+ }
  for(const base of ['./','https://raw.githubusercontent.com/legion68910102-dotcom/deputy-monitor/main/']){
   try{
    const r=await fetch(base+'paired/'+record.id+'.json?t='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
    if(r.status===404)missing++;
    if(!r.ok)continue;
-   const encrypted=Uint8Array.from(atob((await r.json()).wrapped),c=>c.charCodeAt(0));
-   invalid=true;const bytes=new Uint8Array(await crypto.subtle.decrypt({name:'RSA-OAEP'},record.pair.privateKey,encrypted));
-   if(bytes.length===32)return {bytes,id:await pairingId(bytes)};
+   const receipt=await r.json();
+   invalid=true;return await openReceipt(record,receipt.wrapped);
   }catch{}
  }
  if(strict)throw Error(invalid?'invalid':missing===2?'missing':'network');
@@ -62,7 +71,7 @@ async function offerPair(){
      out.textContent='Браузер подтверждён. Загружаем архив…';
      await openOwner(device);
     }catch(e){
-     out.textContent=({invalid:'Браузер не смог прочитать подтверждение.',missing:'Подтверждение для этого браузера пока не найдено. Проверьте, где копировали код.',network:'Нет ответа от сервера. Повторите проверку.',absent:'Ключ не найден. Вернитесь в браузер, где копировали код.',pending:'Подключение подтверждено, но архив пока недоступен.'})[e.message]||'Ошибка на этапе «'+stage+'». Повторите проверку.';
+     out.textContent=({invalid:'Браузер не смог прочитать подтверждение.',missing:'Подтверждение не найдено. Код этого браузера — '+r.id.slice(0,8)+'. Подтверждён — '+approvedBrowserId.slice(0,8)+'.',network:'Нет ответа от сервера. Повторите проверку.',absent:'Ключ не найден. Вернитесь в браузер, где копировали код.',pending:'Подключение подтверждено, но архив пока недоступен.'})[e.message]||'Ошибка на этапе «'+stage+'». Повторите проверку.';
      out.scrollIntoView({block:'nearest'});
     }finally{clearTimeout(timer);btn.disabled=false;btn.textContent='Проверить подключение'}
    };
@@ -72,7 +81,13 @@ async function offerPair(){
    byId('check').scrollIntoView({block:'nearest'});
   }catch{info.textContent='Не удалось сохранить ключ. Откройте ссылку в обычной вкладке браузера.';byId('prepare').disabled=false}
  }
- if(await pairingRecord().catch(()=>null)){
+ const saved=await pairingRecord().catch(()=>null);
+ if(saved&&saved.id!==approvedBrowserId){
+  info.textContent='Подтверждение '+approvedBrowserId.slice(0,8)+' выдано другому ключу. Код этого браузера — '+saved.id.slice(0,8)+'.';
+  byId('prepare').textContent='Подключить другой браузер';
+  return;
+ }
+ if(saved){
   byId('prepare').click();
   info.textContent='Код браузера сохранён. Если запуск GitHub завершился, нажмите «Проверить подключение».';
  }

@@ -151,6 +151,10 @@ jobs:
             await page.route(pattern,r=>r.fulfill({status:404,body:''}));
             await page.locator('#check').click();
             await page.locator('#feedback').filter({hasText:'не найдено'}).waitFor();
+            await page.evaluate(async wrapped=>{
+              const device=await openReceipt(await pairingRecord(),wrapped);
+              if(!device.id)throw Error('receipt');
+            },permit.wrapped);
             await page.unroute(pattern);
             await page.route(pattern,r=>r.fulfill({json:{wrapped:permit.wrapped}}));
             const {createHash}=await import('node:crypto');

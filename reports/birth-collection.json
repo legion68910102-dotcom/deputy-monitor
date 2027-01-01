@@ -1,32 +1,7 @@
 {
-  "run_date": "2026-12-01",
+  "run_date": "2027-01-01",
   "checked": 156,
   "new_birth_dates": [],
-  "unresolved": [
-    {
-      "name": "Григорьева Людмила Васильевна",
-      "reason": "source_unavailable"
-    },
-    {
-      "name": "Родионова Татьяна Вячеславовна",
-      "reason": "source_unavailable"
-    },
-    {
-      "name": "Фурсова Елена Даниловна",
-      "reason": "source_unavailable"
-    },
-    {
-      "name": "Кабанова Татьяна Викторовна",
-      "reason": "source_unavailable"
-    },
-    {
-      "name": "Костюшина Светлана Викторовна",
-      "reason": "source_unavailable"
-    },
-    {
-      "name": "Рафальская Ирина Владимировна",
-      "reason": "source_unavailable"
-    }
-  ],
+  "unresolved": [],
   "warning": "Matches are source-linked, not independently verified; deputy mandate status is not verified."
 }
